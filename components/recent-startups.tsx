@@ -34,7 +34,7 @@ export function RecentStartups() {
                 <p className="font-semibold">{s.company}</p>
                 <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
                   <span className="rounded-full border border-line px-2 py-0.5 font-medium text-fg">{s.sector}</span>
-                  <span>{s.country}</span>
+                  <span>{s.city ? `${s.city}, ${s.country}` : s.country}</span>
                   <span>· joined {timeAgo(s.joinedAt)}</span>
                 </p>
               </div>

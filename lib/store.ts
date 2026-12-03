@@ -34,6 +34,7 @@ export type Pitch = {
   company: string
   founder: string
   country: string
+  city?: string
   sector: string
   title: string
   canvas: PitchCanvas

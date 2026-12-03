@@ -4,7 +4,8 @@ import { demoScript } from "./demo-script"
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString()
 const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10)
 
-type Seed = Omit<Pitch, "versions" | "createdAt" | "updatedAt"> & { age: number; withScript: boolean }
+/** `hook`: eigen opening voor het voorbeeldscript (anders een standaardzin). */
+type Seed = Omit<Pitch, "versions" | "createdAt" | "updatedAt"> & { age: number; withScript: boolean; hook?: string }
 
 const seeds: Seed[] = [
   {
@@ -19,6 +20,8 @@ const seeds: Seed[] = [
     pitchDate: inDays(12),
     age: 6,
     withScript: true,
+    city: "Valencia",
+    hook: "Meet Carmen. She runs a small flower shop in Valencia. Last week she lost a customer — because delivering one bouquet would have cost her €9.",
     canvas: {
       problem:
         "Last-mile delivery causes 30% of urban traffic emissions in Spanish cities, and small shops pay up to €9 per delivery.",
@@ -60,7 +63,8 @@ const seeds: Seed[] = [
     mine: false,
     company: "AgroData",
     founder: "Camila Restrepo",
-    country: "Colombia",
+    country: "Spain",
+    city: "Córdoba",
     sector: "AgriTech",
     title: "AgroData — pre-seed",
     status: "in_review",
@@ -68,14 +72,14 @@ const seeds: Seed[] = [
     age: 1,
     withScript: true,
     canvas: {
-      problem: "Small coffee farmers in Colombia lose up to 25% of their harvest to plant disease they detect too late.",
+      problem: "Small olive farmers in Andalucía lose up to 20% of their harvest to leaf disease they detect too late.",
       solution: "A WhatsApp bot: farmers send a photo of a leaf and get a diagnosis and treatment advice in 30 seconds.",
       uniqueness: "Works on any phone via WhatsApp, offline-first, trained on 400,000 local leaf photos.",
-      market: "540,000 coffee farms in Colombia, 12 million small farmers in Latin America.",
-      traction: "6,200 farmers using it, partnership with two cooperatives, 41% weekly active.",
+      market: "250,000 olive farms in Spain, millions of small farmers across southern Europe.",
+      traction: "3,100 farmers using it, partnership with two cooperatives in Jaén, 41% weekly active.",
       business: "Cooperatives pay €1.20 per farmer per month; input suppliers pay for targeted offers.",
-      team: "Camila (agronomist, PhD), Andrés (ML engineer, ex-Rappi).",
-      ask: "€400k to expand to Peru and Central America.",
+      team: "Camila (agronomist, PhD), Andrés (ML engineer, ex-Glovo).",
+      ask: "€400k to expand to Portugal and Italy.",
     },
     feedback: [],
   },
@@ -84,7 +88,8 @@ const seeds: Seed[] = [
     mine: false,
     company: "SaludYa",
     founder: "Diego Hernández",
-    country: "Mexico",
+    country: "Spain",
+    city: "Madrid",
     sector: "HealthTech",
     title: "SaludYa — seed",
     status: "investment_ready",
@@ -92,12 +97,12 @@ const seeds: Seed[] = [
     age: 14,
     withScript: true,
     canvas: {
-      problem: "In Mexico, 50 million people have no affordable access to a doctor; a private consult costs a day's wage.",
-      solution: "Video consults with licensed doctors for €4, plus prescriptions delivered by partner pharmacies.",
+      problem: "In rural Spain, patients wait weeks for a GP appointment and often drive over an hour to see a doctor.",
+      solution: "Video consults with licensed doctors within the hour, plus prescriptions delivered by partner pharmacies.",
       uniqueness: "Pharmacies pay us for referrals, so the consult can stay cheap. Doctors work flexible shifts from home.",
-      market: "€6B outpatient care market in Mexico; similar gap in Colombia and Peru.",
+      market: "€8B private outpatient care market in Spain; similar gaps in Portugal and Italy.",
       traction: "38,000 consults, 4.8 rating, 31% of patients come back within 3 months, profitable per consult.",
-      business: "€4 per consult plus 8% referral fee on prescriptions.",
+      business: "€15 per consult plus 8% referral fee on prescriptions.",
       team: "Diego (MD, ex-Doctoralia), María (CTO, built two health apps), 120 doctors in the network.",
       ask: "€1.5M to reach 1 million consults per year.",
     },
@@ -116,7 +121,8 @@ const seeds: Seed[] = [
     mine: false,
     company: "PagoFácil",
     founder: "Valentina Rojas",
-    country: "Chile",
+    country: "Spain",
+    city: "Barcelona",
     sector: "FinTech",
     title: "PagoFácil — seed",
     status: "investment_ready",
@@ -124,14 +130,14 @@ const seeds: Seed[] = [
     age: 21,
     withScript: true,
     canvas: {
-      problem: "Street vendors and market stalls in Chile lose sales because 70% of customers no longer carry cash.",
+      problem: "Market stalls and street vendors in Spain lose sales because more and more customers no longer carry cash.",
       solution: "Accept card and QR payments with just a phone — no terminal, no contract, money on your account the same day.",
       uniqueness: "Onboarding in 3 minutes with only an ID; fees 40% lower than terminal providers.",
-      market: "1.1 million micro-merchants in Chile, 30 million across the Andean region.",
+      market: "Over 1 million micro-merchants in Spain, many more across southern Europe.",
       traction: "24,000 active merchants, €3.1M processed per month, 18% month-over-month growth.",
       business: "1.9% per transaction; working-capital loans based on sales data.",
-      team: "Valentina (ex-Mercado Pago), Tomás (payments infrastructure), team of 14.",
-      ask: "€2M to launch in Peru and our lending product.",
+      team: "Valentina (ex-BBVA payments), Tomás (payments infrastructure), team of 14.",
+      ask: "€2M to launch in Portugal and our lending product.",
     },
     feedback: [],
   },
@@ -141,6 +147,7 @@ const seeds: Seed[] = [
     company: "Lingo Labs",
     founder: "Lucía Martín",
     country: "Spain",
+    city: "Málaga",
     sector: "EdTech",
     title: "Lingo Labs — first draft",
     status: "draft",
@@ -183,7 +190,7 @@ const extra: Record<string, Partial<Pitch>> = {
     stage: "Seed",
     public: true,
     applause: 48,
-    tagline: "€4 video consults with licensed doctors across Mexico",
+    tagline: "Video consults with a doctor within the hour, for rural Spain",
     readyAt: daysAgo(3),
   },
   pagofacil: { stage: "Seed", public: true, applause: 31, tagline: "Card and QR payments for street vendors — just a phone", readyAt: daysAgo(10) },
@@ -191,11 +198,11 @@ const extra: Record<string, Partial<Pitch>> = {
 }
 
 export function seedPitches(): Pitch[] {
-  return seeds.map(({ age, withScript, ...p }) => ({
+  return seeds.map(({ age, withScript, hook, ...p }) => ({
     ...p,
     ...extra[p.id],
     versions: withScript
-      ? [{ id: `${p.id}-v1`, script: demoScript(p.canvas), source: "ai" as const, createdAt: daysAgo(age) }]
+      ? [{ id: `${p.id}-v1`, script: demoScript(p.canvas, hook), source: "ai" as const, createdAt: daysAgo(age) }]
       : [],
     createdAt: daysAgo(age),
     updatedAt: daysAgo(Math.max(0, age - 2)),

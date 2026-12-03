@@ -4,7 +4,7 @@ import type { TeamMember } from "./profile"
 export const demoTeams: Record<string, TeamMember[]> = {
   agrodata: [
     { name: "Camila Restrepo", role: "CEO & co-founder · agronomist, PhD", photo: "/team/agrodata-1.jpg" },
-    { name: "Andrés Gómez", role: "CTO & co-founder · ML engineer, ex-Rappi", photo: "/team/agrodata-2.jpg" },
+    { name: "Andrés Gómez", role: "CTO & co-founder · ML engineer, ex-Glovo", photo: "/team/agrodata-2.jpg" },
     { name: "Juliana Ortiz", role: "Partnerships · works with the cooperatives", photo: "/team/agrodata-3.jpg" },
   ],
   saludya: [
@@ -13,7 +13,7 @@ export const demoTeams: Record<string, TeamMember[]> = {
     { name: "Sofía Ramírez", role: "Head of Medical Operations · 120 doctors", photo: "/team/saludya-3.jpg" },
   ],
   pagofacil: [
-    { name: "Valentina Rojas", role: "CEO & co-founder · ex-Mercado Pago", photo: "/team/pagofacil-1.jpg" },
+    { name: "Valentina Rojas", role: "CEO & co-founder · ex-BBVA payments", photo: "/team/pagofacil-1.jpg" },
     { name: "Tomás Muñoz", role: "CTO & co-founder · payments infrastructure", photo: "/team/pagofacil-2.jpg" },
     { name: "Ignacio Vera", role: "Head of Growth · 24,000 merchants", photo: "/team/pagofacil-3.jpg" },
     { name: "Catalina Soto", role: "Head of Risk · lending product", photo: "/team/pagofacil-4.jpg" },

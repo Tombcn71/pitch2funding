@@ -41,6 +41,12 @@ export default function Home() {
               <Sparkles className="h-5 w-5" /> Build your pitch — free <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
+          <p className="mt-5 text-sm text-muted">
+            Looking for coaching?{" "}
+            <Link href="/coaching" className="font-medium text-fg underline underline-offset-4">
+              See the group programme & pricing
+            </Link>
+          </p>
         </div>
 
         {/* Productvoorbeeld */}
@@ -175,6 +181,8 @@ export default function Home() {
               <p className="mt-5 text-xs font-medium uppercase tracking-widest text-muted">Your coach</p>
               <h3 className="mt-2 font-semibold">Train with {coach.name}.</h3>
               <p className="mt-2 text-sm text-muted">Feedback on every part of your pitch — and she tells you when you&apos;re ready to apply.</p>
+              <p className="mt-4 text-3xl font-semibold tabular-nums tracking-tight">{coach.startupsTrained}</p>
+              <p className="text-sm text-muted">startups trained in Spain and Latin America · certified Best 3 Minutes coach</p>
               <p className="mt-4 flex items-center gap-1 text-sm font-medium">
                 Coaching & pricing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </p>

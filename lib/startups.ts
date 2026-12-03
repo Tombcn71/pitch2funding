@@ -12,6 +12,7 @@ export type PublicStartup = {
   description: string
   sector: string
   country: string
+  city?: string
   stage: string
   founder: string
   joinedAt: string
@@ -50,6 +51,7 @@ export function publicStartups(pitches: Pitch[], profile: Profile): PublicStartu
       description: p.canvas.solution,
       sector: p.sector,
       country: p.country,
+      city: p.city,
       stage: p.stage ?? "Seed",
       founder: p.founder,
       joinedAt: p.createdAt,

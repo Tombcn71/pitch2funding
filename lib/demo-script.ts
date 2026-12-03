@@ -1,10 +1,10 @@
 import type { PitchCanvas } from "./pitch-canvas"
 
 /** Voorbeeldscript zonder AI — voor de demo-modus (geen API-key) en de demodata. */
-export function demoScript(c: PitchCanvas): string {
+export function demoScript(c: PitchCanvas, hook?: string): string {
   const first = (s: string) => s.trim().split("\n")[0]
   return `## Opening — the hook
-Imagine this: ${first(c.problem)} That is the reality today.
+${hook?.trim() || `Imagine this: ${first(c.problem)} That is the reality today.`}
 
 ## The problem
 ${c.problem.trim()}
