@@ -1,98 +1,19 @@
 "use client"
 
-/**
- * Prototype-opslag: alles staat in localStorage van deze browser.
- * Later vervangen door een echte database + logins.
- */
-import { useSyncExternalStore } from "react"
+/** Pitches: opgeslagen in de database (zie lib/data.ts), in de browser bijgehouden voor snelheid. */
 import type { PitchCanvas } from "./pitch-canvas"
-import { seedPitches } from "./demo-data"
-import { getProfile, resetProfile } from "./profile"
+import type { Invite, Pitch, PitchStatus, Version } from "./types"
+import * as api from "./data"
+import { createRemote } from "./remote"
+import { coach } from "./coach"
 
-export type PitchStatus = "draft" | "in_review" | "feedback" | "investment_ready"
+export type { Feedback, Invite, Pitch, PitchStatus, Version } from "./types"
 
-export type Version = { id: string; script: string; source: "ai" | "edit"; createdAt: string }
-export type Feedback = { id: string; section: string; body: string; author: string; createdAt: string }
-/** Uitnodiging van een acceleratorprogramma (voor een event of om te solliciteren). */
-export type Invite = {
-  id: string
-  programme: string
-  from: string // naam van de persoon bij het programma
-  title: string // bv. "Barcelona Tech Demo Day"
-  date: string | null // YYYY-MM-DD
-  city: string
-  message?: string
-  at: string
-  response?: "accepted" | "declined"
-  respondedAt?: string
-}
+const pitches = createRemote(api.fetchPitches)
 
-export type Pitch = {
-  id: string
-  /** true = van de startup die nu ingelogd "is" (de demo-gebruiker) */
-  mine: boolean
-  company: string
-  founder: string
-  country: string
-  city?: string
-  sector: string
-  title: string
-  canvas: PitchCanvas
-  status: PitchStatus
-  pitchDate: string | null
-  versions: Version[] // nieuwste eerst
-  feedback: Feedback[] // oudste eerst
-  stage?: string // "Pre-seed" | "Seed" | "Series A"
-  readyAt?: string // moment waarop de coach hem "ready to apply" maakte
-  public?: boolean // zichtbaar op de homepage + openbaar profiel (andere startups; eigen startup: via profiel)
-  tagline?: string // één zin voor de openbare lijst
-  applause?: number
-  invites?: Invite[]
-  createdAt: string
-  updatedAt: string
-}
-
-const KEY = "pitch-demo-v1"
-const listeners = new Set<() => void>()
-let cache: Pitch[] | null = null
-
-function load(): Pitch[] {
-  if (cache) return cache
-  try {
-    const raw = localStorage.getItem(KEY)
-    cache = raw ? (JSON.parse(raw) as Pitch[]) : seedPitches()
-  } catch {
-    cache = seedPitches()
-  }
-  return cache
-}
-
-function save(next: Pitch[]) {
-  cache = next
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next))
-  } catch {}
-  listeners.forEach((l) => l())
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) {
-      cache = null
-      listener()
-    }
-  }
-  window.addEventListener("storage", onStorage)
-  return () => {
-    listeners.delete(listener)
-    window.removeEventListener("storage", onStorage)
-  }
-}
-
-/** Alle pitches; `null` tijdens server-render (nog niet geladen). */
+/** Alle pitches die deze gebruiker mag zien; `null` tijdens laden. */
 export function usePitches(): Pitch[] | null {
-  return useSyncExternalStore(subscribe, load, () => null)
+  return pitches.use()
 }
 
 export function usePitch(id: string): Pitch | null | undefined {
@@ -101,80 +22,82 @@ export function usePitch(id: string): Pitch | null | undefined {
   return all.find((p) => p.id === id) ?? null
 }
 
+export const refreshPitches = () => pitches.refresh()
+
 export const uid = () => Math.random().toString(36).slice(2, 10)
 const now = () => new Date().toISOString()
 
-function update(id: string, fn: (p: Pitch) => Partial<Pitch>) {
-  save(load().map((p) => (p.id === id ? { ...p, ...fn(p), updatedAt: now() } : p)))
+function patchLocal(id: string, fn: (p: Pitch) => Partial<Pitch>) {
+  pitches.local((all) => all.map((p) => (p.id === id ? { ...p, ...fn(p) } : p)))
+}
+
+/** Typen in titel of canvas: niet bij elke toets opslaan, maar even wachten. */
+const pending = new Map<string, { patch: Partial<Pitch>; timer: ReturnType<typeof setTimeout> }>()
+function saveSoon(id: string, patch: Partial<Pick<Pitch, "title" | "canvas" | "pitchDate" | "videoUrl">>) {
+  const prev = pending.get(id)
+  if (prev) clearTimeout(prev.timer)
+  const merged = { ...prev?.patch, ...patch }
+  const timer = setTimeout(() => {
+    pending.delete(id)
+    void pitches.send(api.updatePitch(id, merged))
+  }, 600)
+  pending.set(id, { patch: merged, timer })
 }
 
 export const store = {
-  createPitch(input: { canvas: PitchCanvas; title?: string; script?: string }): string {
+  /** Nieuwe pitch van de ingelogde startup; geeft het id terug zodra hij is opgeslagen. */
+  async createPitch(input: { canvas: PitchCanvas; title?: string; script?: string }): Promise<string> {
     const id = uid()
-    const profile = getProfile()
-    const pitch: Pitch = {
-      id,
-      mine: true,
-      company: profile.company,
-      founder: profile.team[0]?.name ?? "You",
-      country: profile.country,
-      sector: profile.sector,
-      title: input.title || "Untitled pitch",
-      canvas: input.canvas,
-      status: "draft",
-      pitchDate: null,
-      versions: input.script ? [{ id: uid(), script: input.script, source: "ai", createdAt: now() }] : [],
-      feedback: [],
-      createdAt: now(),
-      updatedAt: now(),
-    }
-    save([pitch, ...load()])
+    const created = await api.createPitch({ id, canvas: input.canvas, title: input.title ?? "", script: input.script })
+    pitches.local((all) => [created, ...all.filter((p) => p.id !== id)])
     return id
   },
-  update(id: string, patch: Partial<Pick<Pitch, "title" | "canvas" | "pitchDate" | "company">>) {
-    update(id, () => patch)
+  update(id: string, patch: Partial<Pick<Pitch, "title" | "canvas" | "pitchDate" | "videoUrl">>) {
+    patchLocal(id, () => ({ ...patch, updatedAt: now() }))
+    saveSoon(id, patch)
   },
   addVersion(id: string, script: string, source: Version["source"]) {
-    update(id, (p) => ({ versions: [{ id: uid(), script, source, createdAt: now() }, ...p.versions] }))
+    const version: Version = { id: uid(), script, source, createdAt: now() }
+    patchLocal(id, (p) => ({ versions: [version, ...p.versions], updatedAt: now() }))
+    void pitches.send(api.addVersion(id, version))
   },
   requestReview(id: string) {
-    update(id, () => ({ status: "in_review" }))
+    patchLocal(id, () => ({ status: "in_review" }))
+    void pitches.send(api.requestReview(id))
   },
   setStatus(id: string, status: PitchStatus) {
-    update(id, (p) => ({
+    patchLocal(id, (p) => ({
       status,
       readyAt: status === "investment_ready" ? (p.status === "investment_ready" ? p.readyAt : now()) : p.readyAt,
     }))
+    void pitches.send(api.setStatus(id, status))
   },
   addFeedback(id: string, section: string, body: string) {
-    update(id, (p) => ({
-      feedback: [...p.feedback, { id: uid(), section, body, author: "Martina Guzman", createdAt: now() }],
-    }))
+    const fb = { id: uid(), section, body, author: coach.name, createdAt: now() }
+    patchLocal(id, (p) => ({ feedback: [...p.feedback, fb] }))
+    void pitches.send(api.addFeedback(id, fb))
   },
   deleteFeedback(id: string, feedbackId: string) {
-    update(id, (p) => ({ feedback: p.feedback.filter((f) => f.id !== feedbackId) }))
+    patchLocal(id, (p) => ({ feedback: p.feedback.filter((f) => f.id !== feedbackId) }))
+    void pitches.send(api.deleteFeedback(id, feedbackId))
   },
-  invite(id: string, invite: Omit<Invite, "id" | "at" | "response" | "respondedAt">) {
-    // Geen updatedAt-wijziging: uitnodigen is geen bewerking van de pitch
-    save(load().map((p) => (p.id === id ? { ...p, invites: [...(p.invites ?? []), { ...invite, id: uid(), at: now() }] } : p)))
+  invite(id: string, input: Omit<Invite, "id" | "at" | "response" | "respondedAt">) {
+    const inv: Invite = { ...input, id: uid(), at: now() }
+    patchLocal(id, (p) => ({ invites: [...(p.invites ?? []), inv] }))
+    void pitches.send(api.invite(id, inv))
   },
   respondToInvite(id: string, inviteId: string, response: "accepted" | "declined") {
-    save(
-      load().map((p) =>
-        p.id === id
-          ? { ...p, invites: (p.invites ?? []).map((i) => (i.id === inviteId ? { ...i, response, respondedAt: now() } : i)) }
-          : p,
-      ),
-    )
+    patchLocal(id, (p) => ({
+      invites: (p.invites ?? []).map((i) => (i.id === inviteId ? { ...i, response, respondedAt: now() } : i)),
+    }))
+    void pitches.send(api.respondToInvite(id, inviteId, response))
   },
   applaud(id: string) {
-    save(load().map((p) => (p.id === id ? { ...p, applause: (p.applause ?? 0) + 1 } : p)))
+    patchLocal(id, (p) => ({ applause: (p.applause ?? 0) + 1 }))
+    void pitches.send(api.applaud(id))
   },
   deletePitch(id: string) {
-    save(load().filter((p) => p.id !== id))
-  },
-  reset() {
-    resetProfile()
-    save(seedPitches())
+    pitches.local((all) => all.filter((p) => p.id !== id))
+    void pitches.send(api.deletePitch(id))
   },
 }

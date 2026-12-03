@@ -5,7 +5,7 @@ const statusStyle: Record<PitchStatus, string> = {
   draft: "border-line text-muted",
   in_review: "border-fg/40 text-fg",
   feedback: "border-fg text-fg",
-  investment_ready: "border-fg bg-fg text-bg",
+  investment_ready: "border-transparent bg-success-soft text-success",
 }
 
 export function StatusBadge({ status }: { status: PitchStatus }) {

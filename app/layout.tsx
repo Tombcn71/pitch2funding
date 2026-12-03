@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes"
 import { ClerkProvider } from "@clerk/nextjs"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { DataSync } from "@/components/data-sync"
 import { brand } from "@/lib/brand"
 import { getAccount } from "@/lib/roles"
 import "./globals.css"
@@ -20,10 +21,11 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const account = await getAccount()
   return (
-    <ClerkProvider>
+    <ClerkProvider appearance={{ variables: { colorPrimary: "#1e3a8a" } }}>
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col font-sans">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          <DataSync />
           <SiteHeader signedIn={!!account} role={account?.approved ? account.role : null} />
           <main className="flex-1">{children}</main>
           <SiteFooter />

@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ArrowRight, SlidersHorizontal } from "lucide-react"
 import { usePitches } from "@/lib/store"
 import { Loading, PageHeader, StatusBadge } from "@/components/ui"
@@ -18,8 +18,11 @@ export default function AcceleratorsPage() {
   const me = programmeState.use()
   const [view, setView] = useState<View>("for-you")
   // "Nieuw" bepalen t.o.v. het moment dat de pagina openging, zodat labels niet verdwijnen bij openen van de bel
-  const [newSince] = useState(() => (typeof window === "undefined" ? "" : programmeState.get().seenAt))
-  if (!all || !me) return <Loading />
+  const [newSince, setNewSince] = useState<string | null>(null)
+  useEffect(() => {
+    if (me && newSince === null) setNewSince(me.seenAt)
+  }, [me, newSince])
+  if (!all || !me || newSince === null) return <Loading />
 
   const listed = all
     .filter(isListed)

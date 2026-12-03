@@ -1,4 +1,4 @@
-import type { Pitch } from "./store"
+import type { Pitch, TrainingRequest } from "./types"
 import { demoScript } from "./demo-script"
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString()
@@ -172,6 +172,8 @@ const extra: Record<string, Partial<Pitch>> = {
   greenroute: {
     stage: "Seed",
     applause: 12,
+    public: true,
+    tagline: "Shared, electric last-mile delivery for local shops",
     invites: [
       {
         id: "inv-levante",
@@ -207,4 +209,37 @@ export function seedPitches(): Pitch[] {
     createdAt: daysAgo(age),
     updatedAt: daysAgo(Math.max(0, age - 2)),
   }))
+}
+
+/** Voorbeeld-trainingsaanvragen (voor het coach-dashboard). */
+export function seedTrainings(): TrainingRequest[] {
+  return [
+    {
+      id: "t-agrodata",
+      mine: false,
+      company: "AgroData",
+      pitchId: "agrodata",
+      type: "coaching",
+      format: "online",
+      date: inDays(4),
+      slot: "evening",
+      message: "We pitch at an accelerator in Sevilla soon. Can we work on the opening and the ask?",
+      status: "requested",
+      createdAt: daysAgo(1),
+    },
+    {
+      id: "t-pagofacil",
+      mine: false,
+      company: "PagoFácil",
+      pitchId: "pagofacil",
+      type: "workshop",
+      format: "online",
+      date: inDays(9),
+      slot: "afternoon",
+      message: "Workshop for our 6 founders and sales leads.",
+      status: "confirmed",
+      createdAt: daysAgo(6),
+      confirmedAt: daysAgo(5),
+    },
+  ]
 }

@@ -10,6 +10,8 @@ import { PitchMarkdown } from "@/components/pitch-markdown"
 import { FeedbackNote } from "@/components/feedback-note"
 import { daysUntil, formatDate } from "@/components/ui"
 import { CoachCard } from "@/components/coach-card"
+import { VideoRecorder } from "@/components/video-recorder"
+import { VideoEmbed } from "@/components/video-embed"
 
 /* ---------------- Canvas ---------------- */
 
@@ -267,7 +269,13 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
-  if (!script) return <p className="text-muted">Generate a script first, then practise it here.</p>
+  if (!script)
+    return (
+      <div>
+        <p className="text-muted">Generate a script first, then practise it here.</p>
+        <VideoLinkPanel pitch={pitch} />
+      </div>
+    )
   const duration = Math.max(30, speakingTime(script).seconds) // 1× = normaal spreektempo
 
   const fmt = (s: number) => `${Math.floor(Math.abs(s) / 60)}:${String(Math.floor(Math.abs(s) % 60)).padStart(2, "0")}`
@@ -336,6 +344,16 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
         <div className="h-full bg-fg" style={{ width: `${Math.min(100, progress * 100)}%` }} />
       </div>
 
+      <div className="mt-4">
+        <VideoRecorder
+          onStart={() => {
+            reset()
+            setRunning(true)
+          }}
+          onStop={() => setRunning(false)}
+        />
+      </div>
+
       <div
         ref={boxRef}
         className="mt-6 h-[60vh] overflow-y-auto rounded-xl border border-line px-6 py-[25vh] leading-snug sm:px-12"
@@ -358,7 +376,52 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
         <kbd className="rounded border border-line px-1">↑</kbd> <kbd className="rounded border border-line px-1">↓</kbd> faster/slower.
         You can also scroll by hand while it runs.
       </p>
+
+      <VideoLinkPanel pitch={pitch} />
     </div>
+  )
+}
+
+/** Link naar de pitchvideo (YouTube, Vimeo of Loom), zichtbaar voor de coach en accelerators. */
+function VideoLinkPanel({ pitch }: { pitch: Pitch }) {
+  const [url, setUrl] = useState(pitch.videoUrl ?? "")
+  const [error, setError] = useState<string | null>(null)
+  const changed = url.trim() !== (pitch.videoUrl ?? "")
+
+  function save() {
+    const v = url.trim()
+    if (v && !/^https:\/\//i.test(v)) return setError("Paste the full link, starting with https://")
+    setError(null)
+    store.update(pitch.id, { videoUrl: v || undefined })
+  }
+
+  return (
+    <section className="mt-12 border-t border-line pt-8">
+      <h2 className="text-xl font-semibold tracking-tight">Your video pitch</h2>
+      <p className="mt-1 max-w-2xl text-sm text-muted">
+        Upload your video to YouTube as <span className="font-medium text-fg">Unlisted</span> (or use Vimeo or Loom) and
+        paste the link here. {"The coach and accelerators can then watch it with your pitch."}
+      </p>
+      <div className="mt-4 flex max-w-2xl flex-wrap gap-2">
+        <input
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder="https://youtu.be/…"
+          inputMode="url"
+          className="field min-w-0 flex-1"
+          aria-label="Video link"
+        />
+        <button onClick={save} disabled={!changed} className="btn-primary">
+          Save link
+        </button>
+      </div>
+      {error && <p className="mt-2 text-sm text-danger">{error}</p>}
+      {pitch.videoUrl && (
+        <div className="mt-6 max-w-2xl">
+          <VideoEmbed url={pitch.videoUrl} />
+        </div>
+      )}
+    </section>
   )
 }
 

@@ -2,7 +2,7 @@
 
 Startups and students get their pitch ready to apply for an accelerator or funding programme in Spain: practise for free with the tools, train with a professional pitch coach, and get invited by accelerators.
 
-> **Prototype:** logins via Clerk, but no database yet. All data (demo startups, pitches, feedback, notifications) lives in the browser's localStorage. Use "Reset demo" in the footer to start over.
+> **Beta:** logins via Clerk, data in Neon Postgres. Tables are created automatically on first use, together with five demo startups (owner `demo`). Video pitches are links (YouTube unlisted, Vimeo, Loom); the in-app recorder lets founders film themselves with the teleprompter and download the file.
 
 ## Roles
 
@@ -21,7 +21,7 @@ pnpm install
 pnpm dev
 ```
 
-Copy `.env.example` to `.env.local` and fill in the Clerk keys. Optional: add `GOOGLE_API_KEY` to `.env.local` for real AI-written pitches (see `.env.example`). Without a key, a template-based demo script is generated.
+Copy `.env.example` to `.env.local` and fill in the Clerk keys and `DATABASE_URL` (Neon). Optional: add `GOOGLE_API_KEY` to `.env.local` for real AI-written pitches (see `.env.example`). Without a key, a template-based demo script is generated.
 
 ## Pages
 
@@ -40,7 +40,9 @@ Copy `.env.example` to `.env.local` and fill in the Clerk keys. Optional: add `G
 
 ## Code
 
-- `lib/store.ts` — pitches (localStorage); `lib/profile.ts`, `lib/accelerator.ts`, `lib/trainings.ts`, `lib/notifications.ts` — other prototype state
+- `lib/db.ts` — Neon connection, tables, demo data · `lib/data.ts` — all reads/writes as server actions, with a permission check per role
+- `lib/store.ts`, `lib/profile.ts`, `lib/trainings.ts`, `lib/user-state.ts` — the same data in the browser (`lib/remote.ts`: load, show changes immediately, save to the server)
+- `components/video-recorder.tsx`, `components/video-embed.tsx` — record with the teleprompter, play YouTube/Vimeo/Loom links
 - `lib/demo-data.ts`, `lib/teams.ts`, `lib/events.ts` — demo content
 - `lib/ai.ts`, `lib/generate-pitch.ts` — pitch generation with Gemini (server action)
 - `lib/roles.ts`, `lib/role-types.ts`, `middleware.ts` — logins and roles (Clerk)

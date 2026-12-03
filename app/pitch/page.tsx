@@ -55,10 +55,11 @@ export default function PitchPage() {
   }
 
   /** Ingelogd: meteen opslaan. Anders: pitch bewaren, gratis account aanmaken, daarna in My space zetten. */
-  function save(via: "sign-up" | "sign-in" = "sign-up") {
+  async function save(via: "sign-up" | "sign-in" = "sign-up") {
     const title = canvas.problem.split("\n")[0].slice(0, 60) || "My pitch"
     if (isSignedIn) {
-      router.push(`/space/${store.createPitch({ canvas, script: pitch, title })}?tab=practice&saved=1`)
+      const id = await store.createPitch({ canvas, script: pitch, title })
+      router.push(`/space/${id}?tab=practice&saved=1`)
       return
     }
     savePending({ canvas, script: pitch, title })

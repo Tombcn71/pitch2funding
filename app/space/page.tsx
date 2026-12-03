@@ -28,7 +28,7 @@ export default function SpacePage() {
     .flatMap((p) => (p.invites ?? []).map((invite) => ({ pitchId: p.id, invite })))
     .sort((a, b) => b.invite.at.localeCompare(a.invite.at))
 
-  const create = () => router.push(`/space/${store.createPitch({ canvas: emptyCanvas })}`)
+  const create = async () => router.push(`/space/${await store.createPitch({ canvas: emptyCanvas })}`)
   const upcoming = mine
     .filter((p) => p.pitchDate && daysUntil(p.pitchDate) >= 0)
     .sort((a, b) => a.pitchDate!.localeCompare(b.pitchDate!))[0]
@@ -160,7 +160,7 @@ export default function SpacePage() {
                 {i.response ? (
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                      i.response === "accepted" ? "border-fg bg-fg text-bg" : "border-line text-muted"
+                      i.response === "accepted" ? "border-transparent bg-success-soft text-success" : "border-line text-muted"
                     }`}
                   >
                     {i.response === "accepted" ? "Accepted" : "Declined"}
@@ -195,7 +195,7 @@ export default function SpacePage() {
                 </div>
                 <span
                   className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                    t.status === "confirmed" ? "border-fg bg-fg text-bg" : "border-line text-muted"
+                    t.status === "confirmed" ? "border-transparent bg-success-soft text-success" : "border-line text-muted"
                   }`}
                 >
                   {t.status === "confirmed" ? "Confirmed" : "Waiting for confirmation"}

@@ -40,7 +40,7 @@ export function TrainingRequests() {
                   <Check className="h-4 w-4" /> Confirm
                 </button>
               ) : (
-                <span className="rounded-full border border-fg bg-fg px-2.5 py-0.5 text-xs font-medium text-bg">Confirmed</span>
+                <span className="rounded-full border border-transparent bg-success-soft text-success px-2.5 py-0.5 text-xs font-medium">Confirmed</span>
               )}
             </li>
           )

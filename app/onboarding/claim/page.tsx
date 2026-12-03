@@ -24,7 +24,7 @@ export default function ClaimPage() {
       await user.reload()
       const pending = readPending()
       if (!pending) return router.replace("/onboarding")
-      const id = store.createPitch(pending)
+      const id = await store.createPitch(pending)
       clearPending()
       router.replace(`/space/${id}?tab=practice&saved=1`)
       router.refresh()

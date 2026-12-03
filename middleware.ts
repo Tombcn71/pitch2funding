@@ -1,7 +1,16 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
 
 /** Alles hieronder vraagt een login; de rol wordt per sectie gecontroleerd in de layouts. */
-const isProtected = createRouteMatcher(["/space(.*)", "/coach(.*)", "/accelerators(.*)", "/onboarding(.*)"])
+const isProtected = createRouteMatcher([
+  "/space",
+  "/space/(.*)",
+  "/coach", // let op: niet /coaching, dat is openbaar
+  "/coach/(.*)",
+  "/accelerators",
+  "/accelerators/(.*)",
+  "/onboarding",
+  "/onboarding/(.*)",
+])
 
 export default clerkMiddleware(async (auth, req) => {
   if (isProtected(req)) await auth.protect()

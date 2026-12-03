@@ -1,7 +1,7 @@
 "use client"
 
 import type { Pitch } from "./store"
-import { createLocalStore } from "./local-store"
+export { startupInbox } from "./user-state"
 import { coach } from "./coach"
 import { canvasFields } from "./pitch-canvas"
 import { TRAINING_TYPES, SLOTS, formatDay, type TrainingRequest } from "./trainings"
@@ -16,11 +16,6 @@ export type Notification = {
   unread: boolean
   icon: { kind: "coach" } | { kind: "org"; name: string } | { kind: "pitch"; pitch: Pitch }
 }
-
-/** Wanneer de startup voor het laatst zijn meldingen las. */
-export const startupInbox = createLocalStore("pitch-demo-startup-inbox-v1", () => ({
-  seenAt: new Date(Date.now() - 3 * 86_400_000).toISOString(),
-}))
 
 /** Meldingen voor het acceleratorprogramma: nieuwe startups, ready to apply, reacties op uitnodigingen. */
 export function programmeNotifications(pitches: Pitch[], state: { prefs: ProgrammePrefs; seenAt: string }): Notification[] {

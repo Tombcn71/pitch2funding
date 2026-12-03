@@ -70,7 +70,7 @@ export default function PublicStartupPage() {
       <section className="mt-10">
         <h2 className="text-xs font-medium uppercase tracking-widest text-muted">Team</h2>
         <div className="mt-3">
-          <TeamList team={s.mine ? profile.team : (demoTeams[s.id] ?? [{ name: s.founder, role: "Founder", photo: "" }])} />
+          <TeamList team={s.mine ? profile.team : (s.pitch.team ?? demoTeams[s.id] ?? [{ name: s.founder, role: "Founder", photo: "" }])} />
         </div>
       </section>
 

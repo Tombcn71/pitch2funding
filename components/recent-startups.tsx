@@ -25,7 +25,7 @@ export function RecentStartups() {
         <h2 className="text-lg font-semibold tracking-tight">Recently joined {brand.name}</h2>
         <p className="text-xs text-muted">Startups that chose to be public</p>
       </div>
-      <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-bg">
+      <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-card">
         {list.map((s) => (
           <li key={s.id}>
             <Link href={`/startups/${s.id}`} className="flex items-center gap-4 p-4 hover:bg-subtle sm:p-5">
@@ -39,7 +39,7 @@ export function RecentStartups() {
                 </p>
               </div>
               <div className="hidden -space-x-2 sm:flex">
-                {(s.mine ? profile.team : (demoTeams[s.id] ?? [])).map((m) => (
+                {(s.mine ? profile.team : (s.pitch.team ?? demoTeams[s.id] ?? [])).map((m) => (
                   <span key={m.name} className="rounded-full ring-2 ring-bg">
                     <Avatar src={m.photo} name={m.name} size={28} />
                   </span>

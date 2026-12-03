@@ -85,7 +85,7 @@ function TrainingDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="training-title"
-        className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-line bg-bg p-6 shadow-2xl sm:rounded-2xl sm:p-7"
+        className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-line bg-card p-6 shadow-2xl sm:rounded-2xl sm:p-7"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">

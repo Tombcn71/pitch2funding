@@ -24,9 +24,9 @@ export default function Home() {
         <div className="relative mx-auto max-w-5xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
           <Link
             href="/coaching"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1 text-xs font-medium text-muted transition-colors hover:text-fg"
+            className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-xs font-medium text-accent transition-opacity hover:opacity-80"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-success" /> New: 4-hour group programme with {coach.firstName}
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" /> New: 4-hour group programme with {coach.firstName}
             <ArrowRight className="h-3 w-3" />
           </Link>
           <h1 className="mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-7xl">
@@ -43,7 +43,7 @@ export default function Home() {
           </div>
           <p className="mt-5 text-sm text-muted">
             Looking for coaching?{" "}
-            <Link href="/coaching" className="font-medium text-fg underline underline-offset-4">
+            <Link href="/coaching" className="font-medium text-primary underline underline-offset-4">
               See the group programme & pricing
             </Link>
           </p>
@@ -54,28 +54,28 @@ export default function Home() {
           <div className="rounded-2xl border border-line bg-subtle p-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] sm:p-3">
             <div className="grid gap-2 rounded-xl sm:gap-3 md:grid-cols-[1.25fr_1fr]">
               {/* Teleprompter op een telefoon */}
-              <div className="rounded-xl border border-line bg-bg px-5 py-7 sm:py-8">
+              <div className="rounded-xl border border-line bg-card px-5 py-7 sm:py-8">
                 <TeleprompterDemo />
               </div>
 
               {/* Op mobiel alleen de teleprompter */}
               <div className="hidden gap-2 sm:gap-3 md:grid">
                 {/* Coach-feedback */}
-                <div className="rounded-xl border border-line bg-bg p-6 text-left">
+                <div className="rounded-xl border border-line bg-card p-6 text-left">
                   <div className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={coach.photo} alt="" className="h-11 w-11 rounded-full object-cover" />
                     <p className="text-lg">
-                      <span className="font-medium">{coach.firstName}</span> <span className="text-muted">left feedback</span>
+                      <span className="font-medium">{coach.firstName}</span> <span className="text-accent">left feedback</span>
                     </p>
                   </div>
-                  <p className="mt-4 border-l-2 border-fg pl-4 text-xl leading-snug font-medium">
+                  <p className="mt-4 border-l-2 border-accent pl-4 text-xl leading-snug font-medium">
                     Strong number — now start with one person. Make us feel it.
                   </p>
                 </div>
                 {/* Klaar om aan te melden */}
-                <div className="rounded-xl border border-line bg-bg p-6 text-left">
-                  <p className="flex items-center gap-2 text-lg font-semibold">
+                <div className="rounded-xl border border-line bg-card p-6 text-left">
+                  <p className="flex items-center gap-2 text-lg font-semibold text-success">
                     <ClipboardCheck className="h-5 w-5" /> Ready to apply
                   </p>
                   <ul className="mt-4 space-y-2.5 text-base">
@@ -105,7 +105,7 @@ export default function Home() {
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">How it works</h2>
           <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step.title} className="bg-bg p-6">
+              <li key={step.title} className="bg-card p-6">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-sm tabular-nums">
                   {i + 1}
                 </span>
@@ -135,7 +135,7 @@ export default function Home() {
                 <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
                   {[
                     "Build your pitch with AI in minutes",
-                    "Practise with the teleprompter",
+                    "Practise with the teleprompter and record your video pitch",
                     "Request training and get feedback from a coach",
                     "Get ready to apply to programmes in Spain",
                   ].map((p) => (
@@ -181,7 +181,7 @@ export default function Home() {
               <p className="mt-5 text-xs font-medium uppercase tracking-widest text-muted">Your coach</p>
               <h3 className="mt-2 font-semibold">Train with {coach.name}.</h3>
               <p className="mt-2 text-sm text-muted">Feedback on every part of your pitch — and she tells you when you&apos;re ready to apply.</p>
-              <p className="mt-4 text-3xl font-semibold tabular-nums tracking-tight">{coach.startupsTrained}</p>
+              <p className="mt-4 text-3xl font-semibold tabular-nums tracking-tight text-accent">{coach.startupsTrained}</p>
               <p className="text-sm text-muted">startups trained in Spain and Latin America · certified Best 3 Minutes coach</p>
               <p className="mt-4 flex items-center gap-1 text-sm font-medium">
                 Coaching & pricing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

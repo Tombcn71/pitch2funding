@@ -1,7 +1,13 @@
-import type { TeamMember } from "./profile"
+import type { TeamMember } from "./types"
 
 /** Teams van de demo-startups (eigen startup: team uit het profiel). */
 export const demoTeams: Record<string, TeamMember[]> = {
+  greenroute: [
+    { name: "Ana García", role: "CEO & co-founder · ex-Glovo operations", photo: "/team/greenroute-1.jpg" },
+    { name: "Javier Moreno", role: "CTO & co-founder · 10 years logistics software", photo: "/team/greenroute-2.jpg" },
+    { name: "Lucía Fernández", role: "Head of Operations · runs our 18 riders", photo: "/team/greenroute-3.jpg" },
+    { name: "Marc Puig", role: "Head of Growth · onboards the shops", photo: "/team/greenroute-4.jpg" },
+  ],
   agrodata: [
     { name: "Camila Restrepo", role: "CEO & co-founder · agronomist, PhD", photo: "/team/agrodata-1.jpg" },
     { name: "Andrés Gómez", role: "CTO & co-founder · ML engineer, ex-Glovo", photo: "/team/agrodata-2.jpg" },

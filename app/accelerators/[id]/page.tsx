@@ -3,25 +3,23 @@
 import Link from "next/link"
 import { useState } from "react"
 import { useParams } from "next/navigation"
-import { ArrowLeft, BadgeCheck, Check, Play } from "lucide-react"
+import { ArrowLeft, BadgeCheck, Check } from "lucide-react"
+import { VideoEmbed } from "@/components/video-embed"
 import { store, usePitch } from "@/lib/store"
 import { canvasFields } from "@/lib/pitch-canvas"
 import { PitchMarkdown } from "@/components/pitch-markdown"
 import { Loading, NotFound, StatusBadge, formatDate } from "@/components/ui"
 import { Avatar } from "@/components/avatar"
-import { CompanyProfile } from "@/components/company-profile"
 import { CompanyLogo } from "@/components/company-logo"
 import { TeamList } from "@/components/team-list"
 import { demoTeams } from "@/lib/teams"
-import { useProfile } from "@/lib/profile"
 import { coach } from "@/lib/coach"
 import { demoProgramme, inviteOptions, invitesFrom, isListed, isReady, stageOf } from "@/lib/accelerator"
 
 export default function AcceleratorStartupPage() {
   const { id } = useParams<{ id: string }>()
   const pitch = usePitch(id)
-  const profile = useProfile()
-  if (pitch === undefined || !profile) return <Loading />
+  if (pitch === undefined) return <Loading />
   if (pitch === null || !isListed(pitch)) return <NotFound back="/accelerators" label="Back to startups" />
 
   const facts = canvasFields.filter((f) => ["market", "traction", "business", "team"].includes(f.key))
@@ -53,28 +51,16 @@ export default function AcceleratorStartupPage() {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_320px]">
         <div>
-          {/* Placeholder voor de videopitch (volgende stap) */}
-          <div className="flex aspect-video flex-col items-center justify-center gap-3 rounded-xl border border-line bg-subtle text-muted">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-fg text-bg">
-              <Play className="ml-0.5 h-6 w-6" />
-            </span>
-            <p className="text-sm">Video pitch — coming in the next step</p>
-          </div>
+          <VideoEmbed url={pitch.videoUrl} emptyText="This startup hasn't added a video pitch yet" />
 
-          {!pitch.mine && demoTeams[pitch.id] && (
+          {(pitch.team ?? demoTeams[pitch.id])?.length ? (
             <div className="mt-10">
               <h2 className="mb-3 text-xs font-medium uppercase tracking-widest text-muted">Team</h2>
-              <div className="rounded-xl border border-line p-5">
-                <TeamList team={demoTeams[pitch.id]} />
+              <div className="rounded-xl border border-line bg-card p-5">
+                <TeamList team={pitch.team ?? demoTeams[pitch.id]} />
               </div>
             </div>
-          )}
-          {pitch.mine && (
-            <div className="mt-10">
-              <h2 className="mb-3 text-xs font-medium uppercase tracking-widest text-muted">Company & team</h2>
-              <CompanyProfile profile={profile} />
-            </div>
-          )}
+          ) : null}
 
           <h2 className="mt-10 text-xs font-medium uppercase tracking-widest text-muted">Pitch script</h2>
           <article className="mt-3 rounded-xl border border-line p-6 sm:p-8">
@@ -190,7 +176,7 @@ function InvitePanel({
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Personal message (optional)"
             rows={3}
-            className="mt-3 w-full resize-none rounded-lg border border-line bg-bg p-3 text-sm outline-none focus:border-fg"
+            className="mt-3 w-full resize-none rounded-lg border border-line bg-card p-3 text-sm outline-none focus:border-primary"
           />
           <button onClick={send} className="btn-primary mt-3 w-full">
             Send invitation

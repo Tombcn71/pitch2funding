@@ -1,0 +1,49 @@
+import "server-only"
+
+import { neon } from "@neondatabase/serverless"
+import { seedPitches, seedTrainings } from "./demo-data"
+
+/** Neon Postgres. Alle tabellen bewaren hun inhoud als JSON (`data`), plus de eigenaar (Clerk user id). */
+export const sql = neon(process.env.DATABASE_URL!)
+
+/** Eigenaar van de voorbeeldstartups. */
+export const DEMO_OWNER = "demo"
+
+let ready: Promise<void> | null = null
+
+/** Tabellen aanmaken en voorbeelddata vullen, één keer per serverproces. */
+export function ensureDb() {
+  ready ??= (async () => {
+    await sql`CREATE TABLE IF NOT EXISTS pitches (
+      id text PRIMARY KEY,
+      owner_id text NOT NULL,
+      data jsonb NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )`
+    await sql`CREATE INDEX IF NOT EXISTS pitches_owner ON pitches (owner_id)`
+    await sql`CREATE TABLE IF NOT EXISTS profiles (user_id text PRIMARY KEY, data jsonb NOT NULL)`
+    await sql`CREATE TABLE IF NOT EXISTS trainings (
+      id text PRIMARY KEY,
+      owner_id text NOT NULL,
+      data jsonb NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )`
+    await sql`CREATE TABLE IF NOT EXISTS user_state (user_id text PRIMARY KEY, data jsonb NOT NULL)`
+
+    const [{ n }] = (await sql`SELECT count(*)::int AS n FROM pitches WHERE owner_id = ${DEMO_OWNER}`) as { n: number }[]
+    if (n === 0) {
+      for (const { mine: _mine, ...p } of seedPitches()) {
+        void _mine
+        await sql`INSERT INTO pitches (id, owner_id, data) VALUES (${p.id}, ${DEMO_OWNER}, ${JSON.stringify(p)}) ON CONFLICT DO NOTHING`
+      }
+      for (const { mine: _mine, ...t } of seedTrainings()) {
+        void _mine
+        await sql`INSERT INTO trainings (id, owner_id, data) VALUES (${t.id}, ${DEMO_OWNER}, ${JSON.stringify(t)}) ON CONFLICT DO NOTHING`
+      }
+    }
+  })().catch((e) => {
+    ready = null // volgende keer opnieuw proberen
+    throw e
+  })
+  return ready
+}

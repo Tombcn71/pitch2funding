@@ -1,7 +1,8 @@
 "use client"
 
-import { createLocalStore } from "./local-store"
-import type { Pitch } from "./store"
+import type { Pitch, ProgrammePrefs } from "./types"
+export { programmeState } from "./user-state"
+export type { ProgrammePrefs } from "./types"
 import { eventDate, events } from "./events"
 
 /**
@@ -43,8 +44,7 @@ export const SECTORS = ["AgriTech", "EdTech", "FinTech", "HealthTech", "Logistic
 export const REGIONS = ["Spain", "Latin America", "Rest of Europe"] as const
 export const STAGES = ["Pre-seed", "Seed", "Series A"] as const
 
-export type Frequency = "instant" | "weekly" | "off"
-export type ProgrammePrefs = { sectors: string[]; regions: string[]; stages: string[]; frequency: Frequency }
+export type Frequency = ProgrammePrefs["frequency"]
 
 const LATAM = ["Argentina", "Brazil", "Chile", "Colombia", "Ecuador", "Mexico", "Peru", "Uruguay"]
 export const regionOf = (country: string) =>
@@ -61,16 +61,5 @@ export function matches(p: Pitch, prefs: ProgrammePrefs) {
   const ok = (list: string[], value: string) => list.length === 0 || list.includes(value)
   return ok(prefs.sectors, p.sector) && ok(prefs.regions, regionOf(p.country)) && ok(prefs.stages, stageOf(p))
 }
-
-/** Voorkeuren van het demo-programma + wanneer het voor het laatst zijn meldingen las. */
-export const programmeState = createLocalStore("pitch-demo-programme-v1", () => ({
-  prefs: {
-    sectors: [],
-    regions: ["Spain", "Latin America"],
-    stages: ["Pre-seed", "Seed"],
-    frequency: "instant" as Frequency,
-  } as ProgrammePrefs,
-  seenAt: new Date(Date.now() - 5 * 86_400_000).toISOString(),
-}))
 
 export const invitesFrom = (p: Pitch, programme: string) => (p.invites ?? []).filter((i) => i.programme === programme)

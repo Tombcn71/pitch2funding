@@ -61,7 +61,7 @@ export function NotificationBell({
       </button>
 
       {open && (
-        <div className="absolute right-0 z-30 mt-2 w-[23rem] overflow-hidden max-sm:fixed max-sm:inset-x-4 max-sm:top-28 max-sm:mt-0 max-sm:w-auto rounded-xl border border-line bg-bg shadow-2xl">
+        <div className="absolute right-0 z-30 mt-2 w-[23rem] overflow-hidden max-sm:fixed max-sm:inset-x-4 max-sm:top-28 max-sm:mt-0 max-sm:w-auto rounded-xl border border-line bg-card shadow-2xl">
           <p className="border-b border-line px-4 py-3 text-sm font-semibold">Notifications</p>
           {snapshot.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted">Nothing new yet.</p>

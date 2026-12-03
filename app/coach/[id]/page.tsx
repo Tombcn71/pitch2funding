@@ -7,6 +7,7 @@ import { ArrowLeft, Check, Send, Undo2 } from "lucide-react"
 import { store, usePitch, type Pitch } from "@/lib/store"
 import { canvasFields } from "@/lib/pitch-canvas"
 import { PitchMarkdown } from "@/components/pitch-markdown"
+import { VideoEmbed } from "@/components/video-embed"
 import { FeedbackNote } from "@/components/feedback-note"
 import { Loading, NotFound, StatusBadge, formatDate } from "@/components/ui"
 import { CompanyLogo } from "@/components/company-logo"
@@ -39,11 +40,16 @@ export default function CoachReviewPage() {
         {pitch.pitchDate && ` · pitches ${formatDate(pitch.pitchDate)}`}
       </p>
       <div className="mt-3">
-        <TeamList team={pitch.mine ? (profile?.team ?? []) : (demoTeams[pitch.id] ?? [])} compact />
+        <TeamList team={pitch.team ?? demoTeams[pitch.id] ?? profile?.team ?? []} compact />
       </div>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_280px]">
         <div className="space-y-8">
+          <section>
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-widest text-muted">Video pitch</h2>
+            <VideoEmbed url={pitch.videoUrl} emptyText="No video pitch yet" />
+          </section>
+
           <section>
             <h2 className="mb-4 text-xs font-medium uppercase tracking-widest text-muted">Pitch canvas</h2>
             <div className="space-y-6">

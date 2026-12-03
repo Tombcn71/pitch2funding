@@ -14,10 +14,10 @@ const demoLogos: Record<string, string> = {
 }
 
 /** Bedrijfslogo; eigen pitches gebruiken het logo uit het profiel, anders initialen. */
-export function CompanyLogo({ pitch, size = 40 }: { pitch: Pick<Pitch, "id" | "mine" | "company">; size?: number }) {
+export function CompanyLogo({ pitch, size = 40 }: { pitch: Pick<Pitch, "id" | "mine" | "company"> & { logo?: string }; size?: number }) {
   const profile = useProfile()
   const [failed, setFailed] = useState(false)
-  const src = demoLogos[pitch.id] ?? (pitch.mine ? profile?.logo : undefined)
+  const src = demoLogos[pitch.id] ?? (pitch.mine ? profile?.logo : undefined) ?? pitch.logo
   const radius = Math.round(size * 0.22)
 
   if (!src || failed) {

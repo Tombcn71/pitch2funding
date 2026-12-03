@@ -52,7 +52,7 @@ export function TeleprompterDemo() {
           <div className="flex items-center justify-between">
             <p className="text-3xl font-semibold tabular-nums">{fmt(elapsed)}</p>
             <div className="flex gap-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#1e3a8a] px-2.5 py-1.5 text-xs font-medium text-white">
                 <Pause className="h-3.5 w-3.5" /> Pause
               </span>
               <span className="inline-flex items-center rounded-md border border-zinc-200 px-2 py-1.5">
