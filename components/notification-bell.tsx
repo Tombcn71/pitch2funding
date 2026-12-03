@@ -7,6 +7,7 @@ import type { Notification } from "@/lib/notifications"
 import { timeAgo } from "@/lib/time"
 import { coach } from "@/lib/coach"
 import { Avatar } from "./avatar"
+import { CompanyLogo } from "./company-logo"
 
 /** Belletje met meldingen. Bij openen worden ze als gelezen gemarkeerd (`onSeen`). */
 export function NotificationBell({
@@ -93,6 +94,7 @@ export function NotificationBell({
 }
 
 function NotificationIcon({ n }: { n: Notification }) {
-  void n
+  if (n.icon.kind === "pitch") return <CompanyLogo pitch={n.icon.pitch} size={32} />
+  if (n.icon.kind === "org") return <Avatar name={n.icon.name} size={32} />
   return <Avatar src={coach.photo} name={coach.name} size={32} />
 }

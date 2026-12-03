@@ -162,7 +162,22 @@ const seeds: Seed[] = [
 ]
 
 const extra: Record<string, Partial<Pitch>> = {
-  greenroute: { stage: "Seed", applause: 12 },
+  greenroute: {
+    stage: "Seed",
+    applause: 12,
+    invites: [
+      {
+        id: "inv-levante",
+        programme: "Levante Startups",
+        from: "Javier Soler",
+        title: "Alicante Digital Demo Day",
+        date: inDays(72),
+        city: "Alicante",
+        message: "We liked your pitch — would you like to pitch at our spring demo day?",
+        at: daysAgo(1),
+      },
+    ],
+  },
   agrodata: { stage: "Pre-seed", public: true, applause: 22, tagline: "Plant-disease diagnosis for coffee farmers, via WhatsApp" },
   saludya: {
     stage: "Seed",

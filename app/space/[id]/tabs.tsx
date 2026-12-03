@@ -1,5 +1,6 @@
 "use client"
 
+import { VoiceTextarea } from "@/components/voice-textarea"
 import { useEffect, useRef, useState } from "react"
 import { CalendarDays, Clock, Loader2, Minus, Pause, Pencil, Play, Plus, RotateCcw, Send, Sparkles } from "lucide-react"
 import { store, type Pitch } from "@/lib/store"
@@ -40,12 +41,12 @@ export function CanvasTab({ pitch, onGenerated }: { pitch: Pitch; onGenerated: (
                 <span className="w-5 text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 {field.label}
               </label>
-              <textarea
+              <VoiceTextarea
                 id={field.key}
                 rows={3}
                 value={pitch.canvas[field.key]}
                 placeholder={field.placeholder}
-                onChange={(e) => set(field.key, e.target.value)}
+                onValueChange={(v) => set(field.key, v)}
                 className="field resize-y"
               />
               {notes.map((n) => (

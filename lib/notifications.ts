@@ -5,6 +5,7 @@ import { createLocalStore } from "./local-store"
 import { coach } from "./coach"
 import { canvasFields } from "./pitch-canvas"
 import { TRAINING_TYPES, SLOTS, formatDay, type TrainingRequest } from "./trainings"
+import { demoProgramme, invitesFrom, isReady, matches, regionOf, stageOf, type ProgrammePrefs } from "./accelerator"
 
 export type Notification = {
   id: string
@@ -13,7 +14,7 @@ export type Notification = {
   href: string
   at: string
   unread: boolean
-  icon: { kind: "coach" }
+  icon: { kind: "coach" } | { kind: "org"; name: string } | { kind: "pitch"; pitch: Pitch }
 }
 
 /** Wanneer de startup voor het laatst zijn meldingen las. */
@@ -21,7 +22,50 @@ export const startupInbox = createLocalStore("pitch-demo-startup-inbox-v1", () =
   seenAt: new Date(Date.now() - 3 * 86_400_000).toISOString(),
 }))
 
-/** Meldingen voor de startup: feedback, ready to apply, bevestigde trainingen. */
+/** Meldingen voor het acceleratorprogramma: nieuwe startups, ready to apply, reacties op uitnodigingen. */
+export function programmeNotifications(pitches: Pitch[], state: { prefs: ProgrammePrefs; seenAt: string }): Notification[] {
+  const out: Notification[] = []
+  for (const p of pitches) {
+    const where = regionOf(p.country) === "Spain" ? "Spain" : p.country
+    if (matches(p, state.prefs)) {
+      out.push({
+        id: `new-${p.id}`,
+        title: `New startup: ${p.company}`,
+        body: `${p.sector} · ${where} · ${stageOf(p)}`,
+        href: `/accelerators/${p.id}`,
+        at: p.createdAt,
+        unread: p.createdAt > state.seenAt,
+        icon: { kind: "pitch", pitch: p },
+      })
+      if (isReady(p) && p.readyAt) {
+        out.push({
+          id: `ready-${p.id}`,
+          title: `${p.company} is ready to apply`,
+          body: `Coached by ${coach.name}`,
+          href: `/accelerators/${p.id}`,
+          at: p.readyAt,
+          unread: p.readyAt > state.seenAt,
+          icon: { kind: "pitch", pitch: p },
+        })
+      }
+    }
+    for (const i of invitesFrom(p, demoProgramme.name)) {
+      if (!i.response || !i.respondedAt) continue
+      out.push({
+        id: `resp-${i.id}`,
+        title: `${p.company} ${i.response === "accepted" ? "accepted" : "declined"} your invitation`,
+        body: i.title,
+        href: `/accelerators/${p.id}`,
+        at: i.respondedAt,
+        unread: i.respondedAt > state.seenAt,
+        icon: { kind: "pitch", pitch: p },
+      })
+    }
+  }
+  return out.sort((a, b) => b.at.localeCompare(a.at))
+}
+
+/** Meldingen voor de startup: feedback, ready to apply, bevestigde trainingen, uitnodigingen. */
 export function startupNotifications(pitches: Pitch[], seenAt: string, trainingList: TrainingRequest[] = []): Notification[] {
   const out: Notification[] = []
   for (const t of trainingList) {
@@ -47,6 +91,17 @@ export function startupNotifications(pitches: Pitch[], seenAt: string, trainingL
         at: f.createdAt,
         unread: f.createdAt > seenAt,
         icon: { kind: "coach" },
+      })
+    }
+    for (const i of p.invites ?? []) {
+      out.push({
+        id: `inv-${i.id}`,
+        title: `${i.programme} invited you`,
+        body: i.title,
+        href: "/space#invitations",
+        at: i.at,
+        unread: i.at > seenAt,
+        icon: { kind: "org", name: i.programme },
       })
     }
     if (p.status === "investment_ready" && p.readyAt) {

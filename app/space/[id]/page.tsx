@@ -3,7 +3,8 @@
 import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, Trash2 } from "lucide-react"
+import { ArrowLeft, Check, Trash2, X } from "lucide-react"
+import { coach } from "@/lib/coach"
 import { usePitch, store } from "@/lib/store"
 import { Loading, NotFound, StatusBadge } from "@/components/ui"
 import { CanvasTab, FeedbackTab, PracticeTab, ScriptTab } from "./tabs"
@@ -32,6 +33,7 @@ function Workspace() {
   const pitch = usePitch(id)
   const initial = tabs.find((t) => t.key === params.get("tab"))?.key ?? "canvas"
   const [tab, setTab] = useState<TabKey>(initial)
+  const [welcome, setWelcome] = useState(params.get("saved") === "1")
 
   if (pitch === undefined) return <Loading />
   if (pitch === null) return <NotFound back="/space" label="Back to my space" />
@@ -64,6 +66,27 @@ function Workspace() {
           <Trash2 className="h-4 w-4" />
         </button>
       </div>
+
+      {welcome && (
+        <div className="relative mt-6 rounded-xl border border-line bg-subtle p-5 pr-12">
+          <button
+            onClick={() => setWelcome(false)}
+            aria-label="Close"
+            className="absolute top-4 right-4 cursor-pointer text-muted hover:text-fg"
+          >
+            <X className="h-4 w-4" />
+          </button>
+          <p className="flex items-center gap-2 font-medium">
+            <Check className="h-4 w-4 text-success" /> Your pitch is saved
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            Practise it out loud with the teleprompter below. Want personal feedback before you apply?{" "}
+            <Link href="/coaching" className="text-fg underline underline-offset-4">
+              Get a pitch review from {coach.firstName}
+            </Link>
+          </p>
+        </div>
+      )}
 
       <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto border-b border-line">
         {tabs.map((t) => {

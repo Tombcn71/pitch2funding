@@ -3,6 +3,7 @@
 import { store } from "@/lib/store"
 import { startupInbox } from "@/lib/notifications"
 import { trainings } from "@/lib/trainings"
+import { programmeState } from "@/lib/accelerator"
 
 export function SiteFooter() {
   return (
@@ -16,6 +17,7 @@ export function SiteFooter() {
               store.reset()
               startupInbox.reset()
               trainings.reset()
+              programmeState.reset()
             }}
             className="cursor-pointer underline underline-offset-4 hover:text-fg"
           >

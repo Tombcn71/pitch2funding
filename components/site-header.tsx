@@ -3,19 +3,40 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Megaphone } from "lucide-react"
+import { UserButton } from "@clerk/nextjs"
 import { ThemeSwitch } from "./theme-switch"
 import { brand } from "@/lib/brand"
+import type { Role } from "@/lib/role-types"
 
-const links = [
+type NavLink = { href: string; label: string }
+
+const publicLinks: NavLink[] = [
   { href: "/pitch", label: "Create pitch" },
-  { href: "/space", label: "My space" },
-  { href: "/coach", label: "Coach" },
   { href: "/agenda", label: "Agenda" },
   { href: "/coaching", label: "Coaching" },
 ]
 
-export function SiteHeader() {
+/** Menu per rol: iedereen ziet alleen wat bij zijn rol hoort. */
+const linksByRole: Record<Role, NavLink[]> = {
+  startup: [
+    { href: "/space", label: "My space" },
+    { href: "/pitch", label: "Create pitch" },
+    { href: "/agenda", label: "Agenda" },
+    { href: "/coaching", label: "Coaching" },
+  ],
+  coach: [
+    { href: "/coach", label: "Dashboard" },
+    { href: "/agenda", label: "Agenda" },
+  ],
+  accelerator: [
+    { href: "/accelerators", label: "Startups" },
+    { href: "/agenda", label: "Agenda" },
+  ],
+}
+
+export function SiteHeader({ signedIn, role }: { signedIn: boolean; role: Role | null }) {
   const pathname = usePathname()
+  const links = role ? linksByRole[role] : publicLinks
 
   const nav = links.map((link) => {
     const active = pathname === link.href || pathname.startsWith(link.href + "/")
@@ -40,7 +61,21 @@ export function SiteHeader() {
           <span>{brand.name}</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">{nav}</nav>
-        <ThemeSwitch />
+        <div className="flex items-center gap-2">
+          <ThemeSwitch />
+          {signedIn ? (
+            <UserButton />
+          ) : (
+            <>
+              <Link href="/sign-in" className="rounded-md px-2.5 py-1.5 text-sm text-muted hover:text-fg">
+                Sign in
+              </Link>
+              <Link href="/sign-up" className="btn-primary hidden rounded-full px-4 py-2 sm:inline-flex">
+                Get started
+              </Link>
+            </>
+          )}
+        </div>
       </div>
       <nav className="-mt-2 flex gap-1 overflow-x-auto px-2 pb-2 md:hidden">{nav}</nav>
     </header>

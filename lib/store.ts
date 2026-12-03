@@ -13,6 +13,19 @@ export type PitchStatus = "draft" | "in_review" | "feedback" | "investment_ready
 
 export type Version = { id: string; script: string; source: "ai" | "edit"; createdAt: string }
 export type Feedback = { id: string; section: string; body: string; author: string; createdAt: string }
+/** Uitnodiging van een acceleratorprogramma (voor een event of om te solliciteren). */
+export type Invite = {
+  id: string
+  programme: string
+  from: string // naam van de persoon bij het programma
+  title: string // bv. "Barcelona Tech Demo Day"
+  date: string | null // YYYY-MM-DD
+  city: string
+  message?: string
+  at: string
+  response?: "accepted" | "declined"
+  respondedAt?: string
+}
 
 export type Pitch = {
   id: string
@@ -33,6 +46,7 @@ export type Pitch = {
   public?: boolean // zichtbaar op de homepage + openbaar profiel (andere startups; eigen startup: via profiel)
   tagline?: string // één zin voor de openbare lijst
   applause?: number
+  invites?: Invite[]
   createdAt: string
   updatedAt: string
 }
@@ -138,6 +152,19 @@ export const store = {
   },
   deleteFeedback(id: string, feedbackId: string) {
     update(id, (p) => ({ feedback: p.feedback.filter((f) => f.id !== feedbackId) }))
+  },
+  invite(id: string, invite: Omit<Invite, "id" | "at" | "response" | "respondedAt">) {
+    // Geen updatedAt-wijziging: uitnodigen is geen bewerking van de pitch
+    save(load().map((p) => (p.id === id ? { ...p, invites: [...(p.invites ?? []), { ...invite, id: uid(), at: now() }] } : p)))
+  },
+  respondToInvite(id: string, inviteId: string, response: "accepted" | "declined") {
+    save(
+      load().map((p) =>
+        p.id === id
+          ? { ...p, invites: (p.invites ?? []).map((i) => (i.id === inviteId ? { ...i, response, respondedAt: now() } : i)) }
+          : p,
+      ),
+    )
   },
   applaud(id: string) {
     save(load().map((p) => (p.id === id ? { ...p, applause: (p.applause ?? 0) + 1 } : p)))

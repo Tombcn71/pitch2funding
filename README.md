@@ -1,8 +1,18 @@
 # Pitch2Funding
 
-The pitch-to-funding platform: startups build their pitch and get it coached, investors receive only pitches that are ready and match what they invest in.
+Startups and students get their pitch ready to apply for an accelerator or funding programme in Spain: practise for free with the tools, train with a professional pitch coach, and get invited by accelerators.
 
-> **Prototype:** no logins and no database yet. All data (demo startups, pitches, feedback, notifications) lives in the browser's localStorage. Use "Reset demo" in the footer to start over.
+> **Prototype:** logins via Clerk, but no database yet. All data (demo startups, pitches, feedback, notifications) lives in the browser's localStorage. Use "Reset demo" in the footer to start over.
+
+## Roles
+
+| Role | How you get it | Home |
+|---|---|---|
+| Startup or student | Choose it after signing up (`/onboarding`) | `/space` |
+| Accelerator programme | Choose it after signing up, then approve in the Clerk dashboard: set public metadata `"approved": true` | `/accelerators` |
+| Coach | Add the e-mail address to `COACH_EMAILS` in `.env.local` | `/coach` |
+
+The role is stored in Clerk as `publicMetadata.role` (`startup` / `accelerator`). To change it, edit the user's public metadata in the Clerk dashboard.
 
 ## Run locally
 
@@ -11,7 +21,7 @@ pnpm install
 pnpm dev
 ```
 
-Optional: add `GOOGLE_API_KEY` to `.env.local` for real AI-written pitches (see `.env.example`). Without a key, a template-based demo script is generated.
+Copy `.env.example` to `.env.local` and fill in the Clerk keys. Optional: add `GOOGLE_API_KEY` to `.env.local` for real AI-written pitches (see `.env.example`). Without a key, a template-based demo script is generated.
 
 ## Pages
 
@@ -19,9 +29,10 @@ Optional: add `GOOGLE_API_KEY` to `.env.local` for real AI-written pitches (see 
 |---|---|---|
 | `/` | everyone | Home, recently joined startups |
 | `/pitch` | everyone | Free AI pitch generator, save to "My space" |
-| `/space`, `/space/[id]` | startups | Company profile, pitches, canvas, script versions, teleprompter, feedback, training requests, notifications |
-| `/coach`, `/coach/[id]` | coach | Training requests, all startups, feedback per part, mark "investment ready" |
-| `/investors` (+ `/settings`, `/email`, `/[id]`) | investors | Matched deal flow, notifications, preferences, email preview, request intro |
+| `/sign-in`, `/sign-up`, `/onboarding` | everyone | Log in, create account, choose role |
+| `/space`, `/space/[id]` | startups & students | Company profile, pitches, canvas, script versions, teleprompter, feedback, training requests, notifications |
+| `/coach`, `/coach/[id]` | coach | Training requests, all startups, feedback per part, mark "ready to apply" |
+| `/accelerators` (+ `/settings`, `/[id]`) | accelerators | All startups, matches, notifications, preferences, invite to events |
 | `/startups/[id]` | everyone | Public startup profile (opt-in): logo, sector, team, share, upvote |
 | `/agenda` | everyone | Pitch events in Spain (example data) |
 | `/coaching` | everyone | Coach profile and pricing |
@@ -29,7 +40,8 @@ Optional: add `GOOGLE_API_KEY` to `.env.local` for real AI-written pitches (see 
 
 ## Code
 
-- `lib/store.ts` — pitches (localStorage); `lib/profile.ts`, `lib/investors.ts`, `lib/trainings.ts`, `lib/notifications.ts` — other prototype state
+- `lib/store.ts` — pitches (localStorage); `lib/profile.ts`, `lib/accelerator.ts`, `lib/trainings.ts`, `lib/notifications.ts` — other prototype state
 - `lib/demo-data.ts`, `lib/teams.ts`, `lib/events.ts` — demo content
 - `lib/ai.ts`, `lib/generate-pitch.ts` — pitch generation with Gemini (server action)
+- `lib/roles.ts`, `lib/role-types.ts`, `middleware.ts` — logins and roles (Clerk)
 - `lib/brand.ts` — name, domain, tagline

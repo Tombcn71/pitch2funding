@@ -3,11 +3,15 @@
 import { useEffect, useState, type FormEvent } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, Check, Copy, Download, FolderPlus, Loader2, Printer, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Copy, Download, FolderPlus, Loader2, Printer } from "lucide-react"
+import { useAuth } from "@clerk/nextjs"
 import { store } from "@/lib/store"
 import { canvasFields, emptyCanvas, type CanvasKey, type PitchCanvas } from "@/lib/pitch-canvas"
 import { generatePitch } from "@/lib/generate-pitch"
 import { PitchMarkdown } from "@/components/pitch-markdown"
+import { savePending } from "@/lib/pending-pitch"
+import { coach } from "@/lib/coach"
+import { VoiceTextarea } from "@/components/voice-textarea"
 
 const DRAFT_KEY = "pitch-canvas-draft"
 
@@ -17,8 +21,8 @@ export default function PitchPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [showOffer, setShowOffer] = useState(false)
   const router = useRouter()
+  const { isSignedIn } = useAuth()
 
   // Concept bewaren in de browser, zodat niets verloren gaat bij een refresh
   useEffect(() => {
@@ -48,7 +52,17 @@ export default function PitchPage() {
     if (!result.ok) return setError(result.error)
     setPitch(result.pitch)
     window.scrollTo({ top: 0 })
-    setTimeout(() => setShowOffer(true), 4000)
+  }
+
+  /** Ingelogd: meteen opslaan. Anders: pitch bewaren, gratis account aanmaken, daarna in My space zetten. */
+  function save(via: "sign-up" | "sign-in" = "sign-up") {
+    const title = canvas.problem.split("\n")[0].slice(0, 60) || "My pitch"
+    if (isSignedIn) {
+      router.push(`/space/${store.createPitch({ canvas, script: pitch, title })}?tab=practice&saved=1`)
+      return
+    }
+    savePending({ canvas, script: pitch, title })
+    router.push(`/${via}?next=${encodeURIComponent("/onboarding/claim")}`)
   }
 
   function copy() {
@@ -82,13 +96,7 @@ export default function PitchPage() {
             <button onClick={download} className="btn-secondary">
               <Download className="h-4 w-4" /> Download
             </button>
-            <button
-              onClick={() => {
-                const title = canvas.problem.split("\n")[0].slice(0, 60) || "My pitch"
-                router.push(`/space/${store.createPitch({ canvas, script: pitch, title })}`)
-              }}
-              className="btn-primary"
-            >
+            <button onClick={() => save()} className="btn-primary">
               <FolderPlus className="h-4 w-4" /> Save to my space
             </button>
           </div>
@@ -99,31 +107,10 @@ export default function PitchPage() {
           <PitchMarkdown text={pitch} />
         </article>
 
+        <SaveBlock signedIn={!!isSignedIn} onSave={save} />
+
         <CoachingOffer className="mt-10" />
 
-        {showOffer && (
-          <div className="fixed inset-x-4 bottom-4 z-30 mx-auto max-w-md rounded-xl border border-line bg-bg p-5 shadow-2xl sm:right-6 sm:left-auto sm:mx-0 print:hidden">
-            <button
-              onClick={() => setShowOffer(false)}
-              aria-label="Close"
-              className="absolute top-3 right-3 cursor-pointer text-muted hover:text-fg"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <p className="font-semibold">Your pitch is written. Now make it land.</p>
-            <p className="mt-1 text-sm text-muted">
-              Get personal feedback from a pitch coach before you go on stage.
-            </p>
-            <div className="mt-4 flex gap-2">
-              <Link href="/coaching" className="btn-primary">
-                Get a pitch review
-              </Link>
-              <button onClick={() => setShowOffer(false)} className="btn-secondary">
-                Not now
-              </button>
-            </div>
-          </div>
-        )}
       </div>
     )
   }
@@ -132,7 +119,7 @@ export default function PitchPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pitch Canvas</h1>
       <p className="mt-3 text-muted">
-        Fill in the eight building blocks of your pitch. The AI turns them into a clear pitch script.
+        Fill in the eight building blocks of your pitch — type or tap the microphone and just say it. The AI turns them into a clear pitch script.
       </p>
 
       <form onSubmit={onSubmit} className="mt-10 space-y-7">
@@ -142,13 +129,13 @@ export default function PitchPage() {
               <span className="w-5 text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               {field.label}
             </label>
-            <textarea
+            <VoiceTextarea
               id={field.key}
               rows={3}
               required
               value={canvas[field.key]}
               placeholder={field.placeholder}
-              onChange={(e) => update(field.key, e.target.value)}
+              onValueChange={(v) => update(field.key, v)}
               className="field resize-y"
             />
           </div>
@@ -166,6 +153,35 @@ export default function PitchPage() {
         </button>
       </form>
     </div>
+  )
+}
+
+function SaveBlock({ signedIn, onSave }: { signedIn: boolean; onSave: (via?: "sign-up" | "sign-in") => void }) {
+  return (
+    <section className="mt-10 rounded-2xl bg-fg p-6 text-bg sm:p-8 print:hidden">
+      <h2 className="text-2xl font-semibold tracking-tight">
+        {signedIn ? "Save your pitch and start practising" : "Save your pitch — create a free account"}
+      </h2>
+      <p className="mt-2 max-w-xl text-sm opacity-70">
+        Practise it with the teleprompter, get feedback from {coach.firstName} and get found by accelerators.
+      </p>
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <button
+          onClick={() => onSave()}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-bg px-6 py-3 text-sm font-medium text-fg hover:opacity-90"
+        >
+          {signedIn ? "Save to my space" : "Create free account"} <ArrowRight className="h-4 w-4" />
+        </button>
+        {!signedIn && (
+          <button
+            onClick={() => onSave("sign-in")}
+            className="cursor-pointer text-sm underline underline-offset-4 opacity-80 hover:opacity-100"
+          >
+            Already have an account? Sign in
+          </button>
+        )}
+      </div>
+    </section>
   )
 }
 

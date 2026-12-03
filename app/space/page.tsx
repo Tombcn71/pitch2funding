@@ -2,10 +2,11 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { CalendarDays, MessageSquare, Plus } from "lucide-react"
+import { CalendarDays, Mail, MessageSquare, Plus } from "lucide-react"
 import { usePitches, store } from "@/lib/store"
 import { emptyCanvas } from "@/lib/pitch-canvas"
 import { Loading, StatusBadge, daysUntil, formatDate } from "@/components/ui"
+import { Avatar } from "@/components/avatar"
 import { CompanyProfile } from "@/components/company-profile"
 import { CoachCard } from "@/components/coach-card"
 import { useProfile, saveProfile } from "@/lib/profile"
@@ -23,6 +24,9 @@ export default function SpacePage() {
   if (!all || !profile || !inbox || !training) return <Loading />
   const myTrainings = training.list.filter((t) => t.mine)
   const mine = all.filter((p) => p.mine)
+  const invitations = mine
+    .flatMap((p) => (p.invites ?? []).map((invite) => ({ pitchId: p.id, invite })))
+    .sort((a, b) => b.invite.at.localeCompare(a.invite.at))
 
   const create = () => router.push(`/space/${store.createPitch({ canvas: emptyCanvas })}`)
   const upcoming = mine
@@ -128,6 +132,53 @@ export default function SpacePage() {
             </li>
           ))}
         </ul>
+      )}
+
+      {invitations.length > 0 && (
+        <section id="invitations" className="mt-12 scroll-mt-24">
+          <h2 className="text-2xl font-semibold tracking-tight">Invitations</h2>
+          <p className="mt-1 text-sm text-muted">Accelerator programmes that saw your pitch and want to meet you.</p>
+          <ul className="mt-4 divide-y divide-line rounded-xl border border-line">
+            {invitations.map(({ pitchId, invite: i }) => (
+              <li key={i.id} className="flex flex-wrap items-start justify-between gap-4 p-5">
+                <div className="flex min-w-0 flex-1 gap-3">
+                  <Avatar name={i.programme} size={40} />
+                  <div className="min-w-0">
+                    <p className="font-medium">
+                      {i.programme} invited you to {i.title}
+                    </p>
+                    <p className="mt-1 text-sm text-muted">
+                      {i.date ? `${formatDate(i.date)} · ${i.city}` : i.city} · from {i.from}
+                    </p>
+                    {i.message && (
+                      <p className="mt-2 flex gap-2 text-sm">
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-muted" /> &ldquo;{i.message}&rdquo;
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {i.response ? (
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                      i.response === "accepted" ? "border-fg bg-fg text-bg" : "border-line text-muted"
+                    }`}
+                  >
+                    {i.response === "accepted" ? "Accepted" : "Declined"}
+                  </span>
+                ) : (
+                  <div className="flex gap-2">
+                    <button onClick={() => store.respondToInvite(pitchId, i.id, "declined")} className="btn-secondary">
+                      Decline
+                    </button>
+                    <button onClick={() => store.respondToInvite(pitchId, i.id, "accepted")} className="btn-primary">
+                      Accept
+                    </button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {myTrainings.length > 0 && (
