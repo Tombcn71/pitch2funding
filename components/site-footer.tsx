@@ -1,7 +1,6 @@
 "use client"
 
 import { store } from "@/lib/store"
-import { carlos } from "@/lib/investors"
 import { startupInbox } from "@/lib/notifications"
 import { trainings } from "@/lib/trainings"
 
@@ -15,7 +14,6 @@ export function SiteFooter() {
             onClick={() => {
               if (!confirm("Reset all demo data?")) return
               store.reset()
-              carlos.reset()
               startupInbox.reset()
               trainings.reset()
             }}

@@ -26,5 +26,5 @@ export const statusLabels = {
   draft: "Draft",
   in_review: "In review",
   feedback: "Feedback received",
-  investment_ready: "Investment ready",
+  investment_ready: "Ready to apply",
 } as const

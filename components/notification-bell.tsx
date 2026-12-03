@@ -4,11 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Bell } from "lucide-react"
 import type { Notification } from "@/lib/notifications"
-import { timeAgo } from "@/lib/investors"
+import { timeAgo } from "@/lib/time"
 import { coach } from "@/lib/coach"
-import { demoInvestor } from "@/lib/investor"
 import { Avatar } from "./avatar"
-import { CompanyLogo } from "./company-logo"
 
 /** Belletje met meldingen. Bij openen worden ze als gelezen gemarkeerd (`onSeen`). */
 export function NotificationBell({
@@ -95,8 +93,6 @@ export function NotificationBell({
 }
 
 function NotificationIcon({ n }: { n: Notification }) {
-  if (n.icon.kind === "pitch") return <CompanyLogo pitch={n.icon.pitch} size={32} />
-  if (n.icon.kind === "coach") return <Avatar src={coach.photo} name={coach.name} size={32} />
-  const name = n.icon.name
-  return <Avatar src={name === demoInvestor.name ? demoInvestor.photo : undefined} name={name} size={32} />
+  void n
+  return <Avatar src={coach.photo} name={coach.name} size={32} />
 }

@@ -8,7 +8,7 @@ import { usePitches } from "@/lib/store"
 import { useProfile } from "@/lib/profile"
 import { publicStartups } from "@/lib/startups"
 import { brand } from "@/lib/brand"
-import { timeAgo } from "@/lib/investors"
+import { timeAgo } from "@/lib/time"
 import { CompanyLogo } from "@/components/company-logo"
 import { ApplauseButton } from "@/components/applause-button"
 import { TeamList } from "@/components/team-list"
@@ -102,8 +102,7 @@ export default function PublicStartupPage() {
         <div>
           <p className="font-semibold">The full pitch is private</p>
           <p className="mt-1 text-sm text-muted">
-            The pitch, numbers and the ask are only shared with investors on {brand.name}, once the pitch is coached and
-            ready.
+            The pitch, numbers and the ask stay private. Only the startup and its coach on {brand.name} can see them.
           </p>
         </div>
       </section>

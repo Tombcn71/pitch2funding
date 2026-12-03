@@ -13,8 +13,6 @@ export type PitchStatus = "draft" | "in_review" | "feedback" | "investment_ready
 
 export type Version = { id: string; script: string; source: "ai" | "edit"; createdAt: string }
 export type Feedback = { id: string; section: string; body: string; author: string; createdAt: string }
-/** Activiteit van investeerders op een pitch (voor meldingen aan de startup). */
-export type InvestorEvent = { type: "view" | "intro"; investor: string; at: string }
 
 export type Pitch = {
   id: string
@@ -30,10 +28,8 @@ export type Pitch = {
   pitchDate: string | null
   versions: Version[] // nieuwste eerst
   feedback: Feedback[] // oudste eerst
-  introRequests: string[] // namen van investeerders
   stage?: string // "Pre-seed" | "Seed" | "Series A"
-  readyAt?: string // moment waarop de coach hem "investment ready" maakte
-  events?: InvestorEvent[]
+  readyAt?: string // moment waarop de coach hem "ready to apply" maakte
   public?: boolean // zichtbaar op de homepage + openbaar profiel (andere startups; eigen startup: via profiel)
   tagline?: string // één zin voor de openbare lijst
   applause?: number
@@ -114,7 +110,6 @@ export const store = {
       pitchDate: null,
       versions: input.script ? [{ id: uid(), script: input.script, source: "ai", createdAt: now() }] : [],
       feedback: [],
-      introRequests: [],
       createdAt: now(),
       updatedAt: now(),
     }
@@ -133,7 +128,6 @@ export const store = {
   setStatus(id: string, status: PitchStatus) {
     update(id, (p) => ({
       status,
-      // Nieuw klaar = nieuwe melding voor passende investeerders
       readyAt: status === "investment_ready" ? (p.status === "investment_ready" ? p.readyAt : now()) : p.readyAt,
     }))
   },
@@ -144,27 +138,6 @@ export const store = {
   },
   deleteFeedback(id: string, feedbackId: string) {
     update(id, (p) => ({ feedback: p.feedback.filter((f) => f.id !== feedbackId) }))
-  },
-  requestIntro(id: string, investor: string) {
-    update(id, (p) =>
-      p.introRequests.includes(investor)
-        ? {}
-        : {
-            introRequests: [...p.introRequests, investor],
-            events: [...(p.events ?? []), { type: "intro", investor, at: now() }],
-          },
-    )
-  },
-  /** Investeerder bekijkt een pitch; max. één "view" per uur per investeerder. */
-  recordView(id: string, investor: string) {
-    const pitch = load().find((p) => p.id === id)
-    if (!pitch) return
-    const recent = (pitch.events ?? []).some(
-      (e) => e.type === "view" && e.investor === investor && Date.now() - new Date(e.at).getTime() < 3_600_000,
-    )
-    if (recent) return
-    // Geen updatedAt-wijziging: bekijken is geen bewerking
-    save(load().map((p) => (p.id === id ? { ...p, events: [...(p.events ?? []), { type: "view", investor, at: now() }] } : p)))
   },
   applaud(id: string) {
     save(load().map((p) => (p.id === id ? { ...p, applause: (p.applause ?? 0) + 1 } : p)))

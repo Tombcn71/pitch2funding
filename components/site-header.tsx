@@ -10,7 +10,6 @@ const links = [
   { href: "/pitch", label: "Create pitch" },
   { href: "/space", label: "My space" },
   { href: "/coach", label: "Coach" },
-  { href: "/investors", label: "Investors" },
   { href: "/agenda", label: "Agenda" },
   { href: "/coaching", label: "Coaching" },
 ]

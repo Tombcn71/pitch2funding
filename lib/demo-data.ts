@@ -19,7 +19,6 @@ const seeds: Seed[] = [
     pitchDate: inDays(12),
     age: 6,
     withScript: true,
-    introRequests: [],
     canvas: {
       problem:
         "Last-mile delivery causes 30% of urban traffic emissions in Spanish cities, and small shops pay up to €9 per delivery.",
@@ -68,7 +67,6 @@ const seeds: Seed[] = [
     pitchDate: inDays(20),
     age: 1,
     withScript: true,
-    introRequests: [],
     canvas: {
       problem: "Small coffee farmers in Colombia lose up to 25% of their harvest to plant disease they detect too late.",
       solution: "A WhatsApp bot: farmers send a photo of a leaf and get a diagnosis and treatment advice in 30 seconds.",
@@ -93,7 +91,6 @@ const seeds: Seed[] = [
     pitchDate: inDays(5),
     age: 14,
     withScript: true,
-    introRequests: ["Seaside Ventures"],
     canvas: {
       problem: "In Mexico, 50 million people have no affordable access to a doctor; a private consult costs a day's wage.",
       solution: "Video consults with licensed doctors for €4, plus prescriptions delivered by partner pharmacies.",
@@ -108,7 +105,7 @@ const seeds: Seed[] = [
       {
         id: "f4",
         section: "general",
-        body: "Excellent — clear hook, strong traction, crisp ask. Ready for investors.",
+        body: "Excellent — clear hook, strong traction, crisp ask. Ready to apply.",
         author: "Martina Guzman",
         createdAt: daysAgo(3),
       },
@@ -126,7 +123,6 @@ const seeds: Seed[] = [
     pitchDate: null,
     age: 21,
     withScript: true,
-    introRequests: [],
     canvas: {
       problem: "Street vendors and market stalls in Chile lose sales because 70% of customers no longer carry cash.",
       solution: "Accept card and QR payments with just a phone — no terminal, no contract, money on your account the same day.",
@@ -151,7 +147,6 @@ const seeds: Seed[] = [
     pitchDate: null,
     age: 3,
     withScript: false,
-    introRequests: [],
     canvas: {
       problem: "Migrants in Spain wait months for language classes, which delays work and integration.",
       solution: "An AI language coach on WhatsApp focused on work situations: job interviews, the doctor, the town hall.",
@@ -175,12 +170,8 @@ const extra: Record<string, Partial<Pitch>> = {
     applause: 48,
     tagline: "€4 video consults with licensed doctors across Mexico",
     readyAt: daysAgo(3),
-    events: [
-      { type: "view", investor: "Seaside Ventures", at: daysAgo(2) },
-      { type: "intro", investor: "Seaside Ventures", at: daysAgo(2) },
-    ],
   },
-  pagofacil: { stage: "Seed", public: true, applause: 31, tagline: "Card and QR payments for street vendors — just a phone", readyAt: daysAgo(10), events: [{ type: "view", investor: "Andes Capital", at: daysAgo(8) }] },
+  pagofacil: { stage: "Seed", public: true, applause: 31, tagline: "Card and QR payments for street vendors — just a phone", readyAt: daysAgo(10) },
   lingolabs: { stage: "Pre-seed", public: true, applause: 9, tagline: "A WhatsApp language coach for migrants, focused on work" },
 }
 

@@ -12,7 +12,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 export const metadata: Metadata = {
   title: { default: `${brand.name} — ${brand.tagline}`, template: `%s — ${brand.name}` },
   description:
-    "The pitch-to-funding platform: startups build and coach their pitch, investors receive only ready, matched pitches.",
+    "Get your pitch ready for an accelerator or funding programme in Spain: build it, practise it and train with a professional pitch coach.",
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -13,7 +13,6 @@ import { CompanyLogo } from "@/components/company-logo"
 import { TeamList } from "@/components/team-list"
 import { demoTeams } from "@/lib/teams"
 import { useProfile } from "@/lib/profile"
-import { carlos, matchingInvestors } from "@/lib/investors"
 
 export default function CoachReviewPage() {
   const { id } = useParams<{ id: string }>()
@@ -80,7 +79,7 @@ export default function CoachReviewPage() {
                 <Send className="h-4 w-4" /> Send feedback
               </button>
               <button onClick={() => store.setStatus(pitch.id, "investment_ready")} className="btn-secondary w-full">
-                <Check className="h-4 w-4" /> Mark investment ready
+                <Check className="h-4 w-4" /> Mark ready to apply
               </button>
               {pitch.status !== "draft" && (
                 <button onClick={() => store.setStatus(pitch.id, "draft")} className="btn-secondary w-full">
@@ -89,42 +88,8 @@ export default function CoachReviewPage() {
               )}
             </div>
           </div>
-          {pitch.status === "investment_ready" && <SharedWith pitch={pitch} />}
-          {pitch.introRequests.length > 0 && (
-            <div className="rounded-xl border border-line p-5">
-              <p className="font-medium">Investor interest</p>
-              <ul className="mt-2 space-y-1 text-sm text-muted">
-                {pitch.introRequests.map((n) => (
-                  <li key={n}>{n} requested an intro</li>
-                ))}
-              </ul>
-            </div>
-          )}
         </aside>
       </div>
-    </div>
-  )
-}
-
-function SharedWith({ pitch }: { pitch: Pitch }) {
-  const me = carlos.use()
-  if (!me) return null
-  const names = matchingInvestors(pitch, me.prefs)
-  const viewed = new Set((pitch.events ?? []).filter((e) => e.type === "view").map((e) => e.investor))
-  return (
-    <div className="rounded-xl border border-line p-5">
-      <p className="font-medium">Shared with {names.length} matching investor{names.length === 1 ? "" : "s"}</p>
-      <p className="mt-1 text-xs text-muted">They got a notification based on their sector, region and stage.</p>
-      {names.length > 0 && (
-        <ul className="mt-3 space-y-1.5 text-sm">
-          {names.map((n) => (
-            <li key={n} className="flex items-center justify-between gap-2">
-              <span>{n}</span>
-              <span className="text-xs text-muted">{viewed.has(n) ? "Watched" : "Notified"}</span>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   )
 }

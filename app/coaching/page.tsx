@@ -16,15 +16,15 @@ const free = [
 const paid: { type: TrainingType; points: string[] }[] = [
   {
     type: "review",
-    points: ["Feedback on every part of your pitch and script", "Delivered in your startup space", "Needed to be marked investment ready"],
+    points: ["Feedback on every part of your pitch and script", "Delivered in your startup space", "Needed to be marked ready to apply"],
   },
   {
     type: "coaching",
-    points: ["60 minutes, online or in person", "Content, voice, body language", "Practise your pitch live with feedback"],
+    points: ["1 hour, online or in person", "Content, voice, body language", "Practise your pitch live with feedback"],
   },
   {
     type: "workshop",
-    points: ["Half-day training for your whole team", "For startups, accelerators and companies", "In Spanish or English"],
+    points: ["4 hours with the whole group", "Train your whole team, a class or a group of founders", "Price per group, online or in person"],
   },
 ]
 
@@ -97,7 +97,7 @@ export default function CoachingPage() {
                 </ul>
                 <RequestTrainingButton
                   defaultType={type}
-                  label={type === "workshop" ? "Request a workshop" : "Order"}
+                  label={type === "workshop" ? "Request group programme" : "Order"}
                   className={`${type === "coaching" ? "btn-primary" : "btn-secondary"} mt-6 w-full`}
                 />
               </div>

@@ -213,7 +213,7 @@ function TrainingDialog({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={3}
-                placeholder="E.g. we pitch to investors in two weeks and want to work on the opening."
+                placeholder="E.g. we apply to an accelerator in two weeks and want to work on the opening."
                 className="field mt-2 font-normal"
               />
             </label>

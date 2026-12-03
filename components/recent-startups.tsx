@@ -7,7 +7,7 @@ import { publicStartups } from "@/lib/startups"
 import { brand } from "@/lib/brand"
 import { CompanyLogo } from "./company-logo"
 import { ApplauseButton } from "./applause-button"
-import { timeAgo } from "@/lib/investors"
+import { timeAgo } from "@/lib/time"
 import { demoTeams } from "@/lib/teams"
 import { Avatar } from "./avatar"
 

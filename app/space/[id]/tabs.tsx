@@ -393,7 +393,7 @@ export function FeedbackTab({ pitch }: { pitch: Pitch }) {
             <p className="mt-2 text-sm text-muted">Martina is reviewing your pitch. You&apos;ll see her feedback here.</p>
           ) : pitch.status === "investment_ready" ? (
             <p className="mt-2 text-sm text-muted">
-              Your pitch is marked <strong className="text-fg">investment ready</strong> and can be shown to investors.
+              Your pitch is marked <strong className="text-fg">ready to apply</strong>. Time to apply to a programme!
             </p>
           ) : (
             <>

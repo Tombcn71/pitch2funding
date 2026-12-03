@@ -12,7 +12,7 @@ import { TrainingRequests } from "./training-requests"
 const filters: { key: "review" | "all" | PitchStatus; label: string }[] = [
   { key: "all", label: "All startups" },
   { key: "review", label: "To review" },
-  { key: "investment_ready", label: "Investment ready" },
+  { key: "investment_ready", label: "Ready to apply" },
 ]
 
 export default function CoachPage() {
@@ -50,7 +50,7 @@ export default function CoachPage() {
       <div className="mt-8 grid grid-cols-3 gap-3">
         {[
           { label: "To review", value: counts.review },
-          { label: "Investment ready", value: counts.ready },
+          { label: "Ready to apply", value: counts.ready },
           { label: "Startups", value: counts.startups },
         ].map((s) => (
           <div key={s.label} className="rounded-xl border border-line p-4 sm:p-5">
