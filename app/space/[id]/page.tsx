@@ -1,0 +1,96 @@
+"use client"
+
+import { useParams, useRouter, useSearchParams } from "next/navigation"
+import { Suspense, useState } from "react"
+import Link from "next/link"
+import { ArrowLeft, Trash2 } from "lucide-react"
+import { usePitch, store } from "@/lib/store"
+import { Loading, NotFound, StatusBadge } from "@/components/ui"
+import { CanvasTab, FeedbackTab, PracticeTab, ScriptTab } from "./tabs"
+import { RequestTrainingButton } from "@/components/request-training"
+
+const tabs = [
+  { key: "canvas", label: "Canvas" },
+  { key: "script", label: "Script" },
+  { key: "practice", label: "Practice" },
+  { key: "feedback", label: "Feedback & review" },
+] as const
+export type TabKey = (typeof tabs)[number]["key"]
+
+export default function Page() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Workspace />
+    </Suspense>
+  )
+}
+
+function Workspace() {
+  const { id } = useParams<{ id: string }>()
+  const params = useSearchParams()
+  const router = useRouter()
+  const pitch = usePitch(id)
+  const initial = tabs.find((t) => t.key === params.get("tab"))?.key ?? "canvas"
+  const [tab, setTab] = useState<TabKey>(initial)
+
+  if (pitch === undefined) return <Loading />
+  if (pitch === null) return <NotFound back="/space" label="Back to my space" />
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      <Link href="/space" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+        <ArrowLeft className="h-4 w-4" /> My pitches
+      </Link>
+
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <input
+          value={pitch.title}
+          onChange={(e) => store.update(pitch.id, { title: e.target.value })}
+          aria-label="Pitch title"
+          className="w-full min-w-0 bg-transparent text-2xl sm:w-auto sm:flex-1 font-semibold tracking-tight outline-none sm:text-3xl"
+        />
+        <StatusBadge status={pitch.status} />
+        <RequestTrainingButton pitchId={pitch.id} className="btn-secondary px-3.5 py-2" />
+        <button
+          onClick={() => {
+            if (confirm("Delete this pitch?")) {
+              store.deletePitch(pitch.id)
+              router.push("/space")
+            }
+          }}
+          aria-label="Delete pitch"
+          className="cursor-pointer p-2 text-muted hover:text-danger"
+        >
+          <Trash2 className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto border-b border-line">
+        {tabs.map((t) => {
+          const count = t.key === "feedback" ? pitch.feedback.length : 0
+          return (
+            <button
+              key={t.key}
+              role="tab"
+              aria-selected={tab === t.key}
+              onClick={() => setTab(t.key)}
+              className={`-mb-px shrink-0 cursor-pointer border-b-2 px-3 py-2.5 text-sm transition-colors ${
+                tab === t.key ? "border-fg font-medium text-fg" : "border-transparent text-muted hover:text-fg"
+              }`}
+            >
+              {t.label}
+              {count > 0 && <span className="ml-1.5 rounded-full bg-fg px-1.5 text-xs text-bg">{count}</span>}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="pt-8">
+        {tab === "canvas" && <CanvasTab pitch={pitch} onGenerated={() => setTab("script")} />}
+        {tab === "script" && <ScriptTab pitch={pitch} goToCanvas={() => setTab("canvas")} />}
+        {tab === "practice" && <PracticeTab pitch={pitch} />}
+        {tab === "feedback" && <FeedbackTab pitch={pitch} />}
+      </div>
+    </div>
+  )
+}
