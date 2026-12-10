@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Megaphone } from "lucide-react"
+import { MessageSquare } from "lucide-react"
 import { UserButton } from "@clerk/nextjs"
 import { ThemeSwitch } from "./theme-switch"
 import { brand } from "@/lib/brand"
@@ -57,7 +57,7 @@ export function SiteHeader({ signedIn, role }: { signedIn: boolean; role: Role |
     <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur print:hidden">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-          <Megaphone className="h-5 w-5" />
+          <MessageSquare className="h-5 w-5 text-primary" strokeWidth={2.25} />
           <span>{brand.name}</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">{nav}</nav>
