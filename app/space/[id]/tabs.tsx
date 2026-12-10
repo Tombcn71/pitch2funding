@@ -45,11 +45,11 @@ export function CanvasTab({ pitch, onGenerated }: { pitch: Pitch; onGenerated: (
               </label>
               <VoiceTextarea
                 id={field.key}
-                rows={3}
+                rows={5}
                 value={pitch.canvas[field.key]}
                 placeholder={field.placeholder}
                 onValueChange={(v) => set(field.key, v)}
-                className="field resize-y"
+                className="field resize-none"
               />
               {notes.map((n) => (
                 <FeedbackNote key={n.id} note={n} className="mt-2" />
@@ -192,7 +192,7 @@ export function ScriptTab({ pitch, goToCanvas }: { pitch: Pitch; goToCanvas: () 
 
 const SPEED_KEY = "teleprompter-speed"
 const MIN_SPEED = 0.5
-const MAX_SPEED = 2
+const MAX_SPEED = 4
 
 export function PracticeTab({ pitch }: { pitch: Pitch }) {
   const script = pitch.versions[0]?.script
@@ -216,7 +216,7 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
   }, [])
 
   function setSpeed(value: number) {
-    const v = Math.round(Math.min(MAX_SPEED, Math.max(MIN_SPEED, value)) * 10) / 10
+    const v = Math.round(Math.min(MAX_SPEED, Math.max(MIN_SPEED, value)) * 4) / 4
     speedRef.current = v
     setSpeedState(v)
     try {
@@ -259,10 +259,10 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
         setRunning((r) => !r)
       } else if (e.key === "ArrowUp") {
         e.preventDefault()
-        setSpeed(speedRef.current + 0.1)
+        setSpeed(speedRef.current + 0.25)
       } else if (e.key === "ArrowDown") {
         e.preventDefault()
-        setSpeed(speedRef.current - 0.1)
+        setSpeed(speedRef.current - 0.25)
       }
     }
     window.addEventListener("keydown", onKey)
@@ -308,7 +308,7 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
         <div>
           <div className="flex items-baseline justify-between gap-3">
             <label htmlFor="speed" className="text-sm font-medium">
-              Scroll speed <span className="tabular-nums">{speed.toFixed(1)}×</span>
+              Scroll speed <span className="tabular-nums">{speed.toFixed(2).replace(/0$/, "")}×</span>
             </label>
             <span className="text-xs text-muted tabular-nums">
               Full text in ~{fmt(finishesAt)}
@@ -321,7 +321,7 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
               type="range"
               min={MIN_SPEED}
               max={MAX_SPEED}
-              step={0.1}
+              step={0.25}
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
               className="h-1.5 flex-1 cursor-pointer accent-fg"
@@ -345,13 +345,7 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
       </div>
 
       <div className="mt-4">
-        <VideoRecorder
-          onStart={() => {
-            reset()
-            setRunning(true)
-          }}
-          onStop={() => setRunning(false)}
-        />
+        <VideoRecorder script={script} duration={duration} speed={speed} onSpeedChange={setSpeed} />
       </div>
 
       <div

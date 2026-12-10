@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type TextareaHTMLAttributes } from "react"
 import { Mic, Square } from "lucide-react"
+import { VoiceWave } from "./voice-wave"
 
 /* Minimale typen voor de Web Speech API (zit in Chrome, Edge en Safari; niet in Firefox). */
 type RecognitionResult = { isFinal: boolean; 0: { transcript: string } }
@@ -82,19 +83,26 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
         {...rest}
         value={value}
         onChange={(e) => onValueChange(e.target.value)}
-        className={`${className} ${supported ? "pr-12" : ""}`}
+        className={`${className} rounded-2xl border-[#d1d5db] dark:border-[#3c4043] ${supported ? "pr-16" : ""} ${listening ? "pt-16" : ""}`}
       />
+      {listening && (
+        <div className="absolute top-3 right-3 left-3">
+          <VoiceWave active={listening} />
+        </div>
+      )}
       {supported && (
         <button
           type="button"
           onClick={() => (listening ? recRef.current?.stop() : start())}
           aria-label={listening ? "Stop dictation" : "Dictate"}
           title={listening ? "Stop" : "Speak instead of typing"}
-          className={`absolute right-2 bottom-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors ${
-            listening ? "animate-pulse bg-danger text-white" : "text-muted hover:bg-subtle hover:text-fg"
+          className={`absolute right-2 bottom-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+            listening
+              ? "border-primary bg-primary text-primary-fg"
+              : "border-primary bg-primary text-primary-fg shadow-sm hover:opacity-90 active:opacity-80"
           }`}
         >
-          {listening ? <Square className="h-3.5 w-3.5 fill-current" /> : <Mic className="h-4 w-4" />}
+          {listening ? <Square className="h-4 w-4 fill-current" /> : <Mic className="h-5 w-5" />}
         </button>
       )}
     </div>

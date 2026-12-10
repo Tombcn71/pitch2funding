@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const account = await getAccount()
   return (
-    <ClerkProvider appearance={{ variables: { colorPrimary: "#1e3a8a" } }}>
+    <ClerkProvider appearance={{ variables: { colorPrimary: "#1a73e8" } }}>
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col font-sans">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>

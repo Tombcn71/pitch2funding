@@ -132,12 +132,12 @@ export default function PitchPage() {
             </label>
             <VoiceTextarea
               id={field.key}
-              rows={3}
+              rows={5}
               required
               value={canvas[field.key]}
               placeholder={field.placeholder}
               onValueChange={(v) => update(field.key, v)}
-              className="field resize-y"
+              className="field resize-none"
             />
           </div>
         ))}

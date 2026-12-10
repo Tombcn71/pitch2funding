@@ -3,35 +3,37 @@
 /* Dark mode via de class op <html> (next-themes) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palet "Editorial & Warm Authority" */
+/* Palet: clean SaaS — wit met Google-blauw */
 :root {
-  --bg: #faf8f5; /* warm off-white */
-  --card: #ffffff; /* kaarten, teleprompter-vlak */
-  --fg: #18181b; /* diep warm antraciet */
-  --muted: #57534e; /* warm grijsbruin */
-  --subtle: #f3efe9;
-  --line: #e8e2d9;
-  --primary: #1e3a8a; /* knoppen & links */
+  --bg: #ffffff;
+  --card: #ffffff;
+  --fg: #111827; /* bijna zwart */
+  --muted: #5f6368; /* Google-grijs */
+  --subtle: #f8f9fa; /* lichte vlakken */
+  --line: #e5e7eb;
+  --primary: #1a73e8; /* Google-blauw: knoppen & links */
+  --primary-hover: #1557b0;
   --primary-fg: #ffffff;
-  --accent: #d97706; /* Martina / coaching */
-  --accent-soft: #fef3c7;
-  --danger: #b42318;
+  --accent: #1a73e8; /* Martina / coaching: ook blauw */
+  --accent-soft: #e8f0fe;
+  --danger: #d93025;
   --success: #15803d; /* ready to apply */
   --success-soft: #dcfce7;
 }
 
 .dark {
-  --bg: #0f0e0c;
-  --card: #1a1917;
-  --fg: #faf8f5;
-  --muted: #a8a29e;
-  --subtle: #1f1d1a;
-  --line: #2e2b27;
-  --primary: #60a5fa;
-  --primary-fg: #0f0e0c;
-  --accent: #f59e0b;
-  --accent-soft: #3a2a0a;
-  --danger: #f97066;
+  --bg: #0f1115;
+  --card: #171a21;
+  --fg: #f1f3f4;
+  --muted: #9aa0a6;
+  --subtle: #1c1f26;
+  --line: #2a2e36;
+  --primary: #8ab4f8; /* Google-blauw voor donkere modus */
+  --primary-hover: #aecbfa;
+  --primary-fg: #0f1115;
+  --accent: #8ab4f8;
+  --accent-soft: #1f2a44;
+  --danger: #f28b82;
   --success: #4ade80;
   --success-soft: #0d2e1a;
 }
@@ -40,6 +42,7 @@
   --color-bg: var(--bg);
   --color-card: var(--card);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
@@ -81,10 +84,52 @@ body {
     @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-primary text-primary-fg hover:opacity-90;
+    @apply bg-primary text-primary-fg hover:bg-primary-hover;
   }
   .btn-secondary {
     @apply border border-line bg-card text-fg hover:bg-subtle;
+  }
+}
+
+/* Glans die af en toe over de hoofdknop trekt (AI-gevoel) */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 48%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.45) 52%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: btn-shine 4s ease-in-out infinite;
+  animation-delay: 1.2s;
+  pointer-events: none;
+}
+.btn-shine > * {
+  position: relative;
+}
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  30%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after {
+    animation: none;
   }
 }
 

@@ -6,10 +6,22 @@ import { TeleprompterDemo } from "@/components/teleprompter-demo"
 
 
 const steps = [
-  { title: "Build", text: "Turn your idea into a clear pitch with AI and rehearse it until it's sharp." },
-  { title: "Coach", text: "A coach gives feedback on every part and decides when the pitch is ready." },
-  { title: "Ready", text: "When your pitch is strong enough, the coach marks it ready to apply." },
-  { title: "Apply", text: "Apply to an accelerator or funding programme in Spain — or get invited by one." },
+  {
+    title: "Speak & Build",
+    text: "Don't stare at a blank page. Just explain your idea out loud—our voice-to-pitch AI turns your words into a clear, investor-ready script built on the Best 3 Minutes® methodology.",
+  },
+  {
+    title: "Practise & Record",
+    text: "Rehearse your script with our scrolling teleprompter and record your application video directly on the platform—no extra tools needed.",
+  },
+  {
+    title: "Coach & Certify",
+    text: `Request feedback from pitch coach ${coach.name}. She reviews every part of your pitch and marks your profile Ready to Apply when it meets accelerator standards.`,
+  },
+  {
+    title: "Apply & Get Invited",
+    text: "Submit your video pitch to an accelerator or funding programme in Spain—or get discovered and invited directly by programmes on the platform.",
+  },
 ]
 
 export default function Home() {
@@ -33,18 +45,18 @@ export default function Home() {
             Get your pitch ready to apply for funding.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl">
-            For startups and students who want to get into an accelerator or funding programme. Practise for free with
-            our tools, then train with a professional pitch coach.
+            For startups and students applying to accelerators in Spain. Build your pitch by voice, record with our
+            teleprompter, and train with a professional coach.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/pitch" className="btn-primary gap-2 rounded-full px-9 py-4 text-lg">
-              <Sparkles className="h-5 w-5" /> Build your pitch — free <ArrowRight className="h-5 w-5" />
+            <Link href="/pitch" className="btn-primary btn-shine gap-2 rounded-full px-9 py-4 text-lg">
+              <Sparkles className="h-5 w-5" /> Build your pitch by voice — free <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
           <p className="mt-5 text-sm text-muted">
             Looking for coaching?{" "}
             <Link href="/coaching" className="font-medium text-primary underline underline-offset-4">
-              See the group programme & pricing
+              See the 4-hour group programme with {coach.firstName}
             </Link>
           </p>
         </div>
@@ -156,7 +168,7 @@ export default function Home() {
                       <p className="text-xs text-muted">{m.label}</p>
                       <p className="mt-0.5 font-semibold tabular-nums">{m.value}</p>
                       <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
-                        <div className="h-full bg-fg" style={{ width: `${m.pct}%` }} />
+                        <div className="h-full bg-primary" style={{ width: `${m.pct}%` }} />
                       </div>
                     </div>
                   ))}
@@ -189,7 +201,7 @@ export default function Home() {
             </Link>
 
             {/* Accelerators — omgekeerd */}
-            <Link href="/accelerators" className="group rounded-2xl bg-fg p-6 text-bg md:col-span-2">
+            <Link href="/accelerators" className="group rounded-2xl bg-primary p-6 text-primary-fg md:col-span-2">
               <Building2 className="h-6 w-6" />
               <p className="mt-5 text-xs font-medium uppercase tracking-widest opacity-60">For accelerators</p>
               <h3 className="mt-2 font-semibold">Find startups that are ready.</h3>
@@ -204,16 +216,16 @@ export default function Home() {
 
       {/* Afsluiter */}
       <section className="px-4 py-20 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-5xl rounded-3xl bg-fg px-6 py-14 text-center text-bg sm:px-12 sm:py-20">
+        <div className="mx-auto max-w-5xl rounded-3xl bg-primary px-6 py-14 text-center text-primary-fg sm:px-12 sm:py-20">
           <p className="mx-auto max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Walk into your next application with a pitch that&apos;s ready.
           </p>
-          <p className="mx-auto mt-5 max-w-xl opacity-70">Practise for free. Train with a professional pitch coach when it matters.</p>
+          <p className="mx-auto mt-5 max-w-xl opacity-80">Practise for free. Train with a professional pitch coach when it matters.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/pitch" className="inline-flex items-center justify-center rounded-full bg-bg px-6 py-3 text-sm font-medium text-fg hover:opacity-90">
+            <Link href="/pitch" className="inline-flex items-center justify-center rounded-full bg-card px-6 py-3 text-sm font-medium text-fg hover:opacity-90">
               Build your pitch — free
             </Link>
-            <Link href="/space" className="rounded-full border border-bg/30 px-6 py-3 text-sm font-medium hover:bg-bg/10">
+            <Link href="/space" className="rounded-full border border-primary-fg/40 px-6 py-3 text-sm font-medium hover:bg-primary-fg/10">
               Request training
             </Link>
           </div>
