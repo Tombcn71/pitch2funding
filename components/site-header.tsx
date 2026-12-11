@@ -2,9 +2,10 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
+import { Menu, X } from "lucide-react"
 import { MessageSquare } from "lucide-react"
 import { UserButton } from "@clerk/nextjs"
-import { ThemeSwitch } from "./theme-switch"
 import { brand } from "@/lib/brand"
 import type { Role } from "@/lib/role-types"
 
@@ -14,13 +15,13 @@ const publicLinks: NavLink[] = [
   { href: "/pitch", label: "Create pitch" },
   { href: "/agenda", label: "Agenda" },
   { href: "/coaching", label: "Coaching" },
+  { href: "/#plans", label: "Plans" },
 ]
 
 /** Menu per rol: iedereen ziet alleen wat bij zijn rol hoort. */
 const linksByRole: Record<Role, NavLink[]> = {
   startup: [
     { href: "/space", label: "My space" },
-    { href: "/pitch", label: "Create pitch" },
     { href: "/agenda", label: "Agenda" },
     { href: "/coaching", label: "Coaching" },
   ],
@@ -37,6 +38,7 @@ const linksByRole: Record<Role, NavLink[]> = {
 
 export function SiteHeader({ signedIn, role, isAdmin }: { signedIn: boolean; role: Role | null; isAdmin: boolean }) {
   const pathname = usePathname()
+  const [open, setOpen] = useState(false)
   const base = role ? linksByRole[role] : publicLinks
   const links = isAdmin ? [...base, { href: "/admin", label: "Admin" }] : base
 
@@ -46,6 +48,7 @@ export function SiteHeader({ signedIn, role, isAdmin }: { signedIn: boolean; rol
       <Link
         key={link.href}
         href={link.href}
+        onClick={() => setOpen(false)}
         className={`shrink-0 rounded-md px-2.5 py-1.5 text-sm transition-colors ${
           active ? "font-medium text-fg" : "text-muted hover:text-fg"
         }`}
@@ -64,7 +67,6 @@ export function SiteHeader({ signedIn, role, isAdmin }: { signedIn: boolean; rol
         </Link>
         <nav className="hidden items-center gap-1 md:flex">{nav}</nav>
         <div className="flex items-center gap-2">
-          <ThemeSwitch />
           {signedIn ? (
             <UserButton />
           ) : (
@@ -77,9 +79,17 @@ export function SiteHeader({ signedIn, role, isAdmin }: { signedIn: boolean; rol
               </Link>
             </>
           )}
+          <button
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md md:hidden"
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
       </div>
-      <nav className="-mt-2 flex gap-1 overflow-x-auto px-2 pb-2 md:hidden">{nav}</nav>
+      {open && <nav className="flex flex-col border-t border-line px-2 py-2 md:hidden [&>a]:py-3 [&>a]:text-base">{nav}</nav>}
     </header>
   )
 }

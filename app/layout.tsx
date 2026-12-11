@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <ClerkProvider appearance={{ variables: { colorPrimary: "#1a73e8" } }}>
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col font-sans">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           <DataSync />
           <SiteHeader isAdmin={!!account?.isAdmin} signedIn={!!account} role={account?.approved ? account.role : null} />
           <main className="flex-1">{children}</main>
