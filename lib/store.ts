@@ -24,6 +24,11 @@ export function usePitch(id: string): Pitch | null | undefined {
 
 export const refreshPitches = () => pitches.refresh()
 
+/** Werk van teamgenoten ophalen, behalve als er nog eigen wijzigingen klaarstaan. */
+export const syncTeam = () => {
+  if (!pending.size) void pitches.refresh()
+}
+
 export const uid = () => Math.random().toString(36).slice(2, 10)
 const now = () => new Date().toISOString()
 
@@ -36,7 +41,8 @@ const pending = new Map<string, { patch: Partial<Pitch>; timer: ReturnType<typeo
 function saveSoon(id: string, patch: Partial<Pick<Pitch, "title" | "canvas" | "pitchDate" | "videoUrl">>) {
   const prev = pending.get(id)
   if (prev) clearTimeout(prev.timer)
-  const merged = { ...prev?.patch, ...patch }
+  const merged: Partial<Pitch> = { ...prev?.patch, ...patch }
+  if (patch.canvas) merged.canvas = { ...prev?.patch.canvas, ...patch.canvas } as Pitch["canvas"]
   const timer = setTimeout(() => {
     pending.delete(id)
     void pitches.send(api.updatePitch(id, merged))
@@ -53,8 +59,14 @@ export const store = {
     return id
   },
   update(id: string, patch: Partial<Pick<Pitch, "title" | "canvas" | "pitchDate" | "videoUrl">>) {
+    const before = pitches.get()?.find((p) => p.id === id)?.canvas
     patchLocal(id, () => ({ ...patch, updatedAt: now() }))
-    saveSoon(id, patch)
+    // Alleen de vakken die echt veranderden meesturen (teamleden werken tegelijk)
+    const changed =
+      patch.canvas && before
+        ? (Object.fromEntries(Object.entries(patch.canvas).filter(([k, v]) => v !== before[k as keyof PitchCanvas])) as PitchCanvas)
+        : patch.canvas
+    saveSoon(id, patch.canvas ? { ...patch, canvas: changed } : patch)
   },
   addVersion(id: string, script: string, source: Version["source"]) {
     const version: Version = { id: uid(), script, source, createdAt: now() }

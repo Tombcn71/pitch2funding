@@ -5,7 +5,7 @@ export { startupInbox } from "./user-state"
 import { coach } from "./coach"
 import { canvasFields } from "./pitch-canvas"
 import { TRAINING_TYPES, SLOTS, formatDay, type TrainingRequest } from "./trainings"
-import { demoProgramme, invitesFrom, isReady, matches, regionOf, stageOf, type ProgrammePrefs } from "./accelerator"
+import { invitesFrom, isReady, matches, regionOf, stageOf, type ProgrammePrefs } from "./accelerator"
 
 export type Notification = {
   id: string
@@ -18,7 +18,7 @@ export type Notification = {
 }
 
 /** Meldingen voor het acceleratorprogramma: nieuwe startups, ready to apply, reacties op uitnodigingen. */
-export function programmeNotifications(pitches: Pitch[], state: { prefs: ProgrammePrefs; seenAt: string }): Notification[] {
+export function programmeNotifications(pitches: Pitch[], state: { prefs: ProgrammePrefs; seenAt: string }, programme: string): Notification[] {
   const out: Notification[] = []
   for (const p of pitches) {
     const where = regionOf(p.country) === "Spain" ? "Spain" : p.country
@@ -44,7 +44,7 @@ export function programmeNotifications(pitches: Pitch[], state: { prefs: Program
         })
       }
     }
-    for (const i of invitesFrom(p, demoProgramme.name)) {
+    for (const i of invitesFrom(p, programme)) {
       if (!i.response || !i.respondedAt) continue
       out.push({
         id: `resp-${i.id}`,

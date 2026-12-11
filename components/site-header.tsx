@@ -30,13 +30,15 @@ const linksByRole: Record<Role, NavLink[]> = {
   ],
   accelerator: [
     { href: "/accelerators", label: "Startups" },
+    { href: "/accelerators/members", label: "Students" },
     { href: "/agenda", label: "Agenda" },
   ],
 }
 
-export function SiteHeader({ signedIn, role }: { signedIn: boolean; role: Role | null }) {
+export function SiteHeader({ signedIn, role, isAdmin }: { signedIn: boolean; role: Role | null; isAdmin: boolean }) {
   const pathname = usePathname()
-  const links = role ? linksByRole[role] : publicLinks
+  const base = role ? linksByRole[role] : publicLinks
+  const links = isAdmin ? [...base, { href: "/admin", label: "Admin" }] : base
 
   const nav = links.map((link) => {
     const active = pathname === link.href || pathname.startsWith(link.href + "/")

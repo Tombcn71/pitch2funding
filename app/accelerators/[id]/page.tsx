@@ -14,12 +14,15 @@ import { CompanyLogo } from "@/components/company-logo"
 import { TeamList } from "@/components/team-list"
 import { demoTeams } from "@/lib/teams"
 import { coach } from "@/lib/coach"
-import { demoProgramme, inviteOptions, invitesFrom, isListed, isReady, stageOf } from "@/lib/accelerator"
+import { programmeOf, useOrg } from "@/lib/programme"
+import { inviteOptions, invitesFrom, isListed, isReady, stageOf } from "@/lib/accelerator"
 
 export default function AcceleratorStartupPage() {
   const { id } = useParams<{ id: string }>()
   const pitch = usePitch(id)
-  if (pitch === undefined) return <Loading />
+  const org = useOrg()
+  if (pitch === undefined || !org) return <Loading />
+  const demoProgramme = programmeOf(org)
   if (pitch === null || !isListed(pitch)) return <NotFound back="/accelerators" label="Back to startups" />
 
   const facts = canvasFields.filter((f) => ["market", "traction", "business", "team"].includes(f.key))
@@ -69,7 +72,7 @@ export default function AcceleratorStartupPage() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <InvitePanel pitchId={pitch.id} company={pitch.company} invites={invitesFrom(pitch, demoProgramme.name)} />
+          <InvitePanel programme={demoProgramme} pitchId={pitch.id} company={pitch.company} invites={invitesFrom(pitch, demoProgramme.name)} />
 
           <dl className="space-y-4 rounded-xl border border-line p-5 text-sm">
             <div>
@@ -90,15 +93,17 @@ export default function AcceleratorStartupPage() {
 }
 
 function InvitePanel({
+  programme: demoProgramme,
   pitchId,
   company,
   invites,
 }: {
+  programme: ReturnType<typeof programmeOf>
   pitchId: string
   company: string
   invites: ReturnType<typeof invitesFrom>
 }) {
-  const options = inviteOptions().filter((o) => !invites.some((i) => i.title === o.title))
+  const options = inviteOptions(demoProgramme).filter((o) => !invites.some((i) => i.title === o.title))
   const [choice, setChoice] = useState<string | null>(null)
   const [message, setMessage] = useState("")
   const { contact } = demoProgramme

@@ -24,6 +24,65 @@ const steps = [
   },
 ]
 
+const plans = [
+  {
+    title: "Free",
+    icon: Rocket,
+    who: "For every startup and student",
+    price: "€0",
+    pitch: "Build your pitch, practise it and put your startup online.",
+    includes: "What you get",
+    items: [
+      "Build your pitch by voice, in 8 simple blocks",
+      "AI turns your answers into a pitch script",
+      "Teleprompter with adjustable speed",
+      "Record your video pitch",
+      "Work on one pitch with your whole team",
+      "Your own public startup page to share",
+      "Get discovered by accelerators",
+    ],
+    cta: "Start free",
+    href: "/sign-up",
+  },
+  {
+    title: "Coaching",
+    icon: GraduationCap,
+    who: `Train with ${coach.name}`,
+    price: "Per session",
+    pitch: "Personal training until you're ready to apply.",
+    includes: "Everything in Free, plus",
+    items: [
+      "Written feedback on every part of your pitch",
+      "1-on-1 coaching on content and delivery",
+      "Group training for your team (4 hours)",
+      "Stage presence, voice and opening",
+      "Best 3 Minutes certified coach",
+      "“Ready to apply” mark on your startup",
+    ],
+    cta: "Request training",
+    href: "/contact?topic=coaching",
+    highlight: true,
+  },
+  {
+    title: "Schools & accelerators",
+    icon: Building2,
+    who: "For business schools and programmes",
+    price: "Per cohort",
+    pitch: "Give your whole cohort one place to train and show their work.",
+    includes: "Everything in Free, plus",
+    items: [
+      "Your own link: pitch2funding.com/yourname",
+      "As many places as your cohort needs",
+      "Overview of your students and their progress",
+      "Watch their pitches and videos",
+      "“From your school” on their startup pages",
+      `Training by ${coach.firstName} for your cohort`,
+    ],
+    cta: "Contact us",
+    href: "/contact?topic=school",
+  },
+]
+
 export default function Home() {
   return (
     <>
@@ -210,6 +269,52 @@ export default function Home() {
                 Accelerator view <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </p>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Plannen */}
+      <section id="plans" className="border-t border-line bg-subtle">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <div className="text-center">
+            <p className="text-sm font-medium text-primary">Plans</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Start free. Train when it matters.</h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted">
+              Whether you pitch on your own, with your team or with a whole class — there&apos;s a way in.
+            </p>
+          </div>
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            {plans.map((plan) => (
+              <div
+                key={plan.title}
+                className={`relative flex flex-col rounded-3xl bg-card p-8 ${
+                  plan.highlight ? "border-2 border-primary shadow-[0_30px_70px_-30px_rgba(26,115,232,0.45)]" : "border border-line"
+                }`}
+              >
+                {plan.highlight && (
+                  <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-fg">Most personal</span>
+                )}
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-primary">
+                  <plan.icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-6 text-2xl font-semibold tracking-tight">{plan.title}</h3>
+                <p className="mt-1 text-sm text-muted">{plan.who}</p>
+                <p className="mt-6 text-4xl font-semibold tracking-tight">{plan.price}</p>
+                <p className="mt-3 min-h-12 leading-relaxed">{plan.pitch}</p>
+                <Link href={plan.href} className={`mt-6 rounded-full py-3.5 text-base ${plan.highlight ? "btn-primary" : "btn-secondary"}`}>
+                  {plan.cta} <ArrowRight className="h-4 w-4" />
+                </Link>
+                <p className="mt-8 border-t border-line pt-6 text-sm font-semibold">{plan.includes}</p>
+                <ul className="mt-4 space-y-3 text-sm">
+                  {plan.items.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

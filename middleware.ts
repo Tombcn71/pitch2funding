@@ -2,6 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
 
 /** Alles hieronder vraagt een login; de rol wordt per sectie gecontroleerd in de layouts. */
 const isProtected = createRouteMatcher([
+  "/admin",
   "/space",
   "/space/(.*)",
   "/coach", // let op: niet /coaching, dat is openbaar

@@ -3,8 +3,9 @@
 import Link from "next/link"
 import { ArrowLeft, Check } from "lucide-react"
 import { usePitches } from "@/lib/store"
-import { demoProgramme, matches, programmeState, REGIONS, SECTORS, STAGES, type Frequency, type ProgrammePrefs } from "@/lib/accelerator"
+import { matches, programmeState, REGIONS, SECTORS, STAGES, type Frequency, type ProgrammePrefs } from "@/lib/accelerator"
 import { Loading } from "@/components/ui"
+import { useOrg } from "@/lib/programme"
 
 const frequencies: { key: Frequency; title: string; text: string }[] = [
   { key: "instant", title: "Right away", text: "An email as soon as a matching startup joins or is ready to apply." },
@@ -14,8 +15,9 @@ const frequencies: { key: Frequency; title: string; text: string }[] = [
 
 export default function AcceleratorSettingsPage() {
   const me = programmeState.use()
+  const org = useOrg()
   const all = usePitches()
-  if (!me || !all) return <Loading />
+  if (!me || !all || !org) return <Loading />
 
   const prefs = me.prefs
   const setPrefs = (patch: Partial<ProgrammePrefs>) => programmeState.update({ prefs: { ...prefs, ...patch } })
@@ -30,7 +32,7 @@ export default function AcceleratorSettingsPage() {
       </Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">Which startups fit your programme?</h1>
       <p className="mt-2 text-muted">
-        {demoProgramme.contact.firstName}, we only notify you about startups that match. Leave a group empty to see everything.
+        {org.contactName.split(" ")[0]}, we only notify you about startups that match. Leave a group empty to see everything.
       </p>
 
       <div className="mt-10 space-y-9">

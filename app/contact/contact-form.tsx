@@ -12,6 +12,7 @@ const topics = {
   coaching: "1-on-1 coaching",
   workshop: "Workshop",
   keynote: "Keynote",
+  school: "School or accelerator",
   other: "Something else",
 } as const
 
@@ -61,6 +62,7 @@ export function ContactForm() {
     )
   }
 
+  const isSchool = topic === "school"
   const isEvent = topic === "workshop" || topic === "keynote"
 
   return (
@@ -97,6 +99,13 @@ export function ContactForm() {
         </div>
       )}
 
+      {isSchool && (
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="School or programme" name="organisation" required />
+          <Field label="Number of students or startups" name="participants" type="number" min={1} />
+        </div>
+      )}
+
       <div>
         <label htmlFor="message" className="mb-2 block text-sm font-medium">
           Message
@@ -108,7 +117,11 @@ export function ContactForm() {
           rows={6}
           className="field resize-y"
           placeholder={
-            isEvent ? "Tell us about the event, the audience and what you'd like to achieve." : "Tell us about your pitch and what you need help with."
+            isSchool
+              ? "Tell us about your programme and when you'd like to start."
+              : isEvent
+                ? "Tell us about the event, the audience and what you'd like to achieve."
+                : "Tell us about your pitch and what you need help with."
           }
         />
       </div>

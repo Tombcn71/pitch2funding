@@ -8,6 +8,7 @@ import { emptyCanvas } from "@/lib/pitch-canvas"
 import { Loading, StatusBadge, daysUntil, formatDate } from "@/components/ui"
 import { Avatar } from "@/components/avatar"
 import { CompanyProfile } from "@/components/company-profile"
+import { TeamCard } from "@/components/team-card"
 import { CoachCard } from "@/components/coach-card"
 import { useProfile, saveProfile } from "@/lib/profile"
 import { NotificationBell } from "@/components/notification-bell"
@@ -46,15 +47,16 @@ export default function SpacePage() {
         </div>
       </div>
       <CompanyProfile profile={profile} editable />
+      <TeamCard />
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-5 py-4">
         <div>
-          <p className="text-sm font-medium">Public profile</p>
+          <p className="text-sm font-medium">Public startup page</p>
           <p className="text-xs text-muted">
-            Show your logo, name and sector on the homepage. Your pitch and numbers stay private.
+            Your page shows your team, video and pitch to everyone, once you add them. Numbers and feedback stay private.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          {profile.public && mine[0] && (
+          {profile.public && mine[0] && (mine[mine.length - 1].videoUrl || mine[mine.length - 1].canvas.solution) && (
             <Link href={`/startups/${mine[mine.length - 1].id}`} className="text-sm underline underline-offset-4">
               View
             </Link>

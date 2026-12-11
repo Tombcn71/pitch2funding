@@ -4,7 +4,7 @@ export type Role = "startup" | "coach" | "accelerator"
 export const ROLE_LABELS: Record<Role, string> = {
   startup: "Startup or student",
   coach: "Coach",
-  accelerator: "Accelerator programme",
+  accelerator: "Accelerator or school",
 }
 
 /** Alleen eigen paden toestaan als doorstuur-adres na inloggen (geen externe sites). */

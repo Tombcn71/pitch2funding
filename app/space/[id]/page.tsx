@@ -1,11 +1,11 @@
 "use client"
 
 import { useParams, useRouter, useSearchParams } from "next/navigation"
-import { Suspense, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, Check, Trash2, X } from "lucide-react"
 import { coach } from "@/lib/coach"
-import { usePitch, store } from "@/lib/store"
+import { usePitch, store, syncTeam } from "@/lib/store"
 import { Loading, NotFound, StatusBadge } from "@/components/ui"
 import { CanvasTab, FeedbackTab, PracticeTab, ScriptTab } from "./tabs"
 import { RequestTrainingButton } from "@/components/request-training"
@@ -31,6 +31,10 @@ function Workspace() {
   const params = useSearchParams()
   const router = useRouter()
   const pitch = usePitch(id)
+  useEffect(() => {
+    const t = setInterval(syncTeam, 8000)
+    return () => clearInterval(t)
+  }, [])
   const initial = tabs.find((t) => t.key === params.get("tab"))?.key ?? "canvas"
   const [tab, setTab] = useState<TabKey>(initial)
   const [welcome, setWelcome] = useState(params.get("saved") === "1")

@@ -42,6 +42,7 @@ export type Pitch = {
   readyAt?: string // moment waarop de coach hem "ready to apply" maakte
   public?: boolean // zichtbaar op de homepage + openbaar profiel
   tagline?: string // één zin voor de openbare lijst
+  school?: string // alleen op de openbare weergave
   logo?: string // uit het bedrijfsprofiel
   team?: TeamMember[] // uit het bedrijfsprofiel
   applause?: number

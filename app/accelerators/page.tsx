@@ -8,21 +8,24 @@ import { Loading, PageHeader, StatusBadge } from "@/components/ui"
 import { Avatar } from "@/components/avatar"
 import { CompanyLogo } from "@/components/company-logo"
 import { NotificationBell } from "@/components/notification-bell"
-import { demoProgramme, invitesFrom, isListed, isReady, matches, programmeState, stageOf } from "@/lib/accelerator"
+import { invitesFrom, isListed, isReady, matches, programmeState, stageOf } from "@/lib/accelerator"
 import { programmeNotifications } from "@/lib/notifications"
+import { programmeOf, useOrg } from "@/lib/programme"
 
 type View = "for-you" | "ready" | "all"
 
 export default function AcceleratorsPage() {
   const all = usePitches()
   const me = programmeState.use()
+  const org = useOrg()
   const [view, setView] = useState<View>("for-you")
   // "Nieuw" bepalen t.o.v. het moment dat de pagina openging, zodat labels niet verdwijnen bij openen van de bel
   const [newSince, setNewSince] = useState<string | null>(null)
   useEffect(() => {
     if (me && newSince === null) setNewSince(me.seenAt)
   }, [me, newSince])
-  if (!all || !me || newSince === null) return <Loading />
+  if (!all || !me || !org || newSince === null) return <Loading />
+  const demoProgramme = programmeOf(org)
 
   const listed = all
     .filter(isListed)
@@ -49,7 +52,7 @@ export default function AcceleratorsPage() {
           </p>
         </div>
         <NotificationBell
-          items={programmeNotifications(all, me)}
+          items={programmeNotifications(all, me, org.name)}
           onSeen={() => programmeState.update({ seenAt: new Date().toISOString() })}
           footer={
             <Link href="/accelerators/settings" className="text-muted hover:text-fg">

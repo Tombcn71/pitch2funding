@@ -5,22 +5,14 @@ export { programmeState } from "./user-state"
 export type { ProgrammePrefs } from "./types"
 import { eventDate, events } from "./events"
 
-/**
- * Acceleratorprogramma dat je in het prototype "bent" op /accelerators.
- * Fictief programma (komt ook voor in de agenda); later krijgt elk programma een eigen login.
- */
-export const demoProgramme = {
-  name: "Mediterranean Accelerator",
-  city: "Barcelona",
-  contact: { name: "Laura Pérez", firstName: "Laura", role: "Programme manager", photo: undefined as string | undefined },
-}
+export type Programme = { name: string; city: string }
 
 export type InviteOption = { key: string; title: string; date: string | null; city: string; text: string }
 
 /** Waarvoor het programma kan uitnodigen: eigen events uit de agenda + de volgende cohort. */
-export function inviteOptions(): InviteOption[] {
+export function inviteOptions(programme: Programme): InviteOption[] {
   const own = events
-    .filter((e) => e.organizer === demoProgramme.name)
+    .filter((e) => e.organizer === programme.name)
     .map((e) => ({
       key: e.id,
       title: e.title,
@@ -32,10 +24,10 @@ export function inviteOptions(): InviteOption[] {
     ...own,
     {
       key: "cohort",
-      title: "Apply to the Spring 2027 cohort",
+      title: "Join our next programme",
       date: null,
-      city: demoProgramme.city,
-      text: "Invite the startup to apply for the next programme",
+      city: programme.city,
+      text: "Invite them to apply",
     },
   ]
 }

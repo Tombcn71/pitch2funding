@@ -28,6 +28,26 @@ export function ensureDb() {
       data jsonb NOT NULL,
       created_at timestamptz NOT NULL DEFAULT now()
     )`
+    await sql`CREATE TABLE IF NOT EXISTS orgs (owner_id text PRIMARY KEY, name text NOT NULL, code text NOT NULL UNIQUE)`
+    await sql`CREATE TABLE IF NOT EXISTS members (
+      org_id text NOT NULL,
+      user_id text NOT NULL,
+      name text NOT NULL,
+      email text NOT NULL,
+      joined_at timestamptz NOT NULL DEFAULT now(),
+      PRIMARY KEY (org_id, user_id)
+    )`
+    await sql`CREATE TABLE IF NOT EXISTS team_members (
+      user_id text PRIMARY KEY,
+      team_id text NOT NULL,
+      name text NOT NULL,
+      email text NOT NULL,
+      joined_at timestamptz NOT NULL DEFAULT now()
+    )`
+    await sql`ALTER TABLE orgs ADD COLUMN IF NOT EXISTS slug text`
+    await sql`ALTER TABLE orgs ADD COLUMN IF NOT EXISTS max_seats int`
+    await sql`ALTER TABLE orgs ADD COLUMN IF NOT EXISTS contact_email text`
+    await sql`CREATE UNIQUE INDEX IF NOT EXISTS orgs_slug ON orgs (slug)`
     await sql`CREATE TABLE IF NOT EXISTS user_state (user_id text PRIMARY KEY, data jsonb NOT NULL)`
 
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM pitches WHERE owner_id = ${DEMO_OWNER}`) as { n: number }[]

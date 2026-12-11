@@ -24,20 +24,15 @@ function alphaAt(u: number) {
 /**
  * Spraaklijn zoals bij Gemini: dikke blauwe stippen die continu van rechts naar links schuiven.
  * Als je praat rekken ze uit tot ronde staafjes; je stem loopt als golf naar links weg.
- * Er wordt niets opgenomen, alleen het volume gemeten.
+ * Opent zelf geen microfoon.
  */
-export function VoiceWave({ active }: { active: boolean }) {
+export function VoiceWave({ active, heardAt }: { active: boolean; heardAt: { current: number } }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const dotsRef = useRef<(HTMLSpanElement | null)[]>([])
 
   useEffect(() => {
     if (!active) return
-    let stream: MediaStream | null = null
-    let ctx: AudioContext | null = null
-    let analyser: AnalyserNode | null = null
-    let bins: Uint8Array<ArrayBuffer> | null = null
     let frame = 0
-    let stopped = false
     let voice = 0
     let lastSlot = 0
     const levels = new Array(MAX_DOTS).fill(0) // volume per stip (index 0 = links)
@@ -45,11 +40,10 @@ export function VoiceWave({ active }: { active: boolean }) {
 
     const tick = (t: number) => {
       const box = boxRef.current
-      if (analyser && bins) {
-        analyser.getByteFrequencyData(bins)
-        const loud = bins.slice(2, 30).reduce((a, b) => a + b, 0) / (28 * 255)
-        voice += (Math.min(1, loud * 3) - voice) * 0.35
-      }
+      // Geen eigen microfoon (die stoort de spraakherkenning): bewegen zolang er woorden binnenkomen
+      const talking = t - heardAt.current < 700
+      const target = talking ? 0.35 + 0.65 * Math.abs(Math.sin(t / 90) * Math.sin(t / 137)) : 0
+      voice += (target - voice) * 0.35
       if (box) {
         const w = box.clientWidth
         const count = Math.min(MAX_DOTS - 1, Math.floor(w / SPACING) + 1)
@@ -85,29 +79,10 @@ export function VoiceWave({ active }: { active: boolean }) {
     }
     frame = requestAnimationFrame(tick)
 
-    // Microfoonvolume, zodat de stippen uitrekken als je praat
-    ;(async () => {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-        if (stopped) return stream.getTracks().forEach((t) => t.stop())
-        ctx = new AudioContext()
-        analyser = ctx.createAnalyser()
-        analyser.fftSize = 128
-        analyser.smoothingTimeConstant = 0.5
-        ctx.createMediaStreamSource(stream).connect(analyser)
-        bins = new Uint8Array(analyser.frequencyBinCount)
-      } catch {
-        // Geen volume beschikbaar: de stippen lopen gewoon door
-      }
-    })()
-
     return () => {
-      stopped = true
       cancelAnimationFrame(frame)
-      stream?.getTracks().forEach((t) => t.stop())
-      void ctx?.close()
     }
-  }, [active])
+  }, [active, heardAt])
 
   if (!active) return null
   return (

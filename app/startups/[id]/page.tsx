@@ -14,6 +14,8 @@ import { ApplauseButton } from "@/components/applause-button"
 import { TeamList } from "@/components/team-list"
 import { demoTeams } from "@/lib/teams"
 import { Loading } from "@/components/ui"
+import { VideoEmbed } from "@/components/video-embed"
+import { canvasFields } from "@/lib/pitch-canvas"
 
 export default function PublicStartupPage() {
   const { id } = useParams<{ id: string }>()
@@ -60,11 +62,29 @@ export default function PublicStartupPage() {
               <MapPin className="h-3.5 w-3.5" /> {s.country}
             </span>
             <span>· {s.stage}</span>
+            {s.school && <span>· From {s.school}</span>}
             <span>· joined {timeAgo(s.joinedAt)}</span>
           </p>
         </div>
         <ApplauseButton id={s.id} count={s.applause} large />
       </div>
+
+      {s.pitch.videoUrl && (
+        <div className="mt-10">
+          <VideoEmbed url={s.pitch.videoUrl} />
+        </div>
+      )}
+
+      <section className="mt-10 space-y-6">
+        {canvasFields
+          .filter((f) => ["problem", "solution", "uniqueness", "market"].includes(f.key) && s.pitch.canvas[f.key])
+          .map((f) => (
+            <div key={f.key}>
+              <h2 className="text-xs font-medium uppercase tracking-widest text-muted">{f.label}</h2>
+              <p className="mt-2 whitespace-pre-line leading-relaxed">{s.pitch.canvas[f.key]}</p>
+            </div>
+          ))}
+      </section>
 
       {/* Team */}
       <section className="mt-10">

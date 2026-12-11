@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="flex min-h-dvh flex-col font-sans">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <DataSync />
-          <SiteHeader signedIn={!!account} role={account?.approved ? account.role : null} />
+          <SiteHeader isAdmin={!!account?.isAdmin} signedIn={!!account} role={account?.approved ? account.role : null} />
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </ThemeProvider>

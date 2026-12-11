@@ -5,7 +5,7 @@ import { useState } from "react"
 import { usePitches, type PitchStatus } from "@/lib/store"
 import { Loading, PageHeader, StatusBadge, formatDate } from "@/components/ui"
 import { Avatar } from "@/components/avatar"
-import { coach } from "@/lib/coach"
+import { useUser } from "@clerk/nextjs"
 import { CompanyLogo } from "@/components/company-logo"
 import { TrainingRequests } from "./training-requests"
 
@@ -17,8 +17,9 @@ const filters: { key: "review" | "all" | PitchStatus; label: string }[] = [
 
 export default function CoachPage() {
   const all = usePitches()
+  const { user } = useUser()
   const [filter, setFilter] = useState<(typeof filters)[number]["key"]>("all")
-  if (!all) return <Loading />
+  if (!all || !user) return <Loading />
 
   const counts = {
     review: all.filter((p) => p.status === "in_review").length,
@@ -32,9 +33,9 @@ export default function CoachPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-10 flex items-center gap-4 rounded-xl border border-line p-5">
-        <Avatar src={coach.photo} name={coach.name} size={56} />
+        <Avatar src={user.imageUrl} name={user.fullName ?? "Coach"} size={56} />
         <div className="min-w-0">
-          <p className="font-semibold">Welcome back, {coach.firstName}</p>
+          <p className="font-semibold">Welcome back, {user.firstName}</p>
           <p className="text-sm text-muted">
             {counts.review === 0
               ? "No pitches waiting for review."

@@ -16,8 +16,8 @@ const options = [
   {
     role: "accelerator" as const,
     icon: Building2,
-    title: "Accelerator programme",
-    text: "Find startups and students that fit your programme and invite them to your events. We verify your programme first.",
+    title: "Accelerator or school",
+    text: "Follow startups and students and invite them to your programme and events. We verify your organisation first.",
   },
 ]
 

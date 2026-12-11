@@ -15,7 +15,7 @@ type Recognition = {
   stop: () => void
   onresult: ((e: RecognitionEvent) => void) | null
   onend: (() => void) | null
-  onerror: (() => void) | null
+  onerror: ((e: { error?: string }) => void) | null
 }
 
 function createRecognition(): Recognition | null {
@@ -38,6 +38,8 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
   const [supported, setSupported] = useState(false)
   const [listening, setListening] = useState(false)
   const recRef = useRef<Recognition | null>(null)
+  const heardAt = useRef(0)
+  const [problem, setProblem] = useState<string | null>(null)
   const onChangeRef = useRef(onValueChange)
   onChangeRef.current = onValueChange
 
@@ -60,6 +62,7 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
     const base = value.trim() ? value.trimEnd() + " " : ""
     let finalText = ""
     rec.onresult = (e) => {
+      heardAt.current = performance.now()
       let interim = ""
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const r = e.results[i]
@@ -72,7 +75,19 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
       setListening(false)
       if (active === rec) active = null
     }
-    rec.onerror = () => setListening(false)
+    rec.onerror = (e) => {
+      setListening(false)
+      const code = e?.error ?? "unknown"
+      if (code === "aborted") return
+      setProblem(
+        code === "not-allowed" || code === "service-not-allowed"
+          ? "Microphone access is blocked. Allow it in your browser settings."
+          : code === "no-speech"
+            ? "We didn't hear anything. Tap the microphone and try again."
+            : `Speech recognition stopped (${code}). Please try again.`,
+      )
+    }
+    setProblem(null)
     rec.start()
     setListening(true)
   }
@@ -87,7 +102,7 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
       />
       {listening && (
         <div className="absolute top-3 right-3 left-3">
-          <VoiceWave active={listening} />
+          <VoiceWave active={listening} heardAt={heardAt} />
         </div>
       )}
       {supported && (
@@ -105,6 +120,7 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
           {listening ? <Square className="h-4 w-4 fill-current" /> : <Mic className="h-5 w-5" />}
         </button>
       )}
+      {problem && <p className="mt-1 text-sm text-danger">{problem}</p>}
     </div>
   )
 }
