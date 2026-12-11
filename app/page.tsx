@@ -93,7 +93,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
         />
         <div className="relative mx-auto max-w-5xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
-          <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent-soft px-4 py-1.5 text-xs font-medium text-primary sm:text-sm">
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent-soft px-4 py-1.5 text-[min(12px,3.1vw)] font-medium whitespace-nowrap text-primary sm:text-sm">
             For startups and students applying to accelerators
           </p>
           <h1 className="mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-7xl">
@@ -103,8 +103,8 @@ export default function Home() {
             Build your pitch with your voice, record your video with our teleprompter, and train with a professional coach.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/pitch" className="btn-primary btn-shine gap-2 rounded-full px-9 py-4 text-lg">
-              <Sparkles className="h-5 w-5" /> Build your pitch by voice — free <ArrowRight className="h-5 w-5" />
+            <Link href="/pitch" className="btn-primary btn-shine gap-2 rounded-full px-5 py-4 text-[15px] whitespace-nowrap sm:px-9 sm:text-lg">
+              <Sparkles className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" /> Build your pitch by voice — free <ArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             </Link>
           </div>
           <p className="mt-5 text-sm text-muted">
