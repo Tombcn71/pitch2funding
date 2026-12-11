@@ -93,19 +93,14 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
         />
         <div className="relative mx-auto max-w-5xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
-          <Link
-            href="/coaching"
-            className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-xs font-medium text-accent transition-opacity hover:opacity-80"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" /> New: 4-hour group programme with {coach.firstName}
-            <ArrowRight className="h-3 w-3" />
-          </Link>
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent-soft px-4 py-1.5 text-xs font-medium text-primary sm:text-sm">
+            For startups and students applying to accelerators
+          </p>
           <h1 className="mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-7xl">
             Get your pitch ready to apply for funding.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl">
-            For startups and students applying to accelerators in Spain. Build your pitch by voice, record with our
-            teleprompter, and train with a professional coach.
+            Build your pitch with your voice, record your video with our teleprompter, and train with a professional coach.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link href="/pitch" className="btn-primary btn-shine gap-2 rounded-full px-9 py-4 text-lg">

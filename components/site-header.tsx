@@ -71,10 +71,10 @@ export function SiteHeader({ signedIn, role, isAdmin }: { signedIn: boolean; rol
             <UserButton />
           ) : (
             <>
-              <Link href="/sign-in" className="rounded-md px-2.5 py-1.5 text-sm text-muted hover:text-fg">
+              <Link href="/sign-in" className="btn-primary rounded-full px-4 py-2">
                 Sign in
               </Link>
-              <Link href="/sign-up" className="btn-primary hidden rounded-full px-4 py-2 sm:inline-flex">
+              <Link href="/sign-up" className="btn-secondary hidden rounded-full px-4 py-2 sm:inline-flex">
                 Get started
               </Link>
             </>
