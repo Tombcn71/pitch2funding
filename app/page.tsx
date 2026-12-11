@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Building2, Check, ClipboardCheck, GraduationCap, Rocket, Sparkles } from "lucide-react"
+import { ArrowRight, Building2, Captions, Check, ClipboardCheck, GraduationCap, Globe, Mic, Rocket, ScrollText, Sparkles, Video } from "lucide-react"
 import { coach } from "@/lib/coach"
 import { RecentStartups } from "@/components/recent-startups"
 import { TeleprompterDemo } from "@/components/teleprompter-demo"
@@ -24,6 +24,15 @@ const steps = [
   },
 ]
 
+const tools = [
+  { icon: Mic, title: "Speak your pitch", text: "Don't start with a blank page. Say your idea out loud and build your pitch block by block, by voice." },
+  { icon: Sparkles, title: "A script in minutes", text: "AI turns your answers into a clear pitch script that you can edit and improve." },
+  { icon: ScrollText, title: "Teleprompter", text: "Practise with a scrolling script. Set your own speed and text size." },
+  { icon: Video, title: "Record your video", text: "Film your pitch with the text right under your camera, so you look into the lens." },
+  { icon: Captions, title: "Pitch live", text: "Show your words as live subtitles on a big screen — on stage, or when you practise." },
+  { icon: Globe, title: "Your own page", text: "A public page with your team, video and pitch to share and get discovered." },
+]
+
 const plans = [
   {
     title: "Free",
@@ -37,6 +46,7 @@ const plans = [
       "AI turns your answers into a pitch script",
       "Teleprompter with adjustable speed",
       "Record your video pitch",
+      "Pitch live: your words as live subtitles on a big screen",
       "Work on one pitch with your whole team",
       "Your own public startup page to share",
       "Get discovered by accelerators",
@@ -183,88 +193,45 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Bento: drie doelgroepen */}
+      {/* Alles wat een founder nodig heeft */}
       <section className="border-t border-line">
         <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
-          <p className="text-sm font-medium text-muted">Practise for free, train when it matters</p>
-          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Everyone gets something out of it.
-          </h2>
+          <p className="text-sm font-medium text-primary">Your toolkit</p>
+          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Everything a founder needs to pitch.</h2>
 
-          <div className="mt-12 grid gap-3 md:grid-cols-6">
-            {/* Startups — groot */}
-            <div className="flex flex-col justify-between rounded-2xl border border-line p-7 md:col-span-4 md:row-span-2">
-              <div>
-                <Rocket className="h-6 w-6" />
-                <p className="mt-6 text-xs font-medium uppercase tracking-widest text-muted">For startups & students</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight">Build a pitch that gets you in.</h3>
-                <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-                  {[
-                    "Build your pitch with AI in minutes",
-                    "Practise with the teleprompter and record your video pitch",
-                    "Request training and get feedback from a coach",
-                    "Get ready to apply to programmes in Spain",
-                  ].map((p) => (
-                    <li key={p} className="flex gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-                {/* Mini-voorbeeld van de voortgang */}
-                <div className="mt-8 grid gap-3 rounded-xl border border-line bg-subtle p-4 sm:grid-cols-3">
-                  {[
-                    { label: "Canvas", value: "8 / 8", pct: 100 },
-                    { label: "Speaking time", value: "~2:45", pct: 92 },
-                    { label: "Coach review", value: "Ready", pct: 100 },
-                  ].map((m) => (
-                    <div key={m.label}>
-                      <p className="text-xs text-muted">{m.label}</p>
-                      <p className="mt-0.5 font-semibold tabular-nums">{m.value}</p>
-                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-line">
-                        <div className="h-full bg-primary" style={{ width: `${m.pct}%` }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {tools.map((t) => (
+              <div key={t.title} className="rounded-2xl border border-line bg-card p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-primary">
+                  <t.icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold tracking-tight">{t.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{t.text}</p>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href="/pitch" className="btn-primary rounded-full">
-                  Build your pitch — free <ArrowRight className="h-4 w-4" />
-                </Link>
-                <div className="flex -space-x-2">
-                  {[1, 2, 3, 4].map((i) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={i} src={`/team/greenroute-${i}.jpg`} alt="" className="h-8 w-8 rounded-full border-2 border-bg object-cover" />
-                  ))}
-                </div>
-              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-col gap-6 rounded-2xl bg-subtle p-6 sm:flex-row sm:items-center sm:p-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={coach.photo} alt="" className="h-20 w-20 shrink-0 rounded-full object-cover" />
+            <div className="flex-1">
+              <p className="text-xs font-medium uppercase tracking-widest text-muted">Your coach</p>
+              <h3 className="mt-1 text-xl font-semibold tracking-tight">Train with {coach.name}</h3>
+              <p className="mt-1 text-muted">
+                <span className="font-semibold text-primary">{coach.startupsTrained}</span> startups trained in Spain and Latin America · certified Best 3 Minutes coach
+              </p>
             </div>
-
-            {/* Coach */}
-            <Link href="/coaching" className="group rounded-2xl border border-line p-6 transition-colors hover:border-fg md:col-span-2">
-              <GraduationCap className="h-6 w-6" />
-              <p className="mt-5 text-xs font-medium uppercase tracking-widest text-muted">Your coach</p>
-              <h3 className="mt-2 font-semibold">Train with {coach.name}.</h3>
-              <p className="mt-2 text-sm text-muted">Feedback on every part of your pitch — and she tells you when you&apos;re ready to apply.</p>
-              <p className="mt-4 text-3xl font-semibold tabular-nums tracking-tight text-accent">{coach.startupsTrained}</p>
-              <p className="text-sm text-muted">startups trained in Spain and Latin America · certified Best 3 Minutes coach</p>
-              <p className="mt-4 flex items-center gap-1 text-sm font-medium">
-                Coaching & pricing <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </p>
-            </Link>
-
-            {/* Accelerators — omgekeerd */}
-            <Link href="/accelerators" className="group rounded-2xl bg-primary p-6 text-primary-fg md:col-span-2">
-              <Building2 className="h-6 w-6" />
-              <p className="mt-5 text-xs font-medium uppercase tracking-widest opacity-60">For accelerators</p>
-              <h3 className="mt-2 font-semibold">Find startups that are ready.</h3>
-              <p className="mt-2 text-sm opacity-70">See coached startups and students, and invite them to your demo day or next cohort.</p>
-              <p className="mt-4 flex items-center gap-1 text-sm font-medium">
-                Accelerator view <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </p>
+            <Link href="/coaching" className="btn-primary rounded-full">
+              Coaching &amp; pricing <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+
+          <p className="mt-8 text-center text-sm text-muted">
+            Are you a business school or accelerator?{" "}
+            <Link href="/#plans" className="font-medium text-primary underline underline-offset-4">
+              See how we work with programmes
+            </Link>
+          </p>
         </div>
       </section>
 

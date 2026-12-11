@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { CalendarDays, Mail, MessageSquare, Plus } from "lucide-react"
+import { CalendarDays, Mail, MessageSquare, Mic, Plus } from "lucide-react"
 import { usePitches, store } from "@/lib/store"
 import { emptyCanvas } from "@/lib/pitch-canvas"
 import { Loading, StatusBadge, daysUntil, formatDate } from "@/components/ui"
@@ -48,6 +48,15 @@ export default function SpacePage() {
       </div>
       <CompanyProfile profile={profile} editable />
       <TeamCard />
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-5 py-4">
+        <div>
+          <p className="text-sm font-medium">Pitch live</p>
+          <p className="text-xs text-muted">Show your words as live subtitles on a big screen — for practice or your real pitch.</p>
+        </div>
+        <Link href="/space/live" className="btn-secondary">
+          <Mic className="h-4 w-4" /> Open Pitch live
+        </Link>
+      </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-5 py-4">
         <div>
           <p className="text-sm font-medium">Public startup page</p>
