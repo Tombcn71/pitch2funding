@@ -12,7 +12,7 @@ const MAX_SPEED = 4
  * Het echte teleprompter-scherm (tabblad Practice), verkleind op een telefoon.
  * Speelt vanzelf en begint aan het eind opnieuw. Pause, reset, snelheid en tekstgrootte werken echt.
  */
-export function TeleprompterDemo() {
+export function TeleprompterDemo({ heading = true }: { heading?: boolean }) {
   const script = useMemo(() => seedPitches().find((p) => p.id === "greenroute")?.versions[0]?.script ?? "", [])
   const boxRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0) // 0..1
@@ -72,11 +72,15 @@ export function TeleprompterDemo() {
 
   return (
     <div className="flex flex-col items-center">
-      <p className="text-xl font-semibold tracking-tight">Practise with our tools</p>
-      <p className="mt-1 text-base text-muted">Your script scrolls while you speak</p>
+      {heading && (
+        <>
+          <p className="text-xl font-semibold tracking-tight">Practise with our tools</p>
+          <p className="mt-1 text-base text-muted">Your script scrolls while you speak</p>
+        </>
+      )}
 
       {/* Telefoon */}
-      <div className="mt-4 w-[260px] rounded-[2.4rem] border-[7px] border-zinc-900 bg-zinc-900 shadow-xl">
+      <div className={`${heading ? "mt-4" : ""} w-[260px] rounded-[2.4rem] border-[7px] border-zinc-900 bg-zinc-900 shadow-xl`}>
         <div className="overflow-hidden rounded-[1.9rem] bg-white p-4 text-left text-zinc-900">
           <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-zinc-200" />
 

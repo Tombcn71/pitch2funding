@@ -133,6 +133,15 @@ body {
   }
 }
 
+@keyframes teleprompter {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
 /* Alleen de pitch printen */
 @media print {
   body * {

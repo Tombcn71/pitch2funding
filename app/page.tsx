@@ -1,36 +1,50 @@
 import Link from "next/link"
-import { ArrowRight, Building2, Captions, Check, ClipboardCheck, GraduationCap, Globe, Mic, Rocket, ScrollText, Sparkles, Video } from "lucide-react"
+import { ArrowRight, Building2, Captions, Check, GraduationCap, Mic, Rocket, ScrollText, Sparkles } from "lucide-react"
 import { coach } from "@/lib/coach"
 import { RecentStartups } from "@/components/recent-startups"
-import { TeleprompterDemo } from "@/components/teleprompter-demo"
+import { LiveDemo, RecordDemo, VoiceDemo } from "@/components/tool-demos"
 
-
-const steps = [
-  {
-    title: "Speak & Build",
-    text: "Don't stare at a blank page. Just explain your idea out loud—our voice-to-pitch AI turns your words into a clear, investor-ready script built on the Best 3 Minutes® methodology.",
-  },
-  {
-    title: "Practise & Record",
-    text: "Rehearse your script with our scrolling teleprompter and record your application video directly on the platform—no extra tools needed.",
-  },
-  {
-    title: "Coach & Certify",
-    text: `Request feedback from pitch coach ${coach.name}. She reviews every part of your pitch and marks your profile Ready to Apply when it meets accelerator standards.`,
-  },
-  {
-    title: "Apply & Get Invited",
-    text: "Submit your video pitch to an accelerator or funding programme in Spain—or get discovered and invited directly by programmes on the platform.",
-  },
-]
 
 const tools = [
-  { icon: Mic, title: "Speak your pitch", text: "Don't start with a blank page. Say your idea out loud and build your pitch block by block, by voice." },
-  { icon: Sparkles, title: "A script in minutes", text: "AI turns your answers into a clear pitch script that you can edit and improve." },
-  { icon: ScrollText, title: "Teleprompter", text: "Practise with a scrolling script. Set your own speed and text size." },
-  { icon: Video, title: "Record your video", text: "Film your pitch with the text right under your camera, so you look into the lens." },
-  { icon: Captions, title: "Pitch live", text: "Show your words as live subtitles on a big screen — on stage, or when you practise." },
-  { icon: Globe, title: "Your own page", text: "A public page with your team, video and pitch to share and get discovered." },
+  {
+    id: "voice",
+    icon: Mic,
+    eyebrow: "Voice to pitch",
+    title: "Answer 8 simple questions. Get a pitch with structure.",
+    text: "It's like a short interview. You answer one question at a time, out loud, and keep it brief. Our pitch generator shapes your answers into a clear script.",
+    points: ["Just answer — it's easy, and nothing to write", "Short answers are all it takes", "A structured pitch script in minutes"],
+    pain: "Rambling? Over-explaining?",
+    short: "Just answer 8 simple questions out loud. We give your pitch its structure.",
+    cta: "Build your pitch by voice",
+    href: "/pitch",
+    demo: <VoiceDemo />,
+  },
+  {
+    id: "teleprompter",
+    icon: ScrollText,
+    eyebrow: "Teleprompter & video",
+    title: "Record your video pitch. Looking into the lens.",
+    text: "No more laptop on a pile of books with a phone taped on top. Your script scrolls right under the camera while you record.",
+    points: ["The text sits under your camera, so you look at the viewer", "Set your own speed and text size", "Record, watch it back and share"],
+    pain: "Laptop on a pile of books, phone taped on top?",
+    short: "Read and record in one place, with the text right under the lens.",
+    cta: "Try the teleprompter",
+    href: "/pitch",
+    demo: <RecordDemo />,
+  },
+  {
+    id: "live",
+    icon: Captions,
+    eyebrow: "Pitch live",
+    title: "Your words, live on the screen.",
+    text: "Not sure about your English? Pitching to people who speak another language? Your words appear as subtitles behind you while you talk.",
+    points: ["Works with different accents and languages", "Put it on a screen or a projector", "Get your full pitch back as text"],
+    pain: "Worried about your English?",
+    short: "We turn your speech into live subtitles on a big screen, so everyone follows every word.",
+    cta: "Open Pitch live",
+    href: "/space/live",
+    demo: <LiveDemo />,
+  },
 ]
 
 const plans = [
@@ -125,93 +139,63 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Productvoorbeeld */}
         <div className="relative mx-auto max-w-5xl px-4 pb-20 sm:px-6">
-          <div className="rounded-2xl border border-line bg-subtle p-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] sm:p-3">
-            <div className="grid gap-2 rounded-xl sm:gap-3 md:grid-cols-[1.25fr_1fr]">
-              {/* Teleprompter op een telefoon */}
-              <div className="rounded-xl border border-line bg-card px-5 py-7 sm:py-8">
-                <TeleprompterDemo />
-              </div>
-
-              {/* Op mobiel alleen de teleprompter */}
-              <div className="hidden gap-2 sm:gap-3 md:grid">
-                {/* Coach-feedback */}
-                <div className="rounded-xl border border-line bg-card p-6 text-left">
-                  <div className="flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={coach.photo} alt="" className="h-11 w-11 rounded-full object-cover" />
-                    <p className="text-lg">
-                      <span className="font-medium">{coach.firstName}</span> <span className="text-accent">left feedback</span>
-                    </p>
-                  </div>
-                  <p className="mt-4 border-l-2 border-accent pl-4 text-xl leading-snug font-medium">
-                    Strong number — now start with one person. Make us feel it.
-                  </p>
-                </div>
-                {/* Klaar om aan te melden */}
-                <div className="rounded-xl border border-line bg-card p-6 text-left">
-                  <p className="flex items-center gap-2 text-lg font-semibold text-success">
-                    <ClipboardCheck className="h-5 w-5" /> Ready to apply
-                  </p>
-                  <ul className="mt-4 space-y-2.5 text-base">
-                    {["Pitch script", "Practised with teleprompter", "Feedback from coach"].map((x) => (
-                      <li key={x} className="flex items-center gap-2">
-                        <Check className="h-5 w-5 text-success" /> {x}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 flex items-center gap-2.5 border-t border-line pt-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={coach.photo} alt="" className="h-8 w-8 rounded-full object-cover" />
-                    <span className="text-sm text-muted">{coach.firstName} marked GreenRoute ready to apply</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <RecentStartups />
-        </div>
-      </section>
-
-      {/* Hoe het werkt */}
-      <section className="border-t border-line bg-subtle">
-        <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">How it works</h2>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, i) => (
-              <li key={step.title} className="bg-card p-6">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-sm tabular-nums">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Alles wat een founder nodig heeft */}
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
-          <p className="text-sm font-medium text-primary">Your toolkit</p>
-          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Everything a founder needs to pitch.</h2>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 md:grid-cols-3">
             {tools.map((t) => (
-              <div key={t.title} className="rounded-2xl border border-line bg-card p-6">
+              <a
+                key={t.id}
+                href={`#${t.id}`}
+                className="group rounded-2xl border border-line bg-card p-6 text-left transition-colors hover:border-primary"
+              >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-primary">
                   <t.icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-5 text-lg font-semibold tracking-tight">{t.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{t.text}</p>
+                <p className="mt-4 text-xs font-medium uppercase tracking-widest text-muted">{t.eyebrow}</p>
+                <p className="mt-1 text-lg font-semibold tracking-tight">{t.pain}</p>
+                <p className="mt-1 text-muted">{t.short}</p>
+                <p className="mt-4 flex items-center gap-1 text-sm font-medium text-primary">
+                  See how <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* De drie tools */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
+          <p className="text-sm font-medium text-primary">Your toolkit</p>
+          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">Three tools. One great pitch.</h2>
+
+          <div className="mt-16 space-y-24">
+            {tools.map((t, i) => (
+              <div key={t.title} id={t.id} className="grid scroll-mt-24 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-primary">
+                    <t.icon className="h-6 w-6" />
+                  </span>
+                  <p className="mt-6 text-sm font-medium text-muted">{t.eyebrow}</p>
+                  <h3 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-muted">{t.text}</p>
+                  <ul className="mt-6 space-y-3">
+                    {t.points.map((p) => (
+                      <li key={p} className="flex gap-3">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={t.href} className="btn-primary mt-8 rounded-full px-6 py-3">
+                    {t.cta} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+                <div className={i % 2 === 1 ? "lg:order-1" : ""}>{t.demo}</div>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 flex flex-col gap-6 rounded-2xl bg-subtle p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="mt-24 flex flex-col gap-6 rounded-2xl bg-subtle p-6 sm:flex-row sm:items-center sm:p-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={coach.photo} alt="" className="h-20 w-20 shrink-0 rounded-full object-cover" />
             <div className="flex-1">
@@ -232,6 +216,13 @@ export default function Home() {
               See how we work with programmes
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* Recent aangemeld */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+          <RecentStartups />
         </div>
       </section>
 
