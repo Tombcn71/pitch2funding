@@ -3,14 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Check, Copy, Download, Maximize2, Mic, Square, X } from "lucide-react"
+import { pickBest } from "@/lib/speech"
 
 /* Minimale typen voor de Web Speech API (Chrome, Edge, Safari). */
-type Result = { isFinal: boolean; 0: { transcript: string } }
+type Result = { isFinal: boolean; length: number; [i: number]: { transcript: string } }
 type RecEvent = { resultIndex: number; results: ArrayLike<Result> }
 type Rec = {
   lang: string
   continuous: boolean
   interimResults: boolean
+  maxAlternatives: number
   start: () => void
   stop: () => void
   onresult: ((e: RecEvent) => void) | null
@@ -26,7 +28,6 @@ const makeRec = (): Rec | null => {
 const LANGS = [
   { code: "en-US", label: "English (US)" },
   { code: "en-GB", label: "English (UK)" },
-  { code: "en-IN", label: "English (India)" },
   { code: "es-ES", label: "Español" },
   { code: "nl-NL", label: "Nederlands" },
 ]
@@ -67,11 +68,12 @@ export default function PitchLive() {
     // Telefoons werken stabieler per zin; daarna starten we zelf opnieuw
     rec.continuous = !/android|iphone|ipad/i.test(navigator.userAgent)
     rec.interimResults = true
+    rec.maxAlternatives = 5 // meerdere gokjes: we kiezen het gokje met onze woorden
     rec.onresult = (e) => {
       let live = ""
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const r = e.results[i]
-        const text = r[0].transcript.trim()
+        const text = pickBest(Array.from({ length: r.length }, (_, k) => r[k].transcript)).trim()
         if (!text) continue
         const have = finalRef.current.trimEnd().toLowerCase()
         const already = have.endsWith(text.toLowerCase())

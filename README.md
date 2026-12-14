@@ -28,7 +28,7 @@ Copy `.env.example` to `.env.local` and fill in the Clerk keys and `DATABASE_URL
 | Route | For | What |
 |---|---|---|
 | `/` | everyone | Home, recently joined startups |
-| `/pitch` | everyone | Free AI pitch generator, save to "My space" |
+| `/pitch` | everyone | Free AI pitch generator, save to the dashboard |
 | `/sign-in`, `/sign-up`, `/onboarding` | everyone | Log in, create account, choose role |
 | `/space`, `/space/[id]` | startups & students | Company profile, pitches, canvas, script versions, teleprompter, feedback, training requests, notifications |
 | `/coach`, `/coach/[id]` | coach | Training requests, all startups, feedback per part, mark "ready to apply" |

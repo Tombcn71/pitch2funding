@@ -152,7 +152,7 @@ export function LiveDemo() {
       {/* Het scherm tegen de muur */}
       <div className="rounded-2xl bg-zinc-900 p-2 shadow-[0_20px_40px_-20px_rgba(17,24,39,0.6)]">
         <div className="relative flex aspect-video flex-col justify-center overflow-hidden rounded-xl bg-black pr-5 pl-[34%] sm:pr-8">
-          <span className="absolute top-3 right-4 rounded-full border border-white/20 px-3 py-1 text-[11px] text-white/70">English (India)</span>
+          <span className="absolute top-3 right-4 rounded-full border border-white/20 px-3 py-1 text-[11px] text-white/70">English</span>
           <p className="text-[17px] leading-tight font-semibold text-white sm:text-[28px]">
             {head} <span className="text-white/55">{tail}</span>
           </p>

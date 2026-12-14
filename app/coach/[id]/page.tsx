@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useState } from "react"
 import { ArrowLeft, Check, Send, Undo2 } from "lucide-react"
-import { store, usePitch, type Pitch } from "@/lib/store"
+import { store, useCoachPitch, type Pitch } from "@/lib/store"
 import { canvasFields } from "@/lib/pitch-canvas"
 import { PitchMarkdown } from "@/components/pitch-markdown"
 import { VideoEmbed } from "@/components/video-embed"
@@ -17,7 +17,7 @@ import { useProfile } from "@/lib/profile"
 
 export default function CoachReviewPage() {
   const { id } = useParams<{ id: string }>()
-  const pitch = usePitch(id)
+  const pitch = useCoachPitch(id)
   const profile = useProfile()
   if (pitch === undefined) return <Loading />
   if (pitch === null) return <NotFound back="/coach" label="Back to dashboard" />

@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState, type TextareaHTMLAttributes } from "react"
 import { Mic, Square } from "lucide-react"
 import { VoiceWave } from "./voice-wave"
+import { pickBest } from "@/lib/speech"
 
 /* Minimale typen voor de Web Speech API (zit in Chrome, Edge en Safari; niet in Firefox). */
-type RecognitionResult = { isFinal: boolean; 0: { transcript: string } }
+type RecognitionResult = { isFinal: boolean; length: number; [i: number]: { transcript: string } }
 type RecognitionEvent = { resultIndex: number; results: ArrayLike<RecognitionResult> }
 type Recognition = {
   lang: string
   continuous: boolean
   interimResults: boolean
+  maxAlternatives: number
   start: () => void
   stop: () => void
   onresult: ((e: RecognitionEvent) => void) | null
@@ -57,6 +59,7 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
     rec.lang = navigator.language || "en-US"
     rec.continuous = true
     rec.interimResults = true
+    rec.maxAlternatives = 5 // meerdere gokjes: we kiezen het gokje met onze woorden
 
     // Ingesproken tekst komt achter wat er al staat
     const base = value.trim() ? value.trimEnd() + " " : ""
@@ -66,8 +69,9 @@ export function VoiceTextarea({ value, onValueChange, className = "", ...rest }:
       let interim = ""
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const r = e.results[i]
-        if (r.isFinal) finalText += r[0].transcript
-        else interim += r[0].transcript
+        const heard = pickBest(Array.from({ length: r.length }, (_, k) => r[k].transcript))
+        if (r.isFinal) finalText += (finalText && !/\s$/.test(finalText) && !/^\s/.test(heard) ? " " : "") + heard
+        else interim += heard
       }
       onChangeRef.current(base + finalText + interim)
     }

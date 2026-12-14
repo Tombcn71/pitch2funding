@@ -1,92 +1,67 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { Menu, X } from "lucide-react"
-import { MessageSquare } from "lucide-react"
-import { UserButton } from "@clerk/nextjs"
-import { brand } from "@/lib/brand"
-import type { Role } from "@/lib/role-types"
+import { usePathname } from "next/navigation"
+import { GraduationCap, LayoutDashboard, Menu, X } from "lucide-react"
+import { Logo } from "@/components/logo-link"
 
-type NavLink = { href: string; label: string }
-
-const publicLinks: NavLink[] = [
+const links = [
   { href: "/pitch", label: "Create pitch" },
-  { href: "/agenda", label: "Agenda" },
-  { href: "/coaching", label: "Coaching" },
   { href: "/#plans", label: "Plans" },
 ]
 
-/** Menu per rol: iedereen ziet alleen wat bij zijn rol hoort. */
-const linksByRole: Record<Role, NavLink[]> = {
-  startup: [
-    { href: "/space", label: "My space" },
-    { href: "/agenda", label: "Agenda" },
-    { href: "/coaching", label: "Coaching" },
-  ],
-  coach: [
-    { href: "/coach", label: "Dashboard" },
-    { href: "/agenda", label: "Agenda" },
-  ],
-  accelerator: [
-    { href: "/accelerators", label: "Startups" },
-    { href: "/accelerators/members", label: "Students" },
-    { href: "/agenda", label: "Agenda" },
-  ],
-}
-
-export function SiteHeader({ signedIn, role, isAdmin }: { signedIn: boolean; role: Role | null; isAdmin: boolean }) {
+/** Kopbalk: twee ingangen, voor studenten (Dashboard) en voor de coach. Geen inlog nodig. */
+export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const base = role ? linksByRole[role] : publicLinks
-  const links = isAdmin ? [...base, { href: "/admin", label: "Admin" }] : base
+  const inStudent = pathname === "/space" || pathname.startsWith("/space/")
+  const inCoach = pathname === "/coach" || pathname.startsWith("/coach/")
 
-  const nav = links.map((link) => {
-    const active = pathname === link.href || pathname.startsWith(link.href + "/")
-    return (
-      <Link
-        key={link.href}
-        href={link.href}
-        onClick={() => setOpen(false)}
-        className={`shrink-0 rounded-md px-2.5 py-1.5 text-sm transition-colors ${
-          active ? "font-medium text-fg" : "text-muted hover:text-fg"
-        }`}
-      >
-        {link.label}
-      </Link>
-    )
-  })
+  const nav = links.map((link) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      onClick={() => setOpen(false)}
+      className={`shrink-0 rounded-md px-2.5 py-1.5 text-sm transition-colors ${
+        pathname === link.href ? "font-medium text-fg" : "text-muted hover:text-fg"
+      }`}
+    >
+      {link.label}
+    </Link>
+  ))
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur print:hidden">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className={`mx-auto flex h-16 items-center justify-between gap-4 px-4 sm:px-6 ${inStudent ? "max-w-none" : "max-w-7xl"}`}>
         <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-          <MessageSquare className="h-5 w-5 text-primary" strokeWidth={2.25} />
-          <span>{brand.name}</span>
+          <Logo />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">{nav}</nav>
+        {!inStudent && <nav className="hidden items-center gap-1 md:flex">{nav}</nav>}
         <div className="flex items-center gap-2">
-          {signedIn ? (
-            <UserButton />
-          ) : (
-            <>
-              <Link href="/sign-in" className="btn-primary rounded-full px-4 py-2">
-                Sign in
-              </Link>
-              <Link href="/sign-up" className="btn-secondary hidden rounded-full px-4 py-2 sm:inline-flex">
-                Get started
-              </Link>
-            </>
+          {!inStudent && (
+            <Link href="/space" className="btn-primary rounded-full px-4 py-2">
+              <LayoutDashboard className="h-4 w-4 sm:hidden" />
+              <span className="hidden sm:inline">Student dashboard</span>
+              <span className="sm:hidden">Dashboard</span>
+            </Link>
           )}
-          <button
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md md:hidden"
-          >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          {!inCoach && (
+            <Link href="/coach" className="btn-secondary rounded-full px-4 py-2">
+              <GraduationCap className="h-4 w-4" />
+              Coach
+            </Link>
+          )}
+          {!inStudent && !inCoach && (
+            <button
+              onClick={() => setOpen(!open)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md md:hidden"
+            >
+              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          )}
         </div>
       </div>
       {open && <nav className="flex flex-col border-t border-line px-2 py-2 md:hidden [&>a]:py-3 [&>a]:text-base">{nav}</nav>}

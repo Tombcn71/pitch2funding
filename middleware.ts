@@ -1,26 +1,14 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
+import { NextResponse, type NextRequest } from "next/server"
 
-/** Alles hieronder vraagt een login; de rol wordt per sectie gecontroleerd in de layouts. */
-const isProtected = createRouteMatcher([
-  "/admin",
-  "/space",
-  "/space/(.*)",
-  "/coach", // let op: niet /coaching, dat is openbaar
-  "/coach/(.*)",
-  "/accelerators",
-  "/accelerators/(.*)",
-  "/onboarding",
-  "/onboarding/(.*)",
-])
-
-export default clerkMiddleware(async (auth, req) => {
-  if (isProtected(req)) await auth.protect()
-})
+/** Geeft elke bezoeker een anoniem id (cookie), zodat zijn werk bewaard blijft zonder in te loggen. */
+export function middleware(req: NextRequest) {
+  const res = NextResponse.next()
+  if (!req.cookies.get("p2f_uid")) {
+    res.cookies.set("p2f_uid", crypto.randomUUID(), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 365 * 2, path: "/" })
+  }
+  return res
+}
 
 export const config = {
-  matcher: [
-    // Next.js-internals en statische bestanden overslaan
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
-    "/(api|trpc)(.*)",
-  ],
+  matcher: ["/((?!_next|api|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|txt|webmanifest)).*)"],
 }

@@ -5,8 +5,8 @@ import { MapPin, Pencil, Plus, X } from "lucide-react"
 import { saveProfile, type Profile } from "@/lib/profile"
 import { Avatar } from "./avatar"
 
-/** Bedrijfsprofiel: logo, korte tekst en team. `editable` toont de bewerk-knop (My space). */
-export function CompanyProfile({ profile, editable = false }: { profile: Profile; editable?: boolean }) {
+/** Bedrijfsprofiel: logo, korte tekst en team. `editable` toont de bewerk-knop (dashboard). */
+export function CompanyProfile({ profile, editable = false, actions }: { profile: Profile; editable?: boolean; actions?: React.ReactNode }) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(profile)
 
@@ -100,23 +100,25 @@ export function CompanyProfile({ profile, editable = false }: { profile: Profile
   }
 
   return (
-    <section className="rounded-xl border border-line bg-card p-5 sm:p-6">
-      <div className="flex items-start gap-4">
+    <section className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+      <div className="flex items-center gap-4">
         {profile.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={profile.logo} alt={`${profile.company} logo`} className="h-14 w-14 shrink-0 rounded-xl sm:h-16 sm:w-16" />
+          <img src={profile.logo} alt={`${profile.company} logo`} className="h-12 w-12 shrink-0 rounded-xl" />
         ) : (
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-fg text-lg font-semibold text-bg sm:h-16 sm:w-16">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-base font-semibold text-primary">
             {profile.company.slice(0, 2).toUpperCase()}
           </span>
         )}
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="text-xl font-semibold tracking-tight">{profile.company}</h2>
-              <p className="text-sm text-muted">{profile.tagline}</p>
+              <h2 className="text-lg font-semibold tracking-tight">{profile.company}</h2>
+              {profile.tagline && <p className="text-sm text-muted">{profile.tagline}</p>}
             </div>
             {editable && (
+              <div className="flex shrink-0 gap-2">
+                {actions}
               <button
                 onClick={() => {
                   setDraft(profile)
@@ -126,9 +128,10 @@ export function CompanyProfile({ profile, editable = false }: { profile: Profile
               >
                 <Pencil className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Edit</span>
               </button>
+              </div>
             )}
           </div>
-          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
             <span className="flex items-center gap-1">
               <MapPin className="h-3 w-3" /> {[profile.city, profile.country].filter(Boolean).join(", ")}
             </span>
@@ -138,19 +141,19 @@ export function CompanyProfile({ profile, editable = false }: { profile: Profile
         </div>
       </div>
 
-      <p className="mt-4 text-[15px] leading-relaxed">{profile.description}</p>
+      {profile.description && <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">{profile.description}</p>}
 
-      <div className="mt-6 grid grid-cols-1 gap-4 border-t border-line pt-5 sm:grid-cols-2 md:grid-cols-4">
-        {profile.team.map((m) => (
-          <div key={m.name} className="flex items-center gap-3 md:flex-col md:items-start">
-            <Avatar src={m.photo} name={m.name} size={44} />
-            <div className="min-w-0">
+      {profile.team.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+          {profile.team.map((m) => (
+            <div key={m.name} className="flex items-center gap-2 rounded-full bg-subtle py-1 pr-3 pl-1">
+              <Avatar src={m.photo} name={m.name} size={28} />
               <p className="text-sm font-medium">{m.name}</p>
-              <p className="text-xs leading-snug text-muted">{m.role}</p>
+              {m.role && <p className="hidden text-xs text-muted sm:block">· {m.role}</p>}
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

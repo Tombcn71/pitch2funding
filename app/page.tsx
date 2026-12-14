@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Building2, Captions, Check, GraduationCap, Mic, Rocket, ScrollText, Sparkles } from "lucide-react"
+import { ArrowRight, Captions, Check, GraduationCap, Mic, Rocket, ScrollText, Sparkles } from "lucide-react"
 import { coach } from "@/lib/coach"
 import { RecentStartups } from "@/components/recent-startups"
 import { LiveDemo, RecordDemo, VoiceDemo } from "@/components/tool-demos"
@@ -87,24 +87,6 @@ const plans = [
     href: "/contact?topic=coaching",
     highlight: true,
   },
-  {
-    title: "Schools & accelerators",
-    icon: Building2,
-    who: "For business schools and programmes",
-    price: "Per cohort",
-    pitch: "Give your whole cohort one place to train and show their work.",
-    includes: "Everything in Free, plus",
-    items: [
-      "Your own link: pitch2funding.com/yourname",
-      "As many places as your cohort needs",
-      "Overview of your students and their progress",
-      "Watch their pitches and videos",
-      "“From your school” on their startup pages",
-      `Training by ${coach.firstName} for your cohort`,
-    ],
-    cta: "Contact us",
-    href: "/contact?topic=school",
-  },
 ]
 
 export default function Home() {
@@ -116,7 +98,7 @@ export default function Home() {
           aria-hidden
           className="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
         />
-        <div className="relative mx-auto max-w-5xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
+        <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
           <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent-soft px-4 py-1.5 text-[min(12px,3.1vw)] font-medium whitespace-nowrap text-primary sm:text-sm">
             For startups and students applying to accelerators
           </p>
@@ -132,6 +114,9 @@ export default function Home() {
             </Link>
           </div>
           <p className="mt-5 text-sm text-muted">
+            Try it free. Create an account to save it, name your startup and invite your team.
+          </p>
+          <p className="mt-2 text-sm text-muted">
             Looking for coaching?{" "}
             <Link href="/coaching" className="font-medium text-primary underline underline-offset-4">
               See the 4-hour group programme with {coach.firstName}
@@ -139,7 +124,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="relative mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+        <div className="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6">
           <div className="grid gap-3 md:grid-cols-3">
             {tools.map((t) => (
               <a
@@ -164,7 +149,7 @@ export default function Home() {
 
       {/* De drie tools */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
           <p className="text-sm font-medium text-primary">Your toolkit</p>
           <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">Three tools. One great pitch.</h2>
 
@@ -210,18 +195,12 @@ export default function Home() {
             </Link>
           </div>
 
-          <p className="mt-8 text-center text-sm text-muted">
-            Are you a business school or accelerator?{" "}
-            <Link href="/#plans" className="font-medium text-primary underline underline-offset-4">
-              See how we work with programmes
-            </Link>
-          </p>
         </div>
       </section>
 
       {/* Recent aangemeld */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
           <RecentStartups />
         </div>
       </section>
@@ -236,7 +215,7 @@ export default function Home() {
               Whether you pitch on your own, with your team or with a whole class — there&apos;s a way in.
             </p>
           </div>
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          <div className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
             {plans.map((plan) => (
               <div
                 key={plan.title}
@@ -274,7 +253,7 @@ export default function Home() {
 
       {/* Afsluiter */}
       <section className="px-4 py-20 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-5xl rounded-3xl bg-primary px-6 py-14 text-center text-primary-fg sm:px-12 sm:py-20">
+        <div className="mx-auto max-w-7xl rounded-3xl bg-primary px-6 py-14 text-center text-primary-fg sm:px-12 sm:py-20">
           <p className="mx-auto max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Walk into your next application with a pitch that&apos;s ready.
           </p>

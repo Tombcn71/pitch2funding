@@ -2,14 +2,15 @@
 
 /** Pitches: opgeslagen in de database (zie lib/data.ts), in de browser bijgehouden voor snelheid. */
 import type { PitchCanvas } from "./pitch-canvas"
-import type { Invite, Pitch, PitchStatus, Version } from "./types"
+import type { Pitch, PitchStatus, Version } from "./types"
 import * as api from "./data"
 import { createRemote } from "./remote"
 import { coach } from "./coach"
 
-export type { Feedback, Invite, Pitch, PitchStatus, Version } from "./types"
+export type { Feedback, Pitch, PitchStatus, Version } from "./types"
 
 const pitches = createRemote(api.fetchPitches)
+const allPitches = createRemote(api.fetchAllPitches) // alleen voor de coach
 
 /** Alle pitches die deze gebruiker mag zien; `null` tijdens laden. */
 export function usePitches(): Pitch[] | null {
@@ -19,6 +20,18 @@ export function usePitches(): Pitch[] | null {
 export function usePitch(id: string): Pitch | null | undefined {
   const all = usePitches()
   if (!all) return undefined // laden
+  return all.find((p) => p.id === id) ?? null
+}
+
+/** Alle pitches, voor de coach. */
+export function useAllPitches(): Pitch[] | null {
+  return allPitches.use()
+}
+
+/** Eén pitch, uit de lijst van de coach. */
+export function useCoachPitch(id: string): Pitch | null | undefined {
+  const all = useAllPitches()
+  if (!all) return undefined
   return all.find((p) => p.id === id) ?? null
 }
 
@@ -33,7 +46,7 @@ export const uid = () => Math.random().toString(36).slice(2, 10)
 const now = () => new Date().toISOString()
 
 function patchLocal(id: string, fn: (p: Pitch) => Partial<Pitch>) {
-  pitches.local((all) => all.map((p) => (p.id === id ? { ...p, ...fn(p) } : p)))
+  for (const list of [pitches, allPitches]) list.local((all) => all.map((p) => (p.id === id ? { ...p, ...fn(p) } : p)))
 }
 
 /** Typen in titel of canvas: niet bij elke toets opslaan, maar even wachten. */
@@ -92,17 +105,6 @@ export const store = {
   deleteFeedback(id: string, feedbackId: string) {
     patchLocal(id, (p) => ({ feedback: p.feedback.filter((f) => f.id !== feedbackId) }))
     void pitches.send(api.deleteFeedback(id, feedbackId))
-  },
-  invite(id: string, input: Omit<Invite, "id" | "at" | "response" | "respondedAt">) {
-    const inv: Invite = { ...input, id: uid(), at: now() }
-    patchLocal(id, (p) => ({ invites: [...(p.invites ?? []), inv] }))
-    void pitches.send(api.invite(id, inv))
-  },
-  respondToInvite(id: string, inviteId: string, response: "accepted" | "declined") {
-    patchLocal(id, (p) => ({
-      invites: (p.invites ?? []).map((i) => (i.id === inviteId ? { ...i, response, respondedAt: now() } : i)),
-    }))
-    void pitches.send(api.respondToInvite(id, inviteId, response))
   },
   applaud(id: string) {
     patchLocal(id, (p) => ({ applause: (p.applause ?? 0) + 1 }))

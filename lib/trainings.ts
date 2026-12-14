@@ -9,8 +9,10 @@ export { TRAINING_TYPES, SLOTS, type TrainingType, type Slot } from "./training-
 export type { TrainingRequest } from "./types"
 
 const remote = createRemote(async () => ({ list: await api.fetchTrainings() }))
+const coachRemote = createRemote(async () => ({ list: await api.fetchAllTrainings() })) // alleen voor de coach
 
 export const trainings = { use: remote.use }
+export const coachTrainings = { use: coachRemote.use }
 
 export function requestTraining(input: Omit<TrainingRequest, "id" | "status" | "createdAt">) {
   const req: TrainingRequest = {
@@ -24,9 +26,10 @@ export function requestTraining(input: Omit<TrainingRequest, "id" | "status" | "
 }
 
 export function confirmTraining(id: string) {
-  remote.local((s) => ({
-    list: s.list.map((t) => (t.id === id ? { ...t, status: "confirmed" as const, confirmedAt: new Date().toISOString() } : t)),
-  }))
+  for (const r of [remote, coachRemote])
+    r.local((s) => ({
+      list: s.list.map((t) => (t.id === id ? { ...t, status: "confirmed" as const, confirmedAt: new Date().toISOString() } : t)),
+    }))
   void remote.send(api.confirmTraining(id))
 }
 

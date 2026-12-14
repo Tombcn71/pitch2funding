@@ -9,14 +9,14 @@ export const metadata = { title: "Coaching & pricing" }
 const free = [
   "AI pitch generator — unlimited pitches and versions",
   "Practise yourself with the teleprompter",
-  "Your own startup space with company profile and team",
+  "Your own dashboard with company profile and team",
   "Pitch events agenda",
 ]
 
 const paid: { type: TrainingType; points: string[] }[] = [
   {
     type: "review",
-    points: ["Feedback on every part of your pitch and script", "Delivered in your startup space", "Needed to be marked ready to apply"],
+    points: ["Feedback on every part of your pitch and script", "Delivered in your dashboard", "Needed to be marked ready to apply"],
   },
   {
     type: "coaching",

@@ -11,10 +11,10 @@ import { CanvasTab, FeedbackTab, PracticeTab, ScriptTab } from "./tabs"
 import { RequestTrainingButton } from "@/components/request-training"
 
 const tabs = [
-  { key: "canvas", label: "Canvas" },
+  { key: "canvas", label: "Questions" },
   { key: "script", label: "Script" },
-  { key: "practice", label: "Practice" },
-  { key: "feedback", label: "Feedback & review" },
+  { key: "practice", label: "Practise" },
+  { key: "feedback", label: "Feedback" },
 ] as const
 export type TabKey = (typeof tabs)[number]["key"]
 
@@ -35,12 +35,13 @@ function Workspace() {
     const t = setInterval(syncTeam, 8000)
     return () => clearInterval(t)
   }, [])
-  const initial = tabs.find((t) => t.key === params.get("tab"))?.key ?? "canvas"
-  const [tab, setTab] = useState<TabKey>(initial)
+  // Het tabblad staat in het adres, zodat de zijbalk het ook kan kiezen
+  const tab: TabKey = tabs.find((t) => t.key === params.get("tab"))?.key ?? "canvas"
+  const setTab = (key: TabKey) => router.replace(`/space/${id}?tab=${key}`, { scroll: false })
   const [welcome, setWelcome] = useState(params.get("saved") === "1")
 
   if (pitch === undefined) return <Loading />
-  if (pitch === null) return <NotFound back="/space" label="Back to my space" />
+  if (pitch === null) return <NotFound back="/space" label="Back to dashboard" />
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
@@ -92,7 +93,7 @@ function Workspace() {
         </div>
       )}
 
-      <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto border-b border-line">
+      <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto border-b border-line md:hidden">
         {tabs.map((t) => {
           const count = t.key === "feedback" ? pitch.feedback.length : 0
           return (
@@ -115,7 +116,7 @@ function Workspace() {
       <div className="pt-8">
         {tab === "canvas" && <CanvasTab pitch={pitch} onGenerated={() => setTab("script")} />}
         {tab === "script" && <ScriptTab pitch={pitch} goToCanvas={() => setTab("canvas")} />}
-        {tab === "practice" && <PracticeTab pitch={pitch} />}
+        {tab === "practice" && <PracticeTab pitch={pitch} goToCanvas={() => setTab("canvas")} />}
         {tab === "feedback" && <FeedbackTab pitch={pitch} />}
       </div>
     </div>

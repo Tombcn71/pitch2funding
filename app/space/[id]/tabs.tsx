@@ -194,7 +194,11 @@ const SPEED_KEY = "teleprompter-speed"
 const MIN_SPEED = 0.5
 const MAX_SPEED = 4
 
-export function PracticeTab({ pitch }: { pitch: Pitch }) {
+export function PracticeTab({ pitch, goToCanvas }: { pitch: Pitch; goToCanvas?: () => void }) {
+  // Komt de gebruiker via "Record pitch": direct naar de opnameknop
+  useEffect(() => {
+    if (window.location.hash === "#record") setTimeout(() => document.getElementById("record")?.scrollIntoView({ behavior: "smooth", block: "center" }), 300)
+  }, [])
   const script = pitch.versions[0]?.script
   const [running, setRunning] = useState(false)
   const [elapsed, setElapsed] = useState(0)
@@ -272,7 +276,17 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
   if (!script)
     return (
       <div>
-        <p className="text-muted">Generate a script first, then practise it here.</p>
+        <div className="rounded-2xl border border-dashed border-line p-8 text-center">
+          <p className="font-medium">Your pitch needs a script first</p>
+          <p className="mx-auto mt-1 max-w-md text-sm text-muted">
+            Answer the 8 simple questions and we write your script. Then you can practise it with the teleprompter and record your video.
+          </p>
+          {goToCanvas && (
+            <button onClick={goToCanvas} className="btn-primary mt-5">
+              Answer the 8 questions
+            </button>
+          )}
+        </div>
         <VideoLinkPanel pitch={pitch} />
       </div>
     )
@@ -344,7 +358,7 @@ export function PracticeTab({ pitch }: { pitch: Pitch }) {
         <div className="h-full bg-fg" style={{ width: `${Math.min(100, progress * 100)}%` }} />
       </div>
 
-      <div className="mt-4">
+      <div id="record" className="mt-4 scroll-mt-24">
         <VideoRecorder script={script} duration={duration} speed={speed} onSpeedChange={setSpeed} />
       </div>
 

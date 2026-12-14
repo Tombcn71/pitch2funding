@@ -1,15 +1,13 @@
 "use client"
 
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, ArrowRight, Check, Copy, Download, FolderPlus, Loader2, Printer } from "lucide-react"
-import { useAuth } from "@clerk/nextjs"
 import { store } from "@/lib/store"
 import { canvasFields, emptyCanvas, type CanvasKey, type PitchCanvas } from "@/lib/pitch-canvas"
 import { generatePitch } from "@/lib/generate-pitch"
 import { PitchMarkdown } from "@/components/pitch-markdown"
-import { savePending } from "@/lib/pending-pitch"
 import { coach } from "@/lib/coach"
 import { VoiceTextarea } from "@/components/voice-textarea"
 
@@ -22,7 +20,14 @@ export default function PitchPage() {
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
   const router = useRouter()
-  const { isSignedIn } = useAuth()
+  const saveRef = useRef<HTMLDivElement>(null)
+
+  // Pitch klaar: scroll vanzelf naar de knop om op te slaan
+  useEffect(() => {
+    if (!pitch) return
+    const t = setTimeout(() => saveRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 700)
+    return () => clearTimeout(t)
+  }, [pitch])
 
   // Concept bewaren in de browser, zodat niets verloren gaat bij een refresh
   useEffect(() => {
@@ -51,19 +56,13 @@ export default function PitchPage() {
     setLoading(false)
     if (!result.ok) return setError(result.error)
     setPitch(result.pitch)
-    window.scrollTo({ top: 0 })
   }
 
-  /** Ingelogd: meteen opslaan. Anders: pitch bewaren, gratis account aanmaken, daarna in My space zetten. */
-  async function save(via: "sign-up" | "sign-in" = "sign-up") {
+  /** Pitch opslaan in het dashboard en er meteen naartoe gaan. */
+  async function save() {
     const title = canvas.problem.split("\n")[0].slice(0, 60) || "My pitch"
-    if (isSignedIn) {
-      const id = await store.createPitch({ canvas, script: pitch, title })
-      router.push(`/space/${id}?tab=practice&saved=1`)
-      return
-    }
-    savePending({ canvas, script: pitch, title })
-    router.push(`/${via}?next=${encodeURIComponent("/onboarding/claim")}`)
+    const id = await store.createPitch({ canvas, script: pitch, title })
+    router.push(`/space/${id}?tab=practice&saved=1`)
   }
 
   function copy() {
@@ -97,8 +96,8 @@ export default function PitchPage() {
             <button onClick={download} className="btn-secondary">
               <Download className="h-4 w-4" /> Download
             </button>
-            <button onClick={() => save()} className="btn-primary">
-              <FolderPlus className="h-4 w-4" /> Save to my space
+            <button onClick={() => void save()} className="btn-primary">
+              <FolderPlus className="h-4 w-4" /> Save to dashboard
             </button>
           </div>
         </div>
@@ -108,7 +107,9 @@ export default function PitchPage() {
           <PitchMarkdown text={pitch} />
         </article>
 
-        <SaveBlock signedIn={!!isSignedIn} onSave={save} />
+        <div ref={saveRef} className="scroll-mt-24">
+          <SaveBlock onSave={save} />
+        </div>
 
         <CoachingOffer className="mt-10" />
 
@@ -157,31 +158,19 @@ export default function PitchPage() {
   )
 }
 
-function SaveBlock({ signedIn, onSave }: { signedIn: boolean; onSave: (via?: "sign-up" | "sign-in") => void }) {
+function SaveBlock({ onSave }: { onSave: () => void }) {
   return (
-    <section className="mt-10 rounded-2xl bg-fg p-6 text-bg sm:p-8 print:hidden">
-      <h2 className="text-2xl font-semibold tracking-tight">
-        {signedIn ? "Save your pitch and start practising" : "Save your pitch — create a free account"}
-      </h2>
-      <p className="mt-2 max-w-xl text-sm opacity-70">
-        Practise it with the teleprompter, get feedback from {coach.firstName} and get found by accelerators.
+    <section className="mt-10 rounded-2xl bg-primary p-6 text-primary-fg sm:p-8 print:hidden">
+      <h2 className="text-2xl font-semibold tracking-tight">Save your pitch and start practising</h2>
+      <p className="mt-2 max-w-xl text-sm opacity-80">
+        It goes to your dashboard. Practise with the teleprompter, record your video and get feedback from {coach.firstName}.
       </p>
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <button
-          onClick={() => onSave()}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-bg px-6 py-3 text-sm font-medium text-fg hover:opacity-90"
-        >
-          {signedIn ? "Save to my space" : "Create free account"} <ArrowRight className="h-4 w-4" />
-        </button>
-        {!signedIn && (
-          <button
-            onClick={() => onSave("sign-in")}
-            className="cursor-pointer text-sm underline underline-offset-4 opacity-80 hover:opacity-100"
-          >
-            Already have an account? Sign in
-          </button>
-        )}
-      </div>
+      <button
+        onClick={onSave}
+        className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-fg hover:opacity-90"
+      >
+        Save to dashboard <ArrowRight className="h-4 w-4" />
+      </button>
     </section>
   )
 }

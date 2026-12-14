@@ -1,14 +1,14 @@
 "use client"
 
 import { Check } from "lucide-react"
-import { usePitches } from "@/lib/store"
-import { confirmTraining, formatDay, SLOTS, trainings, TRAINING_TYPES } from "@/lib/trainings"
+import { useAllPitches } from "@/lib/store"
+import { confirmTraining, formatDay, SLOTS, coachTrainings, TRAINING_TYPES } from "@/lib/trainings"
 import { CompanyLogo } from "@/components/company-logo"
 
 /** Trainingsaanvragen van startups, bovenaan het coach-dashboard. */
 export function TrainingRequests() {
-  const data = trainings.use()
-  const pitches = usePitches() ?? []
+  const data = coachTrainings.use()
+  const pitches = useAllPitches() ?? []
   if (!data) return null
   const list = [...data.list].sort((a, b) => (a.status === b.status ? a.date.localeCompare(b.date) : a.status === "requested" ? -1 : 1))
   if (list.length === 0) return null

@@ -1,7 +1,10 @@
-import type { ReactNode } from "react"
-import { requireRole } from "@/lib/roles"
+import { Suspense, type ReactNode } from "react"
+import { SpaceShell } from "@/components/space-shell"
 
-export default async function Layout({ children }: { children: ReactNode }) {
-  await requireRole("startup")
-  return children
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <Suspense>
+      <SpaceShell>{children}</SpaceShell>
+    </Suspense>
+  )
 }
