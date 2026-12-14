@@ -58,7 +58,7 @@ export function SpaceShell({ children }: { children: React.ReactNode }) {
         { label: "Pitches", href: "/space", icon: FileText, active: isPitches },
         { label: "Train", href: practisable ? `/space/${practisable.id}?tab=practice` : "/space", icon: ScrollText, active: false, hint: practisable ? undefined : noPitch },
         { label: "Record", href: practisable ? `/space/${practisable.id}?tab=practice#record` : "/space", icon: Video, active: false, hint: practisable ? undefined : noPitch },
-        { label: "Pitch live", href: "/space/live", icon: Captions, active: pathname === "/space/live" },
+        // Pitch live staat uit in het menu (pagina /space/live bestaat nog)
       ],
     },
     ...(thisPitch.length ? [{ title: "This pitch", items: thisPitch }] : []),

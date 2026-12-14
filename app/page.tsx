@@ -5,14 +5,14 @@ import { RecentStartups } from "@/components/recent-startups"
 import { LiveDemo, RecordDemo, VoiceDemo } from "@/components/tool-demos"
 
 
-const tools = [
+const allTools = [
   {
     id: "voice",
     icon: Mic,
     eyebrow: "Voice to pitch",
-    title: "Answer simple questions. Get a pitch with structure.",
-    text: "It's like a short interview. You answer one question at a time, out loud, and keep it brief. Our pitch generator shapes your answers into a clear script.",
-    points: ["Just answer — it's easy, and nothing to write", "Short answers are all it takes", "A structured pitch script in minutes"],
+    title: "Your ideas. Your voice. A clear pitch.",
+    text: "Answer guided questions out loud, one at a time. Our AI turns your answers into a structured script you can edit and make your own.",
+    points: ["Start by speaking", "Get a structured first draft", "Edit and refine your script"],
     pain: "Rambling? Over-explaining?",
     short: "Just answer simple questions out loud. We give your pitch its structure.",
     cta: "Create your pitch",
@@ -23,9 +23,9 @@ const tools = [
     id: "teleprompter",
     icon: ScrollText,
     eyebrow: "Teleprompter & video",
-    title: "Record your video pitch. Looking into the lens.",
-    text: "No more laptop on a pile of books with a phone taped on top. Your script scrolls right under the camera while you record.",
-    points: ["The text sits under your camera, so you look at the viewer", "Set your own speed and text size", "Record, watch it back and share"],
+    title: "Practise and record. All in one place.",
+    text: "Keep your script close to the camera as you rehearse and record. Adjust the scrolling speed, watch yourself back and try another take.",
+    points: ["Adjust speed and text size", "Record and review", "Share your video pitch"],
     pain: "Laptop on a pile of books, phone taped on top?",
     short: "Read and record in one place, with the text right under the lens.",
     cta: "Start practising",
@@ -36,16 +36,19 @@ const tools = [
     id: "live",
     icon: Captions,
     eyebrow: "Pitch live",
-    title: "Your words, live on the screen.",
-    text: "Not sure about your English? Pitching to people who speak another language? Your words appear as subtitles behind you while you talk.",
-    points: ["Works with different accents and languages", "Put it on a screen or a projector", "Get your full pitch back as text"],
-    pain: "Worried about your English?",
-    short: "We turn your speech into live subtitles on a big screen, so everyone follows every word.",
+    title: "Your words, live on screen.",
+    text: "Display real-time subtitles as you speak, helping your audience follow your presentation.",
+    points: ["Display live subtitles", "Use a screen or projector", "Keep a transcript of your pitch"],
+    pain: "Help your audience follow every word.",
+    short: "Display live subtitles while you present.",
     cta: "Explore Pitch Live",
     href: "/space/live",
     demo: <LiveDemo />,
   },
 ]
+
+// Pitch live (speech-to-text scherm) staat uit op de site: de tool zelf blijft bestaan op /space/live.
+const tools = allTools.filter((t) => t.id !== "live")
 
 const goals = [
   { value: "investor", title: "Investor Pitch", text: "Prepare for your next investor meeting." },
@@ -64,7 +67,7 @@ const plans = [
     price: "14 days free, then €9 for 30 days",
     pitch: "One-off pass, no automatic charge or renewal. The expiry date is shown before checkout.",
     includes: "What you get",
-    items: ["Build your pitch by voice", "Teleprompter with adjustable speed", "Record your video pitch", "Pitch live with real-time subtitles", "Read access to saved work after expiry"],
+    items: ["Build your pitch by voice", "Teleprompter with adjustable speed", "Record your video pitch", "Read access to saved work after expiry"],
     cta: "Get started free",
     href: "/pitch",
   },
@@ -129,7 +132,7 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid gap-3 md:grid-cols-2">
             {tools.map((t) => (
               <a
                 key={t.id}
@@ -173,7 +176,8 @@ export default function Home() {
       <section id="how-it-works" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
           <p className="text-sm font-medium text-primary">How it works</p>
-          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">Three steps. One platform.</h2>
+          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">Everything you need to prepare your pitch.</h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted">Create your script, rehearse on camera and refine your pitch—all in one place.</p>
 
           <div className="mt-16 space-y-24">
             {tools.map((t, i) => (
