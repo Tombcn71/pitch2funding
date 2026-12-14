@@ -72,8 +72,8 @@ const plans = [
     title: "Expert Coaching",
     icon: GraduationCap,
     who: "For founders and teams",
-    price: "From €197",
-    pitch: "Personalised pitch coaching with Martina.",
+    price: "€197",
+    pitch: "A 60-minute online session, a review of one existing pitch and a brief written summary with next steps.",
     includes: "Everything in Individual, plus",
     items: ["Feedback on structure and storytelling", "What to keep, what to cut", "Investor questions you are likely to get", "Best3Minutes® Master Trainer"],
     cta: "Work with Martina",
@@ -245,7 +245,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
           <div className="text-center">
             <p className="text-sm font-medium text-primary">Plans</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Run a 60-day public beta.</h2>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Choose the support your programme needs.</h2>
             <p className="mx-auto mt-4 max-w-xl text-muted">
               Whether you pitch on your own, with your team or with a whole class — there&apos;s a way in.
             </p>
