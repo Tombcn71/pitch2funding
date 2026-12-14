@@ -4,7 +4,7 @@ import { coach } from "@/lib/coach"
 import { TRAINING_TYPES, type TrainingType } from "@/lib/training-types"
 import { RequestTrainingButton } from "@/components/request-training"
 
-export const metadata = { title: "Coaching & pricing" }
+export const metadata = { title: "Coaching" }
 
 const free = [
   "AI pitch generator — unlimited pitches and versions",
@@ -24,7 +24,7 @@ const paid: { type: TrainingType; points: string[] }[] = [
   },
   {
     type: "workshop",
-    points: ["4 hours with the whole group", "Train your whole team, a class or a group of founders", "Price per group, online or in person"],
+    points: ["4 hours with the whole group", "Train your whole team, a class or a group of founders", "Online or in person"],
   },
 ]
 
@@ -51,10 +51,9 @@ export default function CoachingPage() {
 
       {/* Prijzen */}
       <section className="mt-16">
-        <h2 className="text-3xl font-semibold tracking-tight">Pricing</h2>
+        <h2 className="text-3xl font-semibold tracking-tight">Programmes</h2>
         <p className="mt-2 max-w-2xl text-muted">
-          The platform is free. Want personal help? Order a training from {coach.firstName} whenever you need it — no
-          subscription.
+          The platform is free. Want personal help? Request a training from {coach.firstName} whenever you need it.
         </p>
 
         {/* Gratis */}
@@ -78,7 +77,7 @@ export default function CoachingPage() {
         </div>
 
         {/* Losse trainingen */}
-        <p className="mt-10 text-xs font-medium uppercase tracking-widest text-muted">Trainings with {coach.firstName} — order separately</p>
+        <p className="mt-10 text-xs font-medium uppercase tracking-widest text-muted">Trainings with {coach.firstName}</p>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {paid.map(({ type, points }) => {
             const t = TRAINING_TYPES[type]
@@ -86,7 +85,6 @@ export default function CoachingPage() {
               <div key={type} className="flex flex-col rounded-2xl border border-line p-6">
                 <p className="font-semibold">{t.title}</p>
                 <p className="mt-1 text-sm text-muted">{t.text}</p>
-                <p className="mt-5 text-3xl font-semibold tracking-tight">{t.price}</p>
                 <ul className="mt-5 flex-1 space-y-2.5 text-sm">
                   {points.map((p) => (
                     <li key={p} className="flex gap-2.5">
@@ -97,7 +95,7 @@ export default function CoachingPage() {
                 </ul>
                 <RequestTrainingButton
                   defaultType={type}
-                  label={type === "workshop" ? "Request group programme" : "Order"}
+                  label={type === "workshop" ? "Request group programme" : "Request"}
                   className={`${type === "coaching" ? "btn-primary" : "btn-secondary"} mt-6 w-full`}
                 />
               </div>
@@ -108,7 +106,7 @@ export default function CoachingPage() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line p-6">
           <div>
             <p className="font-semibold">Keynotes for events</p>
-            <p className="mt-1 text-sm text-muted">A keynote on pitching for your conference or event. Price on request.</p>
+            <p className="mt-1 text-sm text-muted">A keynote on pitching for your conference or event.</p>
           </div>
           <a href="/contact?topic=keynote" className="btn-secondary">
             Ask for a keynote

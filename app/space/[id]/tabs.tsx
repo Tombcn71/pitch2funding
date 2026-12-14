@@ -477,7 +477,6 @@ export function FeedbackTab({ pitch }: { pitch: Pitch }) {
               <p className="mt-2 text-sm text-muted">
                 Personal written feedback on every block of your canvas and your script.
               </p>
-              <p className="mt-3 text-2xl font-semibold">€149</p>
               <button
                 onClick={() => store.requestReview(pitch.id)}
                 disabled={!pitch.versions.length}
@@ -486,7 +485,7 @@ export function FeedbackTab({ pitch }: { pitch: Pitch }) {
                 <Send className="h-4 w-4" /> {pitch.status === "feedback" ? "Request re-review" : "Request review"}
               </button>
               <p className="mt-2 text-xs text-muted">
-                {pitch.versions.length ? "Prototype: no payment yet." : "Generate a script first."}
+                {pitch.versions.length ? "" : "Generate a script first."}
               </p>
             </>
           )}

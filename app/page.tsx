@@ -52,7 +52,7 @@ const plans = [
     title: "Free",
     icon: Rocket,
     who: "For every startup and student",
-    price: "€0",
+    price: "Free",
     pitch: "Build your pitch, practise it and put your startup online.",
     includes: "What you get",
     items: [
@@ -72,7 +72,7 @@ const plans = [
     title: "Coaching",
     icon: GraduationCap,
     who: `Train with ${coach.name}`,
-    price: "Per session",
+    price: "With Martina",
     pitch: "Personal training until you're ready to apply.",
     includes: "Everything in Free, plus",
     items: [
@@ -191,7 +191,7 @@ export default function Home() {
               </p>
             </div>
             <Link href="/coaching" className="btn-primary rounded-full">
-              Coaching &amp; pricing <ArrowRight className="h-4 w-4" />
+              Coaching <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 

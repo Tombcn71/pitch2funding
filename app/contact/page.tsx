@@ -13,9 +13,9 @@ export default function ContactPage() {
       <div className="mt-4 flex items-center gap-3">
         <Avatar src={coach.photo} name={coach.name} size={40} />
         <p className="text-sm text-muted">
-          Questions, keynotes or something else — {coach.firstName} will get back to you personally. Looking for prices?{" "}
+          Questions, keynotes or something else — {coach.firstName} will get back to you personally. Looking for coaching?{" "}
           <Link href="/coaching" className="text-fg underline underline-offset-4">
-            See coaching &amp; pricing
+            See what {coach.firstName} offers
           </Link>
         </p>
       </div>

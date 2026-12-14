@@ -137,7 +137,6 @@ function TrainingDialog({
                         <span className="block text-sm font-medium">{t.title}</span>
                         <span className="block text-xs text-muted">{t.text}</span>
                       </span>
-                      <span className="shrink-0 text-sm font-medium">{t.price}</span>
                     </button>
                   )
                 })}
@@ -218,8 +217,7 @@ function TrainingDialog({
               />
             </label>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-              <p className="text-xs text-muted">Prototype: no payment yet.</p>
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-line pt-5">
               <button type="submit" className="btn-primary">
                 Send request
               </button>

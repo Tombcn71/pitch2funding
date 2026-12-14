@@ -166,17 +166,22 @@ export default function PitchPage() {
 
 function SaveBlock({ onSave }: { onSave: () => void }) {
   return (
-    <section className="mt-10 rounded-2xl bg-primary p-6 text-primary-fg sm:p-8 print:hidden">
-      <h2 className="text-2xl font-semibold tracking-tight">Save your pitch and start practising</h2>
-      <p className="mt-2 max-w-xl text-sm opacity-80">
-        It goes to your dashboard. Practise with the teleprompter, record your video and get feedback from {coach.firstName}.
+    <section className="mt-10 rounded-2xl bg-fg p-6 text-bg sm:p-8 print:hidden">
+      <h2 className="text-2xl font-semibold tracking-tight">Save your pitch — create a free account</h2>
+      <p className="mt-2 max-w-xl text-sm opacity-70">
+        Create your account, name your startup and invite your team. Practise with the teleprompter and get feedback from {coach.firstName}.
       </p>
-      <button
-        onClick={onSave}
-        className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-fg hover:opacity-90"
-      >
-        Save to dashboard <ArrowRight className="h-4 w-4" />
-      </button>
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <button
+          onClick={onSave}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-bg px-6 py-3 text-sm font-medium text-fg hover:opacity-90"
+        >
+          Create free account <ArrowRight className="h-4 w-4" />
+        </button>
+        <button onClick={onSave} className="cursor-pointer text-sm underline underline-offset-4 opacity-80 hover:opacity-100">
+          Already have an account? Sign in
+        </button>
+      </div>
     </section>
   )
 }
