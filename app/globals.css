@@ -159,3 +159,7 @@ body {
     padding: 0 !important;
   }
 }
+
+/* Geen losse woordjes op de laatste regel: koppen verdeeld, alinea's netjes afgerond */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }

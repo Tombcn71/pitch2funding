@@ -50,6 +50,12 @@ const allTools = [
 // Pitch live (speech-to-text scherm) staat uit op de site: de tool zelf blijft bestaan op /space/live.
 const tools = allTools.filter((t) => t.id !== "live")
 
+const roadmap = [
+  { status: "In development", title: "Q&A practice", text: "Get the five toughest questions an investor or jury would ask about your pitch, and practise your answers out loud." },
+  { status: "Next", title: "Speech analysis", text: "See your speaking pace, pauses and filler words after every recording." },
+  { status: "Exploring", title: "Feedback by link", text: "Share a recording with your team or teacher and collect comments at exact moments in the video." },
+]
+
 const goals = [
   { value: "investor", title: "Investor Pitch", text: "Prepare for your next investor meeting." },
   { value: "accelerator", title: "Accelerator Application", text: "Create a video pitch for your application." },
@@ -234,6 +240,23 @@ export default function Home() {
           <Link href="/institutions" className="btn-primary mt-8 rounded-full px-6 py-3">
             Book a demo <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+      </section>
+
+      {/* Roadmap */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+          <p className="text-sm font-medium text-primary">What&apos;s coming next</p>
+          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Prepare for what happens after the pitch.</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {roadmap.map((r) => (
+              <div key={r.title} className="rounded-2xl border border-line bg-card p-6">
+                <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold tracking-wide text-primary uppercase">{r.status}</span>
+                <h3 className="mt-4 text-lg font-semibold tracking-tight">{r.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{r.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
