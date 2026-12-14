@@ -85,7 +85,7 @@ function Workspace() {
             <Check className="h-4 w-4 text-success" /> Your pitch is saved
           </p>
           <p className="mt-1 text-sm text-muted">
-            Practise it out loud with the teleprompter below. Want personal feedback before you apply?{" "}
+            This is your pitch. Practise it with the teleprompter (the Practise tab), or get personal feedback before you apply.{" "}
             <Link href="/coaching" className="text-fg underline underline-offset-4">
               Get a pitch review from {coach.firstName}
             </Link>

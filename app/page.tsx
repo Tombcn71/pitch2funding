@@ -15,7 +15,7 @@ const tools = [
     points: ["Just answer — it's easy, and nothing to write", "Short answers are all it takes", "A structured pitch script in minutes"],
     pain: "Rambling? Over-explaining?",
     short: "Just answer simple questions out loud. We give your pitch its structure.",
-    cta: "Build your pitch by voice",
+    cta: "Create your pitch",
     href: "/pitch",
     demo: <VoiceDemo />,
   },
@@ -28,7 +28,7 @@ const tools = [
     points: ["The text sits under your camera, so you look at the viewer", "Set your own speed and text size", "Record, watch it back and share"],
     pain: "Laptop on a pile of books, phone taped on top?",
     short: "Read and record in one place, with the text right under the lens.",
-    cta: "Try the teleprompter",
+    cta: "Start practising",
     href: "/pitch",
     demo: <RecordDemo />,
   },
@@ -41,51 +41,55 @@ const tools = [
     points: ["Works with different accents and languages", "Put it on a screen or a projector", "Get your full pitch back as text"],
     pain: "Worried about your English?",
     short: "We turn your speech into live subtitles on a big screen, so everyone follows every word.",
-    cta: "Open Pitch live",
+    cta: "Explore Pitch Live",
     href: "/space/live",
     demo: <LiveDemo />,
   },
 ]
 
+const goals = [
+  { value: "investor", title: "Investor Pitch", text: "Prepare for your next investor meeting." },
+  { value: "accelerator", title: "Accelerator Application", text: "Create a video pitch for your application." },
+  { value: "demo_day", title: "Demo Day", text: "Rehearse before you take the stage." },
+  { value: "competition", title: "Startup Competition", text: "Make your idea stand out to the judges." },
+  { value: "business", title: "Business Presentation", text: "Present your proposal with confidence." },
+  { value: "academic", title: "Academic Presentation", text: "Present and defend your project." },
+]
+
 const plans = [
   {
-    title: "Free",
+    title: "Individual",
     icon: Rocket,
-    who: "For every startup and student",
-    price: "Free",
-    pitch: "Build your pitch, practise it and put your startup online.",
+    who: "For individuals",
+    price: "14 days free, then €9 for 30 days",
+    pitch: "One-off pass, no automatic charge or renewal. The expiry date is shown before checkout.",
     includes: "What you get",
-    items: [
-      "Build your pitch by voice, with the Pitch Canvas questions",
-      "AI turns your answers into a pitch script",
-      "Teleprompter with adjustable speed",
-      "Record your video pitch",
-      "Pitch live: your words as live subtitles on a big screen",
-      "Work on one pitch with your whole team",
-      "Your own public startup page to share",
-      "Get discovered by accelerators",
-    ],
-    cta: "Start free",
-    href: "/sign-up",
+    items: ["Build your pitch by voice", "Teleprompter with adjustable speed", "Record your video pitch", "Pitch live with real-time subtitles", "Read access to saved work after expiry"],
+    cta: "Get started free",
+    href: "/pitch",
   },
   {
-    title: "Coaching",
+    title: "Expert Coaching",
     icon: GraduationCap,
-    who: `Train with ${coach.name}`,
-    price: "With Martina",
-    pitch: "Personal training until you're ready to apply.",
-    includes: "Everything in Free, plus",
-    items: [
-      "Written feedback on every part of your pitch",
-      "1-on-1 coaching on content and delivery",
-      "Group training for your team (4 hours)",
-      "Stage presence, voice and opening",
-      "Best 3 Minutes certified coach",
-      "“Ready to apply” mark on your startup",
-    ],
-    cta: "Request training",
+    who: "For founders and teams",
+    price: "From €197",
+    pitch: "Personalised pitch coaching with Martina.",
+    includes: "Everything in Individual, plus",
+    items: ["Feedback on structure and storytelling", "What to keep, what to cut", "Investor questions you are likely to get", "Best3Minutes® Master Trainer"],
+    cta: "Work with Martina",
     href: "/contact?topic=coaching",
     highlight: true,
+  },
+  {
+    title: "Organisations",
+    icon: Check,
+    who: "For education and innovation teams",
+    price: "Custom pricing",
+    pitch: "Explore a cohort pilot for your classroom, accelerator or programme.",
+    includes: "What you get",
+    items: ["Pitch preparation for the whole cohort", "Professional coaching", "Pilot programme for your next cohort"],
+    cta: "Book a demo",
+    href: "/contact?topic=school",
   },
 ]
 
@@ -100,27 +104,27 @@ export default function Home() {
         />
         <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
           <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent-soft px-4 py-1.5 text-[min(12px,3.1vw)] font-medium whitespace-nowrap text-primary sm:text-sm">
-            For startups and students applying to accelerators
+            AI-powered pitch &amp; presentation lab
           </p>
           <h1 className="mx-auto mt-6 max-w-4xl text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-7xl">
-            Get your pitch ready to apply for funding.
+            Pitch with confidence.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl">
-            Build your pitch with your voice, record your video with our teleprompter, and train with a professional coach.
+            Turn every pitch into your next opportunity.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-muted">
+            Tell us about your idea. Our AI turns your answers into a script you can edit, rehearse and record in your own voice.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link href="/pitch" className="btn-primary btn-shine gap-2 rounded-full px-5 py-4 text-[15px] whitespace-nowrap sm:px-9 sm:text-lg">
-              <Sparkles className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" /> Build your pitch by voice — free <ArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+              <Sparkles className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" /> Start practising for free <ArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+            </Link>
+            <Link href="/contact?topic=school" className="btn-secondary rounded-full px-6 py-4 text-[15px] sm:text-lg">
+              Book a demo
             </Link>
           </div>
           <p className="mt-5 text-sm text-muted">
-            Try it free. Create an account to save it, name your startup and invite your team.
-          </p>
-          <p className="mt-2 text-sm text-muted">
-            Looking for coaching?{" "}
-            <Link href="/coaching" className="font-medium text-primary underline underline-offset-4">
-              See the 4-hour group programme with {coach.firstName}
-            </Link>
+            Free to get started. No credit card required.
           </p>
         </div>
 
@@ -147,11 +151,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* De drie tools */}
+      {/* What are you preparing for */}
       <section className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">What are you preparing for?</h2>
+          <div className="mt-8 grid gap-3 md:grid-cols-2">
+            {goals.map((g) => (
+              <Link key={g.value} href={`/pitch?goal=${g.value}`} className="group flex items-center justify-between rounded-2xl border border-line bg-card p-5 transition-colors hover:border-primary">
+                <span>
+                  <span className="block font-semibold">{g.title}</span>
+                  <span className="block text-sm text-muted">{g.text}</span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* De drie tools */}
+      <section id="how-it-works" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
-          <p className="text-sm font-medium text-primary">Your toolkit</p>
-          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">Three tools. One great pitch.</h2>
+          <p className="text-sm font-medium text-primary">How it works</p>
+          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">Three steps. One platform.</h2>
 
           <div className="mt-16 space-y-24">
             {tools.map((t, i) => (
@@ -184,17 +206,30 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={coach.photo} alt="" className="h-20 w-20 shrink-0 rounded-full object-cover" />
             <div className="flex-1">
-              <p className="text-xs font-medium uppercase tracking-widest text-muted">Your coach</p>
-              <h3 className="mt-1 text-xl font-semibold tracking-tight">Train with {coach.name}</h3>
+              <p className="text-xs font-medium uppercase tracking-widest text-muted">Human coaching</p>
+              <h3 className="mt-1 text-xl font-semibold tracking-tight">Practise with AI. Refine your pitch with Martina.</h3>
               <p className="mt-1 text-muted">
-                <span className="font-semibold text-primary">{coach.startupsTrained}</span> startups trained in Spain and Latin America · certified Best 3 Minutes coach
+                Entrepreneur, business strategist and Best3Minutes® Master Trainer. <span className="font-semibold text-primary">1,250+</span> founders coached worldwide · 3 startups founded · 1 successful exit
               </p>
             </div>
-            <Link href="/coaching" className="btn-primary rounded-full">
-              Coaching <ArrowRight className="h-4 w-4" />
+            <Link href="/contact?topic=coaching" className="btn-primary rounded-full">
+              Work with Martina <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
+        </div>
+      </section>
+
+      {/* Organisations */}
+      <section id="organisations" className="scroll-mt-16 border-t border-line">
+        <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20">
+          <p className="text-sm font-medium text-primary">For organisations</p>
+          <h2 className="mx-auto mt-2 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Give every founder and student the opportunity to practise.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-muted">Bring AI-powered pitch preparation and professional coaching into your classroom, accelerator or entrepreneurship programme.</p>
+          <p className="mt-4 text-sm font-medium">Universities &amp; Business Schools · Incubators &amp; Accelerators · Entrepreneurship Programmes · Corporate Innovation Teams</p>
+          <Link href="/institutions" className="btn-primary mt-8 rounded-full px-6 py-3">
+            Book a demo <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
@@ -210,12 +245,12 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
           <div className="text-center">
             <p className="text-sm font-medium text-primary">Plans</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Start free. Train when it matters.</h2>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Run a 60-day public beta.</h2>
             <p className="mx-auto mt-4 max-w-xl text-muted">
               Whether you pitch on your own, with your team or with a whole class — there&apos;s a way in.
             </p>
           </div>
-          <div className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
+          <div className="mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-3">
             {plans.map((plan) => (
               <div
                 key={plan.title}
@@ -231,7 +266,7 @@ export default function Home() {
                 </span>
                 <h3 className="mt-6 text-2xl font-semibold tracking-tight">{plan.title}</h3>
                 <p className="mt-1 text-sm text-muted">{plan.who}</p>
-                <p className="mt-6 text-4xl font-semibold tracking-tight">{plan.price}</p>
+                <p className="mt-6 text-2xl font-semibold tracking-tight">{plan.price}</p>
                 <p className="mt-3 min-h-12 leading-relaxed">{plan.pitch}</p>
                 <Link href={plan.href} className={`mt-6 rounded-full py-3.5 text-base ${plan.highlight ? "btn-primary" : "btn-secondary"}`}>
                   {plan.cta} <ArrowRight className="h-4 w-4" />
@@ -255,15 +290,15 @@ export default function Home() {
       <section className="px-4 py-20 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-7xl rounded-3xl bg-primary px-6 py-14 text-center text-primary-fg sm:px-12 sm:py-20">
           <p className="mx-auto max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            Walk into your next application with a pitch that&apos;s ready.
+            Your next pitch starts here.
           </p>
-          <p className="mx-auto mt-5 max-w-xl opacity-80">Practise for free. Train with a professional pitch coach when it matters.</p>
+          <p className="mx-auto mt-5 max-w-xl opacity-80">Create it. Practise it. Deliver it with confidence.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link href="/pitch" className="inline-flex items-center justify-center rounded-full bg-card px-6 py-3 text-sm font-medium text-fg hover:opacity-90">
-              Build your pitch — free
+              Get started for free
             </Link>
-            <Link href="/space" className="rounded-full border border-primary-fg/40 px-6 py-3 text-sm font-medium hover:bg-primary-fg/10">
-              Request training
+            <Link href="/contact?topic=coaching" className="rounded-full border border-primary-fg/40 px-6 py-3 text-sm font-medium hover:bg-primary-fg/10">
+              Work with Martina
             </Link>
           </div>
         </div>

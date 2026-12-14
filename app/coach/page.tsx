@@ -6,7 +6,7 @@ import { useAllPitches, type PitchStatus } from "@/lib/store"
 import { Loading, PageHeader, StatusBadge, formatDate } from "@/components/ui"
 import { Avatar } from "@/components/avatar"
 import { coach } from "@/lib/coach"
-import { CompanyLogo } from "@/components/company-logo"
+import { CompanyLogo, hasLogo } from "@/components/company-logo"
 import { TrainingRequests } from "./training-requests"
 
 const filters: { key: "review" | "all" | PitchStatus; label: string }[] = [
@@ -16,9 +16,13 @@ const filters: { key: "review" | "all" | PitchStatus; label: string }[] = [
 ]
 
 export default function CoachPage() {
-  const all = useAllPitches()
+  const everything = useAllPitches()
+  const [showNoLogo, setShowNoLogo] = useState(false)
   const [filter, setFilter] = useState<(typeof filters)[number]["key"]>("all")
-  if (!all) return <Loading />
+  if (!everything) return <Loading />
+  // Startups zonder logo staan niet in de lijst (tenzij je ze zelf laat zien)
+  const all = showNoLogo ? everything : everything.filter((p) => hasLogo(p))
+  const hidden = everything.length - everything.filter((p) => hasLogo(p)).length
 
   const counts = {
     review: all.filter((p) => p.status === "in_review").length,
@@ -43,9 +47,15 @@ export default function CoachPage() {
         </div>
       </div>
 
+      <Link href="/coach/metrics" className="mb-6 inline-block text-sm text-primary underline underline-offset-4">Beta metrics</Link>
       <TrainingRequests />
 
       <PageHeader eyebrow="Coach dashboard" title="Your startups" />
+      {hidden > 0 && (
+        <button onClick={() => setShowNoLogo(!showNoLogo)} className="mt-3 cursor-pointer text-sm text-muted underline underline-offset-4 hover:text-fg">
+          {showNoLogo ? "Hide startups without a logo" : `Show ${hidden} startup${hidden === 1 ? "" : "s"} without a logo`}
+        </button>
+      )}
 
       <div className="mt-8 grid grid-cols-3 gap-3">
         {[

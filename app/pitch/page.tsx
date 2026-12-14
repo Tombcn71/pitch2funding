@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type FormEvent } from "react"
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, ArrowRight, Check, Copy, Download, FolderPlus, Loader2, Printer } from "lucide-react"
@@ -10,6 +10,7 @@ import { generatePitch } from "@/lib/generate-pitch"
 import { LengthSwitch } from "@/components/length-switch"
 import { PitchMarkdown } from "@/components/pitch-markdown"
 import { coach } from "@/lib/coach"
+import { Invitation, Onboarding } from "@/components/onboarding"
 import { VoiceTextarea } from "@/components/voice-textarea"
 
 const DRAFT_KEY = "pitch-canvas-draft"
@@ -21,6 +22,7 @@ export default function PitchPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [onboarding, setOnboarding] = useState(false)
   const router = useRouter()
   const saveRef = useRef<HTMLDivElement>(null)
 
@@ -64,7 +66,7 @@ export default function PitchPage() {
   async function save() {
     const title = canvas.problem.split("\n")[0].slice(0, 60) || "My pitch"
     const id = await store.createPitch({ canvas, script: pitch, title })
-    router.push(`/space/${id}?tab=practice&saved=1`)
+    router.push(`/space/${id}?tab=script&saved=1`)
   }
 
   function copy() {
@@ -113,6 +115,8 @@ export default function PitchPage() {
           <SaveBlock onSave={save} />
         </div>
 
+        <Invitation />
+
         <CoachingOffer className="mt-10" />
 
       </div>
@@ -121,6 +125,10 @@ export default function PitchPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <Suspense>
+        <Onboarding onActive={setOnboarding} />
+      </Suspense>
+      {onboarding ? null : (<>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pitch Canvas</h1>
       <p className="mt-3 text-muted">
         Answer the {QUESTION_COUNT} questions of the Pitch Canvas — type, or tap the microphone and just say it. The AI turns your answers into a clear pitch script.
@@ -160,6 +168,7 @@ export default function PitchPage() {
           {loading ? "Writing your pitch…" : "Generate my pitch"}
         </button>
       </form>
+      </>)}
     </div>
   )
 }

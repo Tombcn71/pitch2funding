@@ -48,7 +48,7 @@ Rules:
   try {
     // Gewoon model eerst; is dat niet beschikbaar voor deze account, dan het volgende (zodat de pitchbouwer nooit stopt)
     const models = openaiKey
-      ? [process.env.OPENAI_MODEL || "gpt-6.2-sol", "gpt-4.1-mini"]
+      ? [process.env.OPENAI_MODEL || "gpt-6.2-astra", "gpt-6.2-sol", "gpt-4.1-mini"]
       : [process.env.GEMINI_MODEL || "gemini-flash-latest"]
     const pick = (name: string) =>
       openaiKey ? createOpenAI({ apiKey: openaiKey })(name) : createGoogleGenerativeAI({ apiKey: googleKey })(name)

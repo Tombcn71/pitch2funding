@@ -12,7 +12,7 @@ const topics = {
   coaching: "1-on-1 coaching",
   workshop: "Workshop",
   keynote: "Keynote",
-  school: "School or accelerator",
+  school: "Book a demo (organisations)",
   other: "Something else",
 } as const
 
@@ -35,6 +35,8 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           ...data,
+          source: "website",
+          goal: (() => { try { return JSON.parse(localStorage.getItem("p2f-onboarding") || "{}").goal ?? "" } catch { return "" } })(),
           topic: topics[topic],
           subject: `New request: ${topics[topic]}`,
           access_key: WEB3FORMS_KEY,
@@ -62,6 +64,7 @@ export function ContactForm() {
     )
   }
 
+  const isCoaching = topic === "coaching" || topic === "review"
   const isSchool = topic === "school"
   const isEvent = topic === "workshop" || topic === "keynote"
 
@@ -102,7 +105,18 @@ export function ContactForm() {
       {isSchool && (
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="School or programme" name="organisation" required />
-          <Field label="Number of students or startups" name="participants" type="number" min={1} />
+          <Field label="Cohort size" name="participants" type="number" min={1} />
+          <Field label="Preferred dates" name="preferred_dates" />
+        </div>
+      )}
+
+      {isCoaching && (
+        <div className="space-y-4">
+          <Field label="Pitch date" name="pitch_date" type="date" />
+          {params.get("timing") && <input type="hidden" name="timing" value={params.get("timing") ?? ""} />}
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" name="share_recording" className="mt-1" />I&apos;d like to share a recording of my pitch.
+          </label>
         </div>
       )}
 
@@ -125,6 +139,11 @@ export function ContactForm() {
           }
         />
       </div>
+
+      <label className="flex items-start gap-2 text-sm text-muted">
+        <input type="checkbox" name="marketing_consent" className="mt-1" />
+        I&apos;d like occasional pitch tips and offers from Pitch2Funding by email.
+      </label>
 
       {status === "error" && (
         <p role="alert" className="text-sm text-danger">

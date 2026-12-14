@@ -1,11 +1,13 @@
 "use client"
 
+import { AccessBanner } from "@/components/access-banner"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { CalendarDays, MessageSquare, Plus } from "lucide-react"
 import { usePitches, store } from "@/lib/store"
 import { emptyCanvas } from "@/lib/pitch-canvas"
 import { Loading, StatusBadge, daysUntil, formatDate } from "@/components/ui"
+import { PitchMarkdown } from "@/components/pitch-markdown"
 
 export default function PitchesPage() {
   const all = usePitches()
@@ -16,10 +18,13 @@ export default function PitchesPage() {
     .filter((p) => p.pitchDate && daysUntil(p.pitchDate) >= 0)
     .sort((a, b) => a.pitchDate!.localeCompare(b.pitchDate!))[0]
 
+  // De nieuwste pitch met een script: die laten we meteen zien
+  const latest = mine.find((p) => p.versions.length > 0)
   const create = async () => router.push(`/space/${await store.createPitch({ canvas: emptyCanvas })}`)
 
   return (
     <div className="px-4 py-6 sm:px-8 sm:py-8">
+      <AccessBanner />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Your pitches</h1>
@@ -45,6 +50,28 @@ export default function PitchesPage() {
             Practise now
           </Link>
         </div>
+      )}
+
+      {latest && (
+        <section className="mt-6 rounded-2xl border border-line bg-card p-5 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-medium uppercase tracking-widest text-muted">Your pitch</p>
+              <h2 className="mt-1 truncate text-xl font-semibold tracking-tight">{latest.title}</h2>
+            </div>
+            <div className="flex gap-2">
+              <Link href={`/space/${latest.id}?tab=script`} className="btn-secondary">
+                Open
+              </Link>
+              <Link href={`/space/${latest.id}?tab=practice`} className="btn-primary">
+                Practise
+              </Link>
+            </div>
+          </div>
+          <article className="mt-6">
+            <PitchMarkdown text={latest.versions[0].script} />
+          </article>
+        </section>
       )}
 
       {mine.length === 0 ? (

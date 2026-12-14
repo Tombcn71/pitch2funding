@@ -5,14 +5,14 @@ import { usePitches } from "@/lib/store"
 import { useProfile } from "@/lib/profile"
 import { publicStartups } from "@/lib/startups"
 import { brand } from "@/lib/brand"
-import { CompanyLogo } from "./company-logo"
+import { CompanyLogo, hasLogo } from "./company-logo"
 
 /** "Recently joined" — startups die zelf voor een openbaar profiel kozen. */
 export function RecentStartups() {
   const pitches = usePitches()
   const profile = useProfile()
   if (!pitches || !profile) return <div className="h-80" />
-  const list = publicStartups(pitches, profile)
+  const list = publicStartups(pitches, profile).filter((s) => hasLogo(s.pitch, profile.logo)) // zonder logo niet tonen
   if (list.length === 0) return null
 
   return (

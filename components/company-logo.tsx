@@ -13,6 +13,11 @@ const demoLogos: Record<string, string> = {
   lingolabs: "/logos/lingolabs.svg",
 }
 
+/** Heeft deze startup een logo? Zonder logo tonen we hem niet op de homepage en bij de coach. */
+export function hasLogo(pitch: Pick<Pitch, "id" | "mine"> & { logo?: string }, profileLogo?: string) {
+  return !!(demoLogos[pitch.id] || pitch.logo || (pitch.mine && profileLogo))
+}
+
 /** Bedrijfslogo; eigen pitches gebruiken het logo uit het profiel, anders initialen. */
 export function CompanyLogo({ pitch, size = 40 }: { pitch: Pick<Pitch, "id" | "mine" | "company"> & { logo?: string }; size?: number }) {
   const profile = useProfile()

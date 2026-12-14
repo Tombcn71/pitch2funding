@@ -36,6 +36,12 @@ export function ensureDb() {
       joined_at timestamptz NOT NULL DEFAULT now()
     )`
     await sql`CREATE TABLE IF NOT EXISTS teams (team_id text PRIMARY KEY, code text NOT NULL UNIQUE)`
+    await sql`CREATE TABLE IF NOT EXISTS access (
+      user_id text PRIMARY KEY,
+      trial_start timestamptz NOT NULL DEFAULT now(),
+      pass_until timestamptz,
+      pass_bought_at timestamptz
+    )`
     await sql`CREATE TABLE IF NOT EXISTS user_state (user_id text PRIMARY KEY, data jsonb NOT NULL)`
 
     const [{ n }] = (await sql`SELECT count(*)::int AS n FROM pitches WHERE owner_id = ${DEMO_OWNER}`) as { n: number }[]

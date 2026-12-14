@@ -3,12 +3,14 @@
 import Link from "next/link"
 import { useState } from "react"
 import { usePathname } from "next/navigation"
-import { GraduationCap, LayoutDashboard, Menu, X } from "lucide-react"
+import { GraduationCap, Menu, X } from "lucide-react"
 import { Logo } from "@/components/logo-link"
 
 const links = [
-  { href: "/pitch", label: "Create pitch" },
-  { href: "/#plans", label: "Plans" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/institutions", label: "For Organisations" },
+  { href: "/coaching", label: "Coaching" },
+  { href: "/#plans", label: "Pricing" },
 ]
 
 /** Kopbalk: twee ingangen, voor studenten (Dashboard) en voor de coach. Geen inlog nodig. */
@@ -40,10 +42,14 @@ export function SiteHeader() {
         {!inStudent && <nav className="hidden items-center gap-1 md:flex">{nav}</nav>}
         <div className="flex items-center gap-2">
           {!inStudent && (
-            <Link href="/space" className="btn-primary rounded-full px-4 py-2">
-              <LayoutDashboard className="h-4 w-4 sm:hidden" />
-              <span className="hidden sm:inline">Student dashboard</span>
-              <span className="sm:hidden">Dashboard</span>
+            <Link href="/space" className="btn-secondary rounded-full px-4 py-2">
+              
+              <span>Log in</span>
+            </Link>
+          )}
+          {!inStudent && (
+            <Link href="/pitch" className="btn-primary rounded-full px-4 py-2 whitespace-nowrap">
+              Get started free
             </Link>
           )}
           {!inCoach && (
