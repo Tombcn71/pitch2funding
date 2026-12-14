@@ -5,8 +5,9 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, ArrowRight, Check, Copy, Download, FolderPlus, Loader2, Printer } from "lucide-react"
 import { store } from "@/lib/store"
-import { canvasFields, emptyCanvas, type CanvasKey, type PitchCanvas } from "@/lib/pitch-canvas"
+import { DEFAULT_LENGTH, QUESTION_COUNT, canvasFields, emptyCanvas, type PitchLength, type CanvasKey, type PitchCanvas } from "@/lib/pitch-canvas"
 import { generatePitch } from "@/lib/generate-pitch"
+import { LengthSwitch } from "@/components/length-switch"
 import { PitchMarkdown } from "@/components/pitch-markdown"
 import { coach } from "@/lib/coach"
 import { VoiceTextarea } from "@/components/voice-textarea"
@@ -16,6 +17,7 @@ const DRAFT_KEY = "pitch-canvas-draft"
 export default function PitchPage() {
   const [canvas, setCanvas] = useState<PitchCanvas>(emptyCanvas)
   const [pitch, setPitch] = useState("")
+  const [minutes, setMinutes] = useState<PitchLength>(DEFAULT_LENGTH)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -49,7 +51,7 @@ export default function PitchPage() {
     e.preventDefault()
     setLoading(true)
     setError(null)
-    const result = await generatePitch(canvas).catch(() => ({
+    const result = await generatePitch(canvas, minutes).catch(() => ({
       ok: false as const,
       error: "Could not reach the server. Please try again.",
     }))
@@ -121,20 +123,24 @@ export default function PitchPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pitch Canvas</h1>
       <p className="mt-3 text-muted">
-        Fill in the eight building blocks of your pitch — type or tap the microphone and just say it. The AI turns them into a clear pitch script.
+        Answer the {QUESTION_COUNT} questions of the Pitch Canvas — type, or tap the microphone and just say it. The AI turns your answers into a clear pitch script.
       </p>
 
-      <form onSubmit={onSubmit} className="mt-10 space-y-7">
+      <LengthSwitch value={minutes} onChange={setMinutes} className="mt-8" />
+
+      <form onSubmit={onSubmit} className="mt-8 space-y-7">
         {canvasFields.map((field, i) => (
           <div key={field.key}>
             <label htmlFor={field.key} className="mb-2 flex items-baseline gap-3 text-sm font-medium">
               <span className="w-5 text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               {field.label}
+              {"optional" in field && field.optional && <span className="text-xs font-normal text-muted">optional</span>}
             </label>
+            <p className="mb-2 pl-8 text-xs leading-relaxed text-muted">{field.hint}</p>
             <VoiceTextarea
               id={field.key}
               rows={5}
-              required
+              required={!("optional" in field && field.optional)}
               value={canvas[field.key]}
               placeholder={field.placeholder}
               onValueChange={(v) => update(field.key, v)}

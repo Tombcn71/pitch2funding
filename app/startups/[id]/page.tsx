@@ -77,7 +77,7 @@ export default function PublicStartupPage() {
 
       <section className="mt-10 space-y-6">
         {canvasFields
-          .filter((f) => ["problem", "solution", "uniqueness", "market"].includes(f.key) && s.pitch.canvas[f.key])
+          .filter((f) => ["oneliner", "problem", "solution", "uniqueness"].includes(f.key) && s.pitch.canvas[f.key])
           .map((f) => (
             <div key={f.key}>
               <h2 className="text-xs font-medium uppercase tracking-widest text-muted">{f.label}</h2>

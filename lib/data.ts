@@ -9,11 +9,14 @@ import { cookies } from "next/headers"
 import { DEMO_OWNER, ensureDb, sql } from "./db"
 import { COACH_COOKIE, coachNeedsCode, getUid, isCoach, teamKey } from "./identity"
 import { coach as coachInfo } from "./coach"
+import { toCanvas } from "./pitch-canvas"
 import type { Feedback, Pitch, PitchStatus, Profile, TrainingRequest, UserState, Version } from "./types"
 
 type Row = { id: string; owner_id: string; data: Omit<Pitch, "mine"> }
 
 const now = () => new Date().toISOString()
+/** Oudere pitches hebben niet alle nieuwe vakken: aanvullen. */
+const norm = (p: Omit<Pitch, "mine">): Omit<Pitch, "mine"> => ({ ...p, canvas: toCanvas(p.canvas) })
 const uid = () => Math.random().toString(36).slice(2, 10)
 
 async function ctx() {
@@ -68,12 +71,12 @@ export async function fetchPitches(): Promise<Pitch[]> {
   const out: Pitch[] = []
   const listed = new Set<string>()
   for (const r of [...rows].reverse()) {
-    if (c.key && r.owner_id === c.key) out.push({ ...r.data, mine: true })
+    if (c.key && r.owner_id === c.key) out.push({ ...norm(r.data), mine: true })
     else if (r.data.public && hasContent(r.data)) {
       const key = r.owner_id === DEMO_OWNER ? r.id : r.owner_id // de voorbeeldstartups hebben dezelfde eigenaar
       if (listed.has(key)) continue
       listed.add(key)
-      out.push(publicView(r.data))
+      out.push(publicView(norm(r.data)))
     }
   }
   return out.reverse()
@@ -83,7 +86,7 @@ export async function fetchPitches(): Promise<Pitch[]> {
 export async function fetchAllPitches(): Promise<Pitch[]> {
   await requireCoach()
   const rows = (await sql`SELECT id, owner_id, data FROM pitches ORDER BY created_at DESC`) as Row[]
-  return rows.map((r) => ({ ...r.data, mine: false }))
+  return rows.map((r) => ({ ...norm(r.data), mine: false }))
 }
 
 async function loadPitch(id: string) {

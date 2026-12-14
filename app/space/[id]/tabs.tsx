@@ -4,7 +4,8 @@ import { VoiceTextarea } from "@/components/voice-textarea"
 import { useEffect, useRef, useState } from "react"
 import { CalendarDays, Clock, Loader2, Minus, Pause, Pencil, Play, Plus, RotateCcw, Send, Sparkles } from "lucide-react"
 import { store, type Pitch } from "@/lib/store"
-import { canvasFields, type CanvasKey } from "@/lib/pitch-canvas"
+import { DEFAULT_LENGTH, REQUIRED_COUNT, canvasFields, requiredFields, type CanvasKey, type PitchLength } from "@/lib/pitch-canvas"
+import { LengthSwitch } from "@/components/length-switch"
 import { generatePitch } from "@/lib/generate-pitch"
 import { PitchMarkdown } from "@/components/pitch-markdown"
 import { FeedbackNote } from "@/components/feedback-note"
@@ -18,14 +19,15 @@ import { VideoEmbed } from "@/components/video-embed"
 export function CanvasTab({ pitch, onGenerated }: { pitch: Pitch; onGenerated: () => void }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const filled = canvasFields.filter((f) => pitch.canvas[f.key].trim()).length
+  const [minutes, setMinutes] = useState<PitchLength>(DEFAULT_LENGTH)
+  const filled = requiredFields.filter((f) => pitch.canvas[f.key].trim()).length
 
   const set = (key: CanvasKey, value: string) => store.update(pitch.id, { canvas: { ...pitch.canvas, [key]: value } })
 
   async function generate() {
     setLoading(true)
     setError(null)
-    const result = await generatePitch(pitch.canvas).catch(() => ({ ok: false as const, error: "Could not reach the server." }))
+    const result = await generatePitch(pitch.canvas, minutes).catch(() => ({ ok: false as const, error: "Could not reach the server." }))
     setLoading(false)
     if (!result.ok) return setError(result.error)
     store.addVersion(pitch.id, result.pitch, "ai")
@@ -42,7 +44,9 @@ export function CanvasTab({ pitch, onGenerated }: { pitch: Pitch; onGenerated: (
               <label htmlFor={field.key} className="mb-2 flex items-baseline gap-3 text-sm font-medium">
                 <span className="w-5 text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 {field.label}
+                {"optional" in field && field.optional && <span className="text-xs font-normal text-muted">optional</span>}
               </label>
+              <p className="mb-2 pl-8 text-xs leading-relaxed text-muted">{field.hint}</p>
               <VoiceTextarea
                 id={field.key}
                 rows={5}
@@ -62,16 +66,17 @@ export function CanvasTab({ pitch, onGenerated }: { pitch: Pitch; onGenerated: (
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-xl border border-line p-5">
           <p className="text-sm text-muted">Canvas complete</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">{filled} / 8</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums">{filled} / {REQUIRED_COUNT}</p>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-subtle">
-            <div className="h-full bg-fg transition-all" style={{ width: `${(filled / 8) * 100}%` }} />
+            <div className="h-full bg-fg transition-all" style={{ width: `${(filled / REQUIRED_COUNT) * 100}%` }} />
           </div>
+          <LengthSwitch value={minutes} onChange={setMinutes} className="mt-5" />
           <p className="mt-4 text-xs text-muted">Changes are saved automatically.</p>
-          <button onClick={generate} disabled={loading || filled < 8} className="btn-primary mt-5 w-full">
+          <button onClick={generate} disabled={loading || filled < REQUIRED_COUNT} className="btn-primary mt-5 w-full">
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
             {loading ? "Writing…" : pitch.versions.length ? "Generate new version" : "Generate script"}
           </button>
-          {filled < 8 && <p className="mt-2 text-xs text-muted">Fill in all 8 blocks to generate.</p>}
+          {filled < REQUIRED_COUNT && <p className="mt-2 text-xs text-muted">Answer the {REQUIRED_COUNT - filled} remaining required question{REQUIRED_COUNT - filled === 1 ? "" : "s"} to generate.</p>}
           {error && <p className="mt-3 text-sm text-danger">{error}</p>}
         </div>
       </aside>
@@ -279,11 +284,11 @@ export function PracticeTab({ pitch, goToCanvas }: { pitch: Pitch; goToCanvas?: 
         <div className="rounded-2xl border border-dashed border-line p-8 text-center">
           <p className="font-medium">Your pitch needs a script first</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-muted">
-            Answer the 8 simple questions and we write your script. Then you can practise it with the teleprompter and record your video.
+            Answer the questions of the Pitch Canvas and we write your script. Then you can practise it with the teleprompter and record your video.
           </p>
           {goToCanvas && (
             <button onClick={goToCanvas} className="btn-primary mt-5">
-              Answer the 8 questions
+              Answer the questions
             </button>
           )}
         </div>

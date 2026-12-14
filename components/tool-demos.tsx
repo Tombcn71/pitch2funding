@@ -58,7 +58,7 @@ export function VoiceDemo() {
   return (
     <div className="rounded-3xl border border-line bg-card p-5 shadow-[0_30px_70px_-40px_rgba(17,24,39,0.35)] sm:p-6">
       <p className="text-sm font-medium">
-        <span className="mr-3 text-muted">01</span>Problem
+        <span className="mr-3 text-muted">02</span>Pain (+ Gain)
       </p>
       <div className="relative mt-3 h-44 rounded-2xl border border-[#d1d5db] p-4 pt-14 sm:h-48">
         <div className="absolute top-4 right-4 left-4">
@@ -69,7 +69,7 @@ export function VoiceDemo() {
           <Mic className="h-5 w-5" />
         </span>
       </div>
-      <p className="mt-3 text-xs text-muted">Question 1 of 8: What problem are you solving? Just answer, keep it short.</p>
+      <p className="mt-3 text-xs text-muted">Question 2 of 10: What problem are you solving for your customers? Just answer, keep it short.</p>
     </div>
   )
 }

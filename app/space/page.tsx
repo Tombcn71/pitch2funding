@@ -50,7 +50,7 @@ export default function PitchesPage() {
       {mine.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-line p-12 text-center">
           <p className="font-medium">No pitches yet</p>
-          <p className="mt-1 text-sm text-muted">Answer 8 simple questions and get your first pitch script.</p>
+          <p className="mt-1 text-sm text-muted">Answer the Pitch Canvas questions and get your first pitch script.</p>
           <button onClick={create} className="btn-primary mt-5">
             <Plus className="h-4 w-4" /> Start your first pitch
           </button>

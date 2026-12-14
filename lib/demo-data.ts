@@ -1,11 +1,14 @@
 import type { Pitch, TrainingRequest } from "./types"
 import { demoScript } from "./demo-script"
+import { toCanvas } from "./pitch-canvas"
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString()
 const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10)
 
 /** `hook`: eigen opening voor het voorbeeldscript (anders een standaardzin). */
-type Seed = Omit<Pitch, "versions" | "createdAt" | "updatedAt"> & { age: number; withScript: boolean; hook?: string }
+/** De voorbeeldstartups zijn geschreven met de oude acht vakken; ze worden bij het laden naar het nieuwe canvas omgezet. */
+type OldCanvas = { problem: string; solution: string; uniqueness: string; market: string; traction: string; business: string; team: string; ask: string }
+type Seed = Omit<Pitch, "versions" | "createdAt" | "updatedAt" | "canvas"> & { canvas: OldCanvas; age: number; withScript: boolean; hook?: string }
 
 const seeds: Seed[] = [
   {
@@ -200,15 +203,19 @@ const extra: Record<string, Partial<Pitch>> = {
 }
 
 export function seedPitches(): Pitch[] {
-  return seeds.map(({ age, withScript, hook, ...p }) => ({
+  return seeds.map(({ age, withScript, hook, canvas: old, ...p }) => {
+    const canvas = { ...toCanvas(old), oneliner: extra[p.id]?.tagline ?? "", cta: "Talk to us after this pitch, and help us bring it to your city." }
+    return {
     ...p,
+    canvas,
     ...extra[p.id],
     versions: withScript
-      ? [{ id: `${p.id}-v1`, script: demoScript(p.canvas, hook), source: "ai" as const, createdAt: daysAgo(age) }]
+      ? [{ id: `${p.id}-v1`, script: demoScript(canvas, hook), source: "ai" as const, createdAt: daysAgo(age) }]
       : [],
     createdAt: daysAgo(age),
     updatedAt: daysAgo(Math.max(0, age - 2)),
-  }))
+  }
+  })
 }
 
 /** Voorbeeld-trainingsaanvragen (voor het coach-dashboard). */
